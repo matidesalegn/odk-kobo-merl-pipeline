@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from typing import Annotated
+
 import typer
 
 from merl.config import load_env
@@ -14,12 +17,18 @@ def _main() -> None:
     load_env()
 
 
+def _show(result) -> None:
+    typer.echo(json.dumps(result, indent=1, default=str) if isinstance(result, dict) else str(result))
+
+
 @app.command()
 def sample() -> None:
-    """Build the fictional sampling frame and draw the facility sample."""
+    """Build the fictional sampling frame, the facility sample and the programme's own records."""
+    from merl import reference
     from merl.synth import frame
 
     n_frame, n_sample = frame.main()
+    reference.write_files()
     typer.echo(f"Frame {n_frame} facilities, sample {n_sample}")
 
 
@@ -40,6 +49,74 @@ def central_setup() -> None:
 
     state = provision.main()
     typer.echo(f"Project {state['project_id']}, form version {state['form_version']} published")
+
+
+@app.command()
+def generate(round_name: str) -> None:
+    """Generate one synthetic round. The endline uses the retraining list read back from Central."""
+    from merl.synth import generate as g
+
+    retrained = None
+    if round_name == "endline":
+        from merl.odk.client import connect, project
+        from merl.quality.writeback import retraining_list
+
+        retrained = set(retraining_list(connect(project()["project_id"])))
+    _show(g.write(round_name, retrained))
+
+
+@app.command()
+def replay(round_name: str, through_day: Annotated[int | None, typer.Option(help="Stop after this field day")] = None) -> None:
+    """Send the round's field events to the local Central, in order."""
+    from merl.odk import replay as r
+
+    _show(r.replay(round_name, through_day))
+
+
+@app.command()
+def extract(full_refresh: bool = False, source: str = "central") -> None:
+    """Pull new, edited, reviewed and deleted records. Source: central or kobo (live, needs .env)."""
+    if source == "kobo":
+        from merl.kobo import adapter
+
+        _show(adapter.run(adapter.KoboClient.from_env(), full_refresh))
+        return
+    from merl.odk import extract as e
+
+    _show(e.run(full_refresh))
+
+
+@app.command()
+def hfc(write_back: bool = True) -> None:
+    """Run the high-frequency checks, write the results back to Central and write the HFC report."""
+    from merl.odk.client import connect, project
+    from merl.quality import hfc as checks
+    from merl.quality import report, writeback
+
+    result = checks.run()
+    if write_back:
+        client = connect(project()["project_id"])
+        result["records_written_back"] = writeback.run("odk_central", writeback.central_sender(client))
+    result["reports"] = report.write()
+    _show(result)
+
+
+@app.command()
+def score() -> None:
+    """Compare the flags with the seeded truth: precision and recall."""
+    from merl.quality import score as s
+
+    _show(s.run().round(3).to_string(index=False))
+
+
+@app.command()
+def dqa() -> None:
+    """Load the reference files and run the data quality assessment."""
+    from merl import reference
+    from merl.quality import dqa as d
+
+    reference.load()
+    _show(d.run()[["survey_round", "standard", "label", "value", "target", "met"]].to_string(index=False))
 
 
 if __name__ == "__main__":
