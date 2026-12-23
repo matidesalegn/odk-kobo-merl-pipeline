@@ -1,0 +1,58 @@
+# Readiness items, in the style of the WHO SARA general service readiness index.
+# p2, p3, p4: chance that a facility of that type has the item at baseline (synthetic).
+# tracer: true marks the medicines counted by the "all tracer medicines in stock" indicator.
+amenities:
+  label: Basic amenities
+  items:
+    power:      {label: "Working power source",                    p2: 0.48, p3: 0.66, p4: 0.86}
+    water:      {label: "Improved water source on site",           p2: 0.60, p3: 0.74, p4: 0.90}
+    privacy:    {label: "Room with visual and auditory privacy",   p2: 0.66, p3: 0.78, p4: 0.90}
+    sanitation: {label: "Sanitation facility for clients",         p2: 0.72, p3: 0.82, p4: 0.92}
+    comms:      {label: "Working phone or radio",                  p2: 0.55, p3: 0.66, p4: 0.84}
+    computer:   {label: "Computer with internet",                  p2: 0.08, p3: 0.30, p4: 0.66}
+    transport:  {label: "Emergency transport",                     p2: 0.22, p3: 0.44, p4: 0.84}
+equipment:
+  label: Basic equipment
+  items:
+    adult_scale:  {label: "Adult scale",               p2: 0.72, p3: 0.82, p4: 0.92}
+    child_scale:  {label: "Child scale",               p2: 0.70, p3: 0.80, p4: 0.90}
+    thermometer:  {label: "Thermometer",               p2: 0.76, p3: 0.86, p4: 0.94}
+    stethoscope:  {label: "Stethoscope",               p2: 0.72, p3: 0.86, p4: 0.95}
+    bp_apparatus: {label: "Blood pressure apparatus",  p2: 0.56, p3: 0.74, p4: 0.90}
+    light:        {label: "Examination light",         p2: 0.34, p3: 0.52, p4: 0.76}
+precautions:
+  label: Standard precautions
+  items:
+    sharps_disposal:     {label: "Safe final disposal of sharps",             p2: 0.52, p3: 0.62, p4: 0.78}
+    infectious_disposal: {label: "Safe final disposal of infectious waste",   p2: 0.44, p3: 0.56, p4: 0.74}
+    sharps_storage:      {label: "Sharps box in use",                         p2: 0.74, p3: 0.82, p4: 0.92}
+    infectious_storage:  {label: "Lined bin for infectious waste",            p2: 0.46, p3: 0.58, p4: 0.74}
+    disinfectant:        {label: "Disinfectant",                              p2: 0.60, p3: 0.72, p4: 0.86}
+    syringes:            {label: "Single use syringes",                       p2: 0.80, p3: 0.88, p4: 0.96}
+    hand_hygiene:        {label: "Soap and water or hand rub",                p2: 0.58, p3: 0.68, p4: 0.82}
+    gloves:              {label: "Latex gloves",                              p2: 0.70, p3: 0.80, p4: 0.92}
+    guidelines:          {label: "Standard precaution guidelines",            p2: 0.28, p3: 0.42, p4: 0.60}
+diagnostics:
+  label: Diagnostic capacity
+  items:
+    haemoglobin:     {label: "Haemoglobin test",      p2: 0.14, p3: 0.46, p4: 0.80}
+    glucose:         {label: "Blood glucose test",    p2: 0.16, p3: 0.46, p4: 0.80}
+    malaria:         {label: "Malaria test",          p2: 0.82, p3: 0.92, p4: 0.96}
+    urine_protein:   {label: "Urine protein test",    p2: 0.18, p3: 0.54, p4: 0.82}
+    urine_glucose:   {label: "Urine glucose test",    p2: 0.16, p3: 0.52, p4: 0.80}
+    hiv:             {label: "HIV test",              p2: 0.52, p3: 0.86, p4: 0.95}
+    syphilis:        {label: "Syphilis test",         p2: 0.26, p3: 0.62, p4: 0.84}
+    pregnancy:       {label: "Urine pregnancy test",  p2: 0.34, p3: 0.66, p4: 0.86}
+medicines:
+  label: Essential medicines
+  items:
+    amoxicillin:  {label: "Amoxicillin",               p2: 0.66, p3: 0.76, p4: 0.86, tracer: true}
+    ors:          {label: "Oral rehydration salts",    p2: 0.72, p3: 0.80, p4: 0.88, tracer: true}
+    zinc:         {label: "Zinc tablets",              p2: 0.62, p3: 0.72, p4: 0.82, tracer: true}
+    act:          {label: "Artemisinin combination therapy", p2: 0.74, p3: 0.82, p4: 0.90, tracer: true}
+    oxytocin:     {label: "Oxytocin injection",        p2: 0.40, p3: 0.70, p4: 0.88, tracer: true}
+    paracetamol:  {label: "Paracetamol",               p2: 0.70, p3: 0.78, p4: 0.86}
+    metformin:    {label: "Metformin",                 p2: 0.12, p3: 0.36, p4: 0.66}
+    amlodipine:   {label: "Amlodipine",                p2: 0.12, p3: 0.34, p4: 0.64}
+    magnesium:    {label: "Magnesium sulphate",        p2: 0.20, p3: 0.56, p4: 0.82}
+    gentamicin:   {label: "Gentamicin injection",      p2: 0.36, p3: 0.58, p4: 0.78}

@@ -1,0 +1,59 @@
+# One place for the design of the fictional programme and the synthetic data.
+# Nothing here describes a real programme, facility or person.
+seed: 20261223
+programme:
+  name: "Ready Facilities (fictional programme)"
+  country: Uganda
+  iso3: UGA
+  utm_epsg: 32636
+regions: [Central, Eastern, Northern, Western]
+# Real district boundaries (Natural Earth), fictional facilities and answers.
+districts:
+  - {code: C1, name: Luweero,  region: Central,  arm: intervention}
+  - {code: C2, name: Mubende,  region: Central,  arm: comparison}
+  - {code: C3, name: Masaka,   region: Central,  arm: intervention}
+  - {code: C4, name: Mukono,   region: Central,  arm: comparison}
+  - {code: E1, name: Soroti,   region: Eastern,  arm: intervention}
+  - {code: E2, name: Kumi,     region: Eastern,  arm: comparison}
+  - {code: E3, name: Kamuli,   region: Eastern,  arm: comparison}
+  - {code: E4, name: Tororo,   region: Eastern,  arm: intervention}
+  - {code: N1, name: Lira,     region: Northern, arm: comparison}
+  - {code: N2, name: Kitgum,   region: Northern, arm: intervention}
+  - {code: N3, name: Nebbi,    region: Northern, arm: intervention}
+  - {code: N4, name: Adjumani, region: Northern, arm: comparison}
+  - {code: W1, name: Hoima,    region: Western,  arm: comparison}
+  - {code: W2, name: Kasese,   region: Western,  arm: intervention}
+  - {code: W3, name: Masindi,  region: Western,  arm: comparison}
+  - {code: W4, name: Kyenjojo, region: Western,  arm: intervention}
+facility_types:            # frame size range per district, sample per district
+  hc2: {label: "Health Centre II",  frame: [24, 34], sample: 9}
+  hc3: {label: "Health Centre III", frame: [12, 18], sample: 7}
+  hc4: {label: "Health Centre IV",  frame: [5, 8],   sample: 4}
+rounds:
+  baseline: {label: Baseline, start: 2026-02-02, days: 10, planned_end: 2026-02-13}
+  endline:  {label: Endline,  start: 2026-10-05, days: 10, planned_end: 2026-10-16}
+field:
+  enumerators_per_region: 4
+  sync_lag_days: [0, 0, 0, 0, 0, 1, 1, 2, 4]   # tablet upload delay, drawn at random
+  attrition_rate: 0.05
+  refusal_rate: 0.015
+  second_form_version_from_day: 6             # endline: the form changes mid-round
+problems:                  # share of submissions, before the enumerator multiplier
+  duplicate: 0.03
+  speeder: 0.03
+  out_of_range: 0.03
+  gps_displaced: 0.03
+  logic_break: 0.03
+  late_edit: 0.02
+  missing_optional: 0.02
+  weak_enumerators_per_region: 1
+  weak_multiplier: 4.0
+  retraining_multiplier: 0.35   # endline error rate of enumerators flagged at baseline, times this
+effect:
+  target_att_points: 8.0        # injected effect on the readiness index of supported facilities
+  domain_weights: {amenities: 0.3, equipment: 1.6, precautions: 1.2, diagnostics: 0.7, medicines: 1.2}
+  secular_trend_logit: 0.12     # change over time that every district shares
+  district_shock_sd: 0.10       # district by round noise, on the logit scale
+history:
+  years: [2023, 2024, 2025]     # synthetic routine assessments before the programme
+  noise_sd: 4.0

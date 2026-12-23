@@ -1,0 +1,62 @@
+[project]
+name = "odk-kobo-merl-pipeline"
+version = "0.1.0"
+description = "A reproducible MERL system on synthetic survey data: ODK Central, KoboToolbox, dbt, evaluation, Power BI as code."
+readme = "README.md"
+requires-python = "==3.12.*"
+license = "MIT"
+authors = [{ name = "Matiwos Desalegn" }]
+dependencies = [
+    "dbt-core==1.12.8",
+    "dbt-duckdb==1.12.0",
+    "duckdb==2.0.1",
+    "lxml==6.2.1",
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "openpyxl==3.1.5",
+    "pandas==3.1.2",
+    "pyodk==1.3.0",
+    "pyproj==3.8.0",
+    "pyxform==5.0.0",
+    "pyyaml==6.0.5",
+    "requests==2.34.2",
+    "scipy==1.18.1",
+    "shapely==2.2.0",
+    "typer==0.29.5",
+]
+
+[project.scripts]
+merl = "merl.cli:app"
+
+[dependency-groups]
+dev = [
+    "cairosvg==2.9.1",
+    "jsonschema==4.26.0",
+    "pbi-parsers==0.9.5",
+    "pillow==13.0.0",
+    "pypdf==7.4.2",
+    "pytest==9.2.0",
+    "responses==0.26.3",
+    "ruff==0.17.8",
+    "statsmodels==0.15.0",
+]
+
+[build-system]
+requires = ["hatchling==1.28.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/merl"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["S603", "S607", "S608", "S101", "S311", "E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["live: needs a running ODK Central"]
