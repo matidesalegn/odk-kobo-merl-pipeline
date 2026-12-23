@@ -241,7 +241,8 @@ def run() -> dict:
         }
         rows += [{"analysis": "sensitivity", "outcome": "OC1", "label": k, **v, "injected": truth["att_points"]} for k, v in checks.items()]
         effects = pd.DataFrame(rows)
-        effects["covers_injected"] = (effects["ci_low"] <= effects["injected"]) & (effects["injected"] <= effects["ci_high"])
+        covered = (effects["ci_low"] <= effects["injected"]) & (effects["injected"] <= effects["ci_high"])
+        effects["covers_injected"] = covered.astype(object).where(effects["injected"].notna(), None)
 
         study, trend = pre_trends(history)
         shares, answer = research(table)
