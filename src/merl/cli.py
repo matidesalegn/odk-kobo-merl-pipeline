@@ -119,5 +119,29 @@ def dqa() -> None:
     _show(d.run()[["survey_round", "standard", "label", "value", "target", "met"]].to_string(index=False))
 
 
+@app.command()
+def marts(select: str = "") -> None:
+    """Build and test the dbt models: weighted indicators, the tracking table and the quality marts."""
+    from merl import warehouse
+
+    raise typer.Exit(warehouse.dbt_build(select))
+
+
+@app.command()
+def pirs() -> None:
+    """Write the indicator reference sheets in docs/merl/pirs."""
+    from merl import pirs as p
+
+    typer.echo(f"{p.main()} reference sheets written")
+
+
+@app.command()
+def evaluate() -> None:
+    """Run the analysis in the pre-analysis plan and compare the estimate with the injected effect."""
+    from merl import evaluation
+
+    _show(evaluation.run())
+
+
 if __name__ == "__main__":
     app()
