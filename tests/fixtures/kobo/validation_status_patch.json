@@ -1,0 +1,9 @@
+{
+ "status_code": 200,
+ "body": {
+  "timestamp": 1798037555,
+  "uid": "validation_status_not_approved",
+  "by_whom": "fieldteam",
+  "label": "Not Approved"
+ }
+}

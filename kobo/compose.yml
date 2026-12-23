@@ -1,0 +1,61 @@
+# A small local KoboToolbox (kpi only), used once to record the API fixtures in tests/fixtures/kobo.
+# It listens on this computer only, has throwaway passwords and is not a way to host KoboToolbox.
+name: kobo-recorder
+x-db-password: &pw recorder-only
+services:
+  postgres:
+    image: postgis/postgis:14-3.4
+    environment: {POSTGRES_USER: kobo, POSTGRES_PASSWORD: *pw, POSTGRES_DB: koboform}
+    configs: [{source: init, target: /docker-entrypoint-initdb.d/20-kobocat.sql}]
+    healthcheck: {test: [CMD-SHELL, "pg_isready -U kobo -d kobocat"], interval: 3s, retries: 40}
+  mongo:
+    image: mongo:5.0
+  redis:
+    image: redis:8.10.3
+  kpi:
+    image: kobotoolbox/kpi:2.026.43d
+    depends_on: {postgres: {condition: service_healthy}, mongo: {condition: service_started}, redis: {condition: service_started}}
+    environment:
+      DJANGO_SETTINGS_MODULE: kobo.settings.dev
+      DJANGO_SECRET_KEY: recorder-only-not-a-secret
+      DJANGO_DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: "*"
+      SKIP_CELERY: "True"
+      KPI_DATABASE_URL: postgis://kobo:recorder-only@postgres:5432/koboform
+      DATABASE_URL: postgis://kobo:recorder-only@postgres:5432/koboform
+      KC_DATABASE_URL: postgis://kobo:recorder-only@postgres:5432/kobocat
+      POSTGRES_HOST: postgres
+      MONGO_DB_URL: mongodb://mongo:27017/formhub
+      MONGO_DB_NAME: formhub
+      REDIS_SESSION_URL: redis://redis:6379/2
+      CACHE_URL: redis://redis:6379/5
+      SERVICE_ACCOUNT_BACKEND_URL: redis://redis:6379/6
+      ENKETO_REDIS_MAIN_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      ENKETO_API_KEY: recorder-only
+      KOBO_SUPERUSER_USERNAME: recorder
+      KOBO_SUPERUSER_PASSWORD: *pw
+      KOBO_SUPERUSER_EMAIL: recorder@example.org
+      PUBLIC_REQUEST_SCHEME: http
+      KOBOFORM_URL: http://kf.kobo.test:8000
+      KOBOFORM_INTERNAL_URL: http://kf.kobo.test:8000
+      KOBOCAT_URL: http://kc.kobo.test:8000
+      KOBOCAT_INTERNAL_URL: http://kc.kobo.test:8000
+      ENKETO_URL: http://ee.kobo.test
+      ENKETO_INTERNAL_URL: http://ee.kobo.test
+    networks: {default: {aliases: [kf.kobo.test, kc.kobo.test]}}
+    ports: ["127.0.0.1:8001:8000"]
+    entrypoint: [bash, -lc]
+    command:
+      - |
+        cd /srv/src/kpi && mkdir -p /srv/logs media /srv/src/kobocat/media
+        scripts/migrate.sh && python manage.py create_kobo_superuser
+        # KoboToolbox does not let superusers submit data, so records come from a regular account.
+        echo "from django.contrib.auth import get_user_model as g; u = g(); u.objects.filter(username='fieldteam').exists() or u.objects.create_user('fieldteam', 'fieldteam@example.org', 'recorder-only')" | python manage.py shell
+        exec python manage.py runserver 0.0.0.0:8000 --noreload
+configs:
+  init:
+    content: |
+      create database kobocat owner kobo;
+      \c kobocat
+      create extension if not exists postgis;

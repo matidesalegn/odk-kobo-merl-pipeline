@@ -1,0 +1,74 @@
+{
+ "count": 1,
+ "next": null,
+ "previous": null,
+ "results": [
+  {
+   "_id": 1,
+   "formhub/uuid": "cb2203126b3245848e6d1bfecb5b89b8",
+   "start": "2026-02-02T08:37:00.000+03:00",
+   "end": "2026-02-02T09:22:47.238+03:00",
+   "today": "2026-02-02",
+   "deviceid": "tablet-EN-C1",
+   "visit/survey_round": "baseline",
+   "visit/enumerator_id": "EN-C1",
+   "visit/region": "central",
+   "visit/district": "C2",
+   "visit/facility": "C2029",
+   "visit/facility_type": "hc3",
+   "visit/gps": "0.682591 31.562368 1382.7 6.2",
+   "consent_group/consent": "yes",
+   "consent_group/respondent_name": "Akello Test",
+   "consent_group/respondent_phone": "0910921855",
+   "profile/catchment_population": "1337800",
+   "profile/outpatient_visits_last_month": "1301",
+   "profile/staff_total": "16",
+   "profile/staff_present": "12",
+   "staff": [
+    {
+     "staff/cadre": "midwife",
+     "staff/years_of_service": "10",
+     "staff/trained_last_2_years": "no"
+    },
+    {
+     "staff/cadre": "nurse",
+     "staff/years_of_service": "5",
+     "staff/trained_last_2_years": "no"
+    }
+   ],
+   "amenities_group/amenities": "water privacy sanitation comms",
+   "equipment_group/equipment_available": "adult_scale child_scale thermometer bp_apparatus light",
+   "equipment_group/equipment_functional": "adult_scale child_scale thermometer bp_apparatus light",
+   "precautions_group/precautions": "sharps_disposal sharps_storage infectious_storage disinfectant syringes hand_hygiene gloves",
+   "diagnostics_group/diagnostics": "haemoglobin malaria urine_protein hiv syphilis",
+   "medicines_group/medicines": "amoxicillin ors zinc act paracetamol",
+   "support/supervision_visits_last_quarter": "1",
+   "score_amenities": "57.142857",
+   "score_equipment": "83.333333",
+   "score_precautions": "77.777778",
+   "score_diagnostics": "62.5",
+   "score_medicines": "50.0",
+   "readiness_index_device": "66.2",
+   "meta/instanceID": "uuid:1d264b8e-1c62-4b3e-b1b5-0231c50b00ed",
+   "meta/instanceName": "C2029-baseline",
+   "__version__": "vVBdfuLxPXHmLQ68SQJNqh",
+   "_xform_id_string": "aETaAPtrs4YLy46FpStUyw",
+   "_uuid": "1d264b8e-1c62-4b3e-b1b5-0231c50b00ed",
+   "meta/rootUuid": "uuid:1d264b8e-1c62-4b3e-b1b5-0231c50b00ed",
+   "_attachments": [],
+   "_status": "submitted_via_web",
+   "_geolocation": [
+    0.682591,
+    31.562368
+   ],
+   "_submission_time": "2026-12-23T14:52:32",
+   "_validation_status": {
+    "timestamp": 1798037555,
+    "uid": "validation_status_not_approved",
+    "by_whom": "fieldteam",
+    "label": "Not Approved"
+   },
+   "_submitted_by": "fieldteam"
+  }
+ ]
+}

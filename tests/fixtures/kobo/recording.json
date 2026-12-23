@@ -1,0 +1,30 @@
+{
+ "recorded_from": "local KoboToolbox, image kobotoolbox/kpi:2.026.43d",
+ "recorded_on": "2026-12-23",
+ "records": 14,
+ "since": "2026-12-23T14:52:35",
+ "problems": {
+  "uuid:1d264b8e-1c62-4b3e-b1b5-0231c50b00ed": [
+   "out_of_range"
+  ],
+  "uuid:e762d84d-4750-4a45-a23c-41ffaa5a0386": [
+   "gps_displaced"
+  ],
+  "uuid:109dfa9d-1018-4751-9a0a-847bf2245c4e": [
+   "speeder"
+  ],
+  "uuid:0827c719-0fdd-444a-8018-371917c78d52": [
+   "logic_break"
+  ],
+  "uuid:0936f660-fe4f-4563-bd7b-bfbadee2d692": [],
+  "uuid:12b42389-34b7-4d92-a749-2365010236a8": [],
+  "uuid:1bf01e04-ddc3-45fe-8608-51252b91252c": [],
+  "uuid:206efc20-c131-4ccc-a1cc-a19e972aaf86": [],
+  "uuid:448421c7-c2c8-46b3-a063-e6ea874e1449": [],
+  "uuid:451d5a93-aad4-47be-ae5a-9767b8d9f5c8": [],
+  "uuid:6d6c400c-41fc-4184-ab94-b7d511106102": [],
+  "uuid:70a4251f-57c9-4521-a17e-6f028f36690f": [],
+  "uuid:7405311e-ce84-4571-990d-8efd6da4d9bb": [],
+  "uuid:8c12c8d9-1041-49e9-83f7-ca46e329c0ff": []
+ }
+}

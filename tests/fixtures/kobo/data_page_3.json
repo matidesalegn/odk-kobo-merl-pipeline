@@ -1,0 +1,141 @@
+{
+ "count": 14,
+ "next": null,
+ "previous": "http://kf.kobo.test:8000/api/v2/assets/aETaAPtrs4YLy46FpStUyw/data/?format=json&limit=6&sort=%7B%22_id%22%3A1%7D&start=6",
+ "results": [
+  {
+   "_id": 13,
+   "formhub/uuid": "cb2203126b3245848e6d1bfecb5b89b8",
+   "start": "2026-02-02T12:21:00.000+03:00",
+   "end": "2026-02-02T13:02:27.483+03:00",
+   "today": "2026-02-02",
+   "deviceid": "tablet-EN-C4",
+   "visit/survey_round": "baseline",
+   "visit/enumerator_id": "EN-C4",
+   "visit/region": "central",
+   "visit/district": "C3",
+   "visit/facility": "C3005",
+   "visit/facility_type": "hc2",
+   "visit/gps": "-0.520637 31.919578 1273.9 5.0",
+   "consent_group/consent": "yes",
+   "consent_group/respondent_name": "Mirembe Demo",
+   "consent_group/respondent_phone": "0442818347",
+   "profile/catchment_population": "9755",
+   "profile/outpatient_visits_last_month": "375",
+   "profile/staff_total": "7",
+   "profile/staff_present": "4",
+   "staff": [
+    {
+     "staff/cadre": "nurse",
+     "staff/years_of_service": "27",
+     "staff/trained_last_2_years": "no"
+    },
+    {
+     "staff/cadre": "clinical_officer",
+     "staff/years_of_service": "5",
+     "staff/trained_last_2_years": "yes"
+    },
+    {
+     "staff/cadre": "clinical_officer",
+     "staff/years_of_service": "1",
+     "staff/trained_last_2_years": "no"
+    }
+   ],
+   "amenities_group/amenities": "power privacy",
+   "equipment_group/equipment_available": "adult_scale stethoscope thermometer",
+   "equipment_group/equipment_functional": "adult_scale stethoscope",
+   "precautions_group/precautions": "sharps_disposal infectious_storage disinfectant syringes hand_hygiene gloves",
+   "diagnostics_group/diagnostics": "glucose malaria urine_protein pregnancy",
+   "medicines_group/medicines": "amoxicillin ors zinc act oxytocin paracetamol magnesium gentamicin",
+   "support/supervision_visits_last_quarter": "1",
+   "score_amenities": "28.571429",
+   "score_equipment": "33.333333",
+   "score_precautions": "66.666667",
+   "score_diagnostics": "50.0",
+   "score_medicines": "80.0",
+   "readiness_index_device": "51.7",
+   "meta/instanceID": "uuid:7405311e-ce84-4571-990d-8efd6da4d9bb",
+   "meta/instanceName": "C3005-baseline",
+   "__version__": "vVBdfuLxPXHmLQ68SQJNqh",
+   "_xform_id_string": "aETaAPtrs4YLy46FpStUyw",
+   "_uuid": "7405311e-ce84-4571-990d-8efd6da4d9bb",
+   "meta/rootUuid": "uuid:7405311e-ce84-4571-990d-8efd6da4d9bb",
+   "_attachments": [],
+   "_status": "submitted_via_web",
+   "_geolocation": [
+    -0.520637,
+    31.919578
+   ],
+   "_submission_time": "2026-12-23T14:52:35",
+   "_validation_status": {},
+   "_submitted_by": "fieldteam"
+  },
+  {
+   "_id": 14,
+   "formhub/uuid": "cb2203126b3245848e6d1bfecb5b89b8",
+   "start": "2026-02-02T08:34:00.000+03:00",
+   "end": "2026-02-02T08:59:54.090+03:00",
+   "today": "2026-02-02",
+   "deviceid": "tablet-EN-E1",
+   "visit/survey_round": "baseline",
+   "visit/enumerator_id": "EN-E1",
+   "visit/region": "eastern",
+   "visit/district": "E4",
+   "visit/facility": "E4013",
+   "visit/facility_type": "hc2",
+   "visit/gps": "0.631620 34.175603 1189.2 9.6",
+   "consent_group/consent": "yes",
+   "consent_group/respondent_name": "Akello Test",
+   "consent_group/respondent_phone": "0133602149",
+   "profile/catchment_population": "8309",
+   "profile/outpatient_visits_last_month": "431",
+   "profile/staff_total": "7",
+   "profile/staff_present": "6",
+   "staff": [
+    {
+     "staff/cadre": "midwife",
+     "staff/years_of_service": "11",
+     "staff/trained_last_2_years": "no"
+    },
+    {
+     "staff/cadre": "midwife",
+     "staff/years_of_service": "15",
+     "staff/trained_last_2_years": "no"
+    },
+    {
+     "staff/cadre": "nurse",
+     "staff/years_of_service": "3",
+     "staff/trained_last_2_years": "no"
+    }
+   ],
+   "amenities_group/amenities": "power water sanitation comms",
+   "equipment_group/equipment_available": "adult_scale thermometer bp_apparatus child_scale",
+   "equipment_group/equipment_functional": "adult_scale thermometer bp_apparatus",
+   "precautions_group/precautions": "sharps_disposal infectious_disposal infectious_storage syringes hand_hygiene gloves guidelines",
+   "diagnostics_group/diagnostics": "malaria pregnancy",
+   "medicines_group/medicines": "amoxicillin ors zinc act magnesium",
+   "support/supervision_visits_last_quarter": "0",
+   "score_amenities": "57.142857",
+   "score_equipment": "50.0",
+   "score_precautions": "77.777778",
+   "score_diagnostics": "25.0",
+   "score_medicines": "50.0",
+   "readiness_index_device": "52.0",
+   "meta/instanceID": "uuid:8c12c8d9-1041-49e9-83f7-ca46e329c0ff",
+   "meta/instanceName": "E4013-baseline",
+   "__version__": "vVBdfuLxPXHmLQ68SQJNqh",
+   "_xform_id_string": "aETaAPtrs4YLy46FpStUyw",
+   "_uuid": "8c12c8d9-1041-49e9-83f7-ca46e329c0ff",
+   "meta/rootUuid": "uuid:8c12c8d9-1041-49e9-83f7-ca46e329c0ff",
+   "_attachments": [],
+   "_status": "submitted_via_web",
+   "_geolocation": [
+    0.63162,
+    34.175603
+   ],
+   "_submission_time": "2026-12-23T14:52:35",
+   "_validation_status": {},
+   "_submitted_by": "fieldteam"
+  }
+ ]
+}
