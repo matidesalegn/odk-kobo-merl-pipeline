@@ -1,0 +1,1008 @@
+{
+ "source": "ODK Central v2026.4.1, local, synthetic records",
+ "project_id": 5,
+ "edited": "uuid:12b42389-34b7-4d92-a749-2365010236a8",
+ "deleted": "uuid:206efc20-c131-4ccc-a1cc-a19e972aaf86",
+ "runs": [
+  {
+   "step": "first",
+   "result": {
+    "rows_read": 4,
+    "submissions_written": 4,
+    "staff_written": 8,
+    "deleted": 0,
+    "silver_written": 12
+   },
+   "calls": [
+    {
+     "path": "/projects/5/forms/facility_readiness",
+     "params": null,
+     "body": {
+      "projectId": 5,
+      "xmlFormId": "facility_readiness",
+      "state": "open",
+      "enketoId": "g9hv40GY36NxymC2Icd68iOzhwruHot",
+      "enketoOnceId": "cad67c2112afecd4bdcb3be4562acff79021a3b896fabe9df9ac48f377d5b1d5",
+      "createdAt": "2026-12-23T15:32:07.687Z",
+      "updatedAt": "2026-12-23T15:32:07.756Z",
+      "webformsEnabled": true,
+      "autosaveEnabled": true,
+      "keyId": null,
+      "version": "2026011501",
+      "hash": "ed888413242b6895b4ced304cf0d92d4",
+      "sha": "07d7fd5c66820d5cc9d9cecac180484068ff665b",
+      "sha256": "44bd2422403c47a774a3d0072cd18d1487fb0dc2c8a119c380c33552dcc2199d",
+      "draftToken": null,
+      "publishedAt": "2026-12-23T15:32:07.755Z",
+      "name": "Facility readiness survey (synthetic data)"
+     }
+    },
+    {
+     "path": "/projects/5/forms/facility_readiness.svc/Submissions",
+     "params": {
+      "$top": 250
+     },
+     "body": {
+      "value": [
+       {
+        "start": "2026-02-02T08:42:00.000+03:00",
+        "end": "2026-02-02T09:15:41.615+03:00",
+        "today": "2026-02-02",
+        "deviceid": "tablet-EN-E4",
+        "visit": {
+         "survey_round": "baseline",
+         "enumerator_id": "EN-E4",
+         "region": "eastern",
+         "district": "E3",
+         "facility": "E3010",
+         "facility_type": "hc2",
+         "gps": {
+          "type": "Point",
+          "coordinates": [
+           33.227249,
+           0.847512,
+           1345.3
+          ],
+          "properties": {
+           "accuracy": 9
+          }
+         }
+        },
+        "consent_group": {
+         "consent_text": null,
+         "consent": "yes",
+         "respondent_name": "Etyang Placeholder",
+         "respondent_phone": "0516020113"
+        },
+        "profile": {
+         "catchment_population": 10411,
+         "outpatient_visits_last_month": 356,
+         "staff_total": 7,
+         "staff_present": 6
+        },
+        "amenities_group": {
+         "amenities": "power water privacy sanitation comms"
+        },
+        "equipment_group": {
+         "equipment_available": "adult_scale child_scale thermometer stethoscope bp_apparatus light",
+         "equipment_functional": "adult_scale child_scale thermometer stethoscope bp_apparatus light"
+        },
+        "precautions_group": {
+         "precautions": "sharps_disposal infectious_disposal sharps_storage infectious_storage syringes hand_hygiene gloves guidelines"
+        },
+        "diagnostics_group": {
+         "diagnostics": "malaria urine_protein hiv"
+        },
+        "medicines_group": {
+         "medicines": "amoxicillin ors zinc act oxytocin paracetamol amlodipine magnesium gentamicin"
+        },
+        "support": {
+         "supervision_visits_last_quarter": 0,
+         "kit_received": null,
+         "kit_condition": null
+        },
+        "remarks": null,
+        "score_amenities": "71.428571",
+        "score_equipment": "100.0",
+        "score_precautions": "88.888889",
+        "score_diagnostics": "37.5",
+        "score_medicines": "90.0",
+        "readiness_index_device": "77.6",
+        "readiness_note": null,
+        "meta": {
+         "instanceID": "uuid:448421c7-c2c8-46b3-a063-e6ea874e1449",
+         "instanceName": "E3010-baseline"
+        },
+        "__id": "uuid:448421c7-c2c8-46b3-a063-e6ea874e1449",
+        "__system": {
+         "submissionDate": "2026-12-23T15:32:08.575Z",
+         "updatedAt": null,
+         "submitterId": "5",
+         "submitterName": "admin@example.org",
+         "attachmentsPresent": 0,
+         "attachmentsExpected": 0,
+         "status": null,
+         "reviewState": null,
+         "deviceId": null,
+         "edits": 0,
+         "formVersion": "2026011501",
+         "deletedAt": null
+        },
+        "staff@odata.navigationLink": "Submissions('uuid%3A448421c7-c2c8-46b3-a063-e6ea874e1449')/staff"
+       },
+       {
+        "start": "2026-02-02T12:06:00.000+03:00",
+        "end": "2026-02-02T13:04:56.993+03:00",
+        "today": "2026-02-02",
+        "deviceid": "tablet-EN-W1",
+        "visit": {
+         "survey_round": "baseline",
+         "enumerator_id": "EN-W1",
+         "region": "western",
+         "district": "W2",
+         "facility": "W2044",
+         "facility_type": "hc4",
+         "gps": {
+          "type": "Point",
+          "coordinates": [
+           29.779599,
+           -0.032728,
+           1399.5
+          ],
+          "properties": {
+           "accuracy": 4
+          }
+         }
+        },
+        "consent_group": {
+         "consent_text": null,
+         "consent": "yes",
+         "respondent_name": "Pacutho Test",
+         "respondent_phone": "0797726682"
+        },
+        "profile": {
+         "catchment_population": null,
+         "outpatient_visits_last_month": null,
+         "staff_total": 43,
+         "staff_present": 33
+        },
+        "amenities_group": {
+         "amenities": "power water sanitation computer transport"
+        },
+        "equipment_group": {
+         "equipment_available": "adult_scale child_scale thermometer stethoscope bp_apparatus",
+         "equipment_functional": "adult_scale child_scale thermometer stethoscope bp_apparatus"
+        },
+        "precautions_group": {
+         "precautions": "sharps_disposal infectious_disposal sharps_storage infectious_storage disinfectant syringes hand_hygiene guidelines"
+        },
+        "diagnostics_group": {
+         "diagnostics": "haemoglobin glucose malaria urine_protein urine_glucose hiv syphilis pregnancy"
+        },
+        "medicines_group": {
+         "medicines": "amoxicillin ors zinc act oxytocin paracetamol metformin magnesium"
+        },
+        "support": {
+         "supervision_visits_last_quarter": 1,
+         "kit_received": null,
+         "kit_condition": null
+        },
+        "remarks": null,
+        "score_amenities": "71.428571",
+        "score_equipment": "83.333333",
+        "score_precautions": "88.888889",
+        "score_diagnostics": "100.0",
+        "score_medicines": "80.0",
+        "readiness_index_device": "84.7",
+        "readiness_note": null,
+        "meta": {
+         "instanceID": "uuid:206efc20-c131-4ccc-a1cc-a19e972aaf86",
+         "instanceName": "W2044-baseline"
+        },
+        "__id": "uuid:206efc20-c131-4ccc-a1cc-a19e972aaf86",
+        "__system": {
+         "submissionDate": "2026-12-23T15:32:08.544Z",
+         "updatedAt": null,
+         "submitterId": "5",
+         "submitterName": "admin@example.org",
+         "attachmentsPresent": 0,
+         "attachmentsExpected": 0,
+         "status": null,
+         "reviewState": null,
+         "deviceId": null,
+         "edits": 0,
+         "formVersion": "2026011501",
+         "deletedAt": null
+        },
+        "staff@odata.navigationLink": "Submissions('uuid%3A206efc20-c131-4ccc-a1cc-a19e972aaf86')/staff"
+       },
+       {
+        "start": "2026-02-02T08:53:00.000+03:00",
+        "end": "2026-02-02T09:54:44.144+03:00",
+        "today": "2026-02-02",
+        "deviceid": "tablet-EN-N1",
+        "visit": {
+         "survey_round": "baseline",
+         "enumerator_id": "EN-N1",
+         "region": "northern",
+         "district": "N4",
+         "facility": "N4045",
+         "facility_type": "hc3",
+         "gps": {
+          "type": "Point",
+          "coordinates": [
+           31.700567,
+           3.234229,
+           1157.7
+          ],
+          "properties": {
+           "accuracy": 4.2
+          }
+         }
+        },
+        "consent_group": {
+         "consent_text": null,
+         "consent": "yes",
+         "respondent_name": "Mirembe Fictional",
+         "respondent_phone": "0968743035"
+        },
+        "profile": {
+         "catchment_population": 11464,
+         "outpatient_visits_last_month": 888,
+         "staff_total": 19,
+         "staff_present": 11
+        },
+        "amenities_group": {
+         "amenities": "power water privacy comms transport"
+        },
+        "equipment_group": {
+         "equipment_available": "adult_scale thermometer stethoscope bp_apparatus child_scale",
+         "equipment_functional": "adult_scale thermometer stethoscope bp_apparatus"
+        },
+        "precautions_group": {
+         "precautions": "sharps_disposal sharps_storage disinfectant syringes hand_hygiene"
+        },
+        "diagnostics_group": {
+         "diagnostics": "haemoglobin glucose malaria urine_protein hiv syphilis pregnancy"
+        },
+        "medicines_group": {
+         "medicines": "ors zinc act magnesium gentamicin"
+        },
+        "support": {
+         "supervision_visits_last_quarter": 1,
+         "kit_received": null,
+         "kit_condition": null
+        },
+        "remarks": null,
+        "score_amenities": "71.428571",
+        "score_equipment": "66.666667",
+        "score_precautions": "55.555556",
+        "score_diagnostics": "87.5",
+        "score_medicines": "50.0",
+        "readiness_index_device": "66.2",
+        "readiness_note": null,
+        "meta": {
+         "instanceID": "uuid:12b42389-34b7-4d92-a749-2365010236a8",
+         "instanceName": "N4045-baseline"
+        },
+        "__id": "uuid:12b42389-34b7-4d92-a749-2365010236a8",
+        "__system": {
+         "submissionDate": "2026-12-23T15:32:08.499Z",
+         "updatedAt": null,
+         "submitterId": "5",
+         "submitterName": "admin@example.org",
+         "attachmentsPresent": 0,
+         "attachmentsExpected": 0,
+         "status": null,
+         "reviewState": null,
+         "deviceId": null,
+         "edits": 0,
+         "formVersion": "2026011501",
+         "deletedAt": null
+        },
+        "staff@odata.navigationLink": "Submissions('uuid%3A12b42389-34b7-4d92-a749-2365010236a8')/staff"
+       },
+       {
+        "start": "2026-02-02T12:01:00.000+03:00",
+        "end": "2026-02-02T12:29:35.586+03:00",
+        "today": "2026-02-02",
+        "deviceid": "tablet-EN-N4",
+        "visit": {
+         "survey_round": "baseline",
+         "enumerator_id": "EN-N4",
+         "region": "northern",
+         "district": "N3",
+         "facility": "N3024",
+         "facility_type": "hc2",
+         "gps": {
+          "type": "Point",
+          "coordinates": [
+           31.237213,
+           2.611109,
+           1356.8
+          ],
+          "properties": {
+           "accuracy": 4.5
+          }
+         }
+        },
+        "consent_group": {
+         "consent_text": null,
+         "consent": "yes",
+         "respondent_name": "Ssali Example",
+         "respondent_phone": "0901477142"
+        },
+        "profile": {
+         "catchment_population": 5595,
+         "outpatient_visits_last_month": 434,
+         "staff_total": 6,
+         "staff_present": 6
+        },
+        "amenities_group": {
+         "amenities": "power water privacy sanitation comms"
+        },
+        "equipment_group": {
+         "equipment_available": "adult_scale child_scale thermometer stethoscope bp_apparatus",
+         "equipment_functional": "adult_scale child_scale thermometer stethoscope bp_apparatus"
+        },
+        "precautions_group": {
+         "precautions": "sharps_disposal infectious_disposal sharps_storage infectious_storage syringes hand_hygiene gloves"
+        },
+        "diagnostics_group": {
+         "diagnostics": "malaria urine_protein urine_glucose syphilis pregnancy"
+        },
+        "medicines_group": {
+         "medicines": "amoxicillin ors zinc act oxytocin paracetamol metformin magnesium gentamicin"
+        },
+        "support": {
+         "supervision_visits_last_quarter": 1,
+         "kit_received": null,
+         "kit_condition": null
+        },
+        "remarks": null,
+        "score_amenities": "71.428571",
+        "score_equipment": "83.333333",
+        "score_precautions": "77.777778",
+        "score_diagnostics": "62.5",
+        "score_medicines": "90.0",
+        "readiness_index_device": "77.0",
+        "readiness_note": null,
+        "meta": {
+         "instanceID": "uuid:0936f660-fe4f-4563-bd7b-bfbadee2d692",
+         "instanceName": "N3024-baseline"
+        },
+        "__id": "uuid:0936f660-fe4f-4563-bd7b-bfbadee2d692",
+        "__system": {
+         "submissionDate": "2026-12-23T15:32:08.457Z",
+         "updatedAt": null,
+         "submitterId": "5",
+         "submitterName": "admin@example.org",
+         "attachmentsPresent": 0,
+         "attachmentsExpected": 0,
+         "status": null,
+         "reviewState": null,
+         "deviceId": null,
+         "edits": 0,
+         "formVersion": "2026011501",
+         "deletedAt": null
+        },
+        "staff@odata.navigationLink": "Submissions('uuid%3A0936f660-fe4f-4563-bd7b-bfbadee2d692')/staff"
+       }
+      ],
+      "@odata.context": "https://central.example/v1/projects/5/forms/facility_readiness.svc/$metadata#Submissions"
+     }
+    },
+    {
+     "path": "/projects/5/forms/facility_readiness.svc/Submissions",
+     "params": {
+      "$top": 250,
+      "$filter": "__system/deletedAt ge 2000-01-01T00:00:00.000Z"
+     },
+     "body": {
+      "value": [],
+      "@odata.context": "https://central.example/v1/projects/5/forms/facility_readiness.svc/$metadata#Submissions"
+     }
+    },
+    {
+     "path": "/projects/5/forms/facility_readiness.svc/Submissions.staff",
+     "params": {
+      "$top": 1000
+     },
+     "body": {
+      "value": [
+       {
+        "cadre": "clinical_officer",
+        "years_of_service": 28,
+        "trained_last_2_years": "yes",
+        "__id": "8aead75cdaef65970c312bf6bfeb45e038909128",
+        "__Submissions-id": "uuid:448421c7-c2c8-46b3-a063-e6ea874e1449"
+       },
+       {
+        "cadre": "other",
+        "years_of_service": 16,
+        "trained_last_2_years": "yes",
+        "__id": "bdee02c55e4e0e2525869845d0c078bf5d6f368a",
+        "__Submissions-id": "uuid:448421c7-c2c8-46b3-a063-e6ea874e1449"
+       },
+       {
+        "cadre": "midwife",
+        "years_of_service": 5,
+        "trained_last_2_years": "no",
+        "__id": "c32383324f78e6f852be2c0b85647ef15b2be891",
+        "__Submissions-id": "uuid:206efc20-c131-4ccc-a1cc-a19e972aaf86"
+       },
+       {
+        "cadre": "clinical_officer",
+        "years_of_service": 21,
+        "trained_last_2_years": "no",
+        "__id": "76451885eb7b7b459e7d515896a83b24972fcd70",
+        "__Submissions-id": "uuid:12b42389-34b7-4d92-a749-2365010236a8"
+       },
+       {
+        "cadre": "midwife",
+        "years_of_service": 12,
+        "trained_last_2_years": "yes",
+        "__id": "8fe5d425920c85db116351a08173aba07df5535f",
+        "__Submissions-id": "uuid:12b42389-34b7-4d92-a749-2365010236a8"
+       },
+       {
+        "cadre": "other",
+        "years_of_service": 9,
+        "trained_last_2_years": "no",
+        "__id": "571f999cb3414e6f7783d5fcb38b7945edf344fe",
+        "__Submissions-id": "uuid:0936f660-fe4f-4563-bd7b-bfbadee2d692"
+       },
+       {
+        "cadre": "other",
+        "years_of_service": 24,
+        "trained_last_2_years": "no",
+        "__id": "c5813b5dc8e251949e464a996be0a4ac55991e98",
+        "__Submissions-id": "uuid:0936f660-fe4f-4563-bd7b-bfbadee2d692"
+       },
+       {
+        "cadre": "lab",
+        "years_of_service": 1,
+        "trained_last_2_years": "no",
+        "__id": "83f65b98c5b41a2e1dceee19e49324218ff46c97",
+        "__Submissions-id": "uuid:0936f660-fe4f-4563-bd7b-bfbadee2d692"
+       }
+      ],
+      "@odata.context": "https://central.example/v1/projects/5/forms/facility_readiness.svc/$metadata#Submissions.staff"
+     }
+    }
+   ]
+  },
+  {
+   "step": "changed",
+   "result": {
+    "rows_read": 3,
+    "submissions_written": 2,
+    "staff_written": 1,
+    "deleted": 1,
+    "silver_written": 3
+   },
+   "calls": [
+    {
+     "path": "/projects/5/forms/facility_readiness",
+     "params": null,
+     "body": {
+      "projectId": 5,
+      "xmlFormId": "facility_readiness",
+      "state": "open",
+      "enketoId": "g9hv40GY36NxymC2Icd68iOzhwruHot",
+      "enketoOnceId": "cad67c2112afecd4bdcb3be4562acff79021a3b896fabe9df9ac48f377d5b1d5",
+      "createdAt": "2026-12-23T15:32:07.687Z",
+      "updatedAt": "2026-12-23T15:32:07.756Z",
+      "webformsEnabled": true,
+      "autosaveEnabled": true,
+      "keyId": null,
+      "version": "2026011501",
+      "hash": "ed888413242b6895b4ced304cf0d92d4",
+      "sha": "07d7fd5c66820d5cc9d9cecac180484068ff665b",
+      "sha256": "44bd2422403c47a774a3d0072cd18d1487fb0dc2c8a119c380c33552dcc2199d",
+      "draftToken": null,
+      "publishedAt": "2026-12-23T15:32:07.755Z",
+      "name": "Facility readiness survey (synthetic data)"
+     }
+    },
+    {
+     "path": "/projects/5/forms/facility_readiness.svc/Submissions",
+     "params": {
+      "$top": 250,
+      "$filter": "__system/submissionDate ge 2026-12-23T15:32:08.575Z or __system/updatedAt ge 2026-12-23T15:32:08.575Z"
+     },
+     "body": {
+      "value": [
+       {
+        "start": "2026-02-02T08:42:00.000+03:00",
+        "end": "2026-02-02T09:15:41.615+03:00",
+        "today": "2026-02-02",
+        "deviceid": "tablet-EN-E4",
+        "visit": {
+         "survey_round": "baseline",
+         "enumerator_id": "EN-E4",
+         "region": "eastern",
+         "district": "E3",
+         "facility": "E3010",
+         "facility_type": "hc2",
+         "gps": {
+          "type": "Point",
+          "coordinates": [
+           33.227249,
+           0.847512,
+           1345.3
+          ],
+          "properties": {
+           "accuracy": 9
+          }
+         }
+        },
+        "consent_group": {
+         "consent_text": null,
+         "consent": "yes",
+         "respondent_name": "Etyang Placeholder",
+         "respondent_phone": "0516020113"
+        },
+        "profile": {
+         "catchment_population": 10411,
+         "outpatient_visits_last_month": 356,
+         "staff_total": 7,
+         "staff_present": 6
+        },
+        "amenities_group": {
+         "amenities": "power water privacy sanitation comms"
+        },
+        "equipment_group": {
+         "equipment_available": "adult_scale child_scale thermometer stethoscope bp_apparatus light",
+         "equipment_functional": "adult_scale child_scale thermometer stethoscope bp_apparatus light"
+        },
+        "precautions_group": {
+         "precautions": "sharps_disposal infectious_disposal sharps_storage infectious_storage syringes hand_hygiene gloves guidelines"
+        },
+        "diagnostics_group": {
+         "diagnostics": "malaria urine_protein hiv"
+        },
+        "medicines_group": {
+         "medicines": "amoxicillin ors zinc act oxytocin paracetamol amlodipine magnesium gentamicin"
+        },
+        "support": {
+         "supervision_visits_last_quarter": 0,
+         "kit_received": null,
+         "kit_condition": null
+        },
+        "remarks": null,
+        "score_amenities": "71.428571",
+        "score_equipment": "100.0",
+        "score_precautions": "88.888889",
+        "score_diagnostics": "37.5",
+        "score_medicines": "90.0",
+        "readiness_index_device": "77.6",
+        "readiness_note": null,
+        "meta": {
+         "instanceID": "uuid:448421c7-c2c8-46b3-a063-e6ea874e1449",
+         "instanceName": "E3010-baseline"
+        },
+        "__id": "uuid:448421c7-c2c8-46b3-a063-e6ea874e1449",
+        "__system": {
+         "submissionDate": "2026-12-23T15:32:08.575Z",
+         "updatedAt": null,
+         "submitterId": "5",
+         "submitterName": "admin@example.org",
+         "attachmentsPresent": 0,
+         "attachmentsExpected": 0,
+         "status": null,
+         "reviewState": null,
+         "deviceId": null,
+         "edits": 0,
+         "formVersion": "2026011501",
+         "deletedAt": null
+        },
+        "staff@odata.navigationLink": "Submissions('uuid%3A448421c7-c2c8-46b3-a063-e6ea874e1449')/staff"
+       },
+       {
+        "start": "2026-02-02T08:53:00.000+03:00",
+        "end": "2026-02-02T09:54:44.144+03:00",
+        "today": "2026-02-02",
+        "deviceid": "tablet-EN-N1",
+        "visit": {
+         "survey_round": "baseline",
+         "enumerator_id": "EN-N1",
+         "region": "northern",
+         "district": "N4",
+         "facility": "N4045",
+         "facility_type": "hc3",
+         "gps": {
+          "type": "Point",
+          "coordinates": [
+           31.700567,
+           3.234229,
+           1157.7
+          ],
+          "properties": {
+           "accuracy": 4.2
+          }
+         }
+        },
+        "consent_group": {
+         "consent_text": null,
+         "consent": "yes",
+         "respondent_name": "Mirembe Fictional",
+         "respondent_phone": "0968743035"
+        },
+        "profile": {
+         "catchment_population": 11464,
+         "outpatient_visits_last_month": 888,
+         "staff_total": 19,
+         "staff_present": 11
+        },
+        "amenities_group": {
+         "amenities": "power water privacy comms transport"
+        },
+        "equipment_group": {
+         "equipment_available": "adult_scale thermometer stethoscope bp_apparatus child_scale",
+         "equipment_functional": "adult_scale thermometer stethoscope bp_apparatus"
+        },
+        "precautions_group": {
+         "precautions": "sharps_disposal sharps_storage disinfectant syringes hand_hygiene"
+        },
+        "diagnostics_group": {
+         "diagnostics": "haemoglobin glucose malaria urine_protein hiv syphilis pregnancy"
+        },
+        "medicines_group": {
+         "medicines": "zinc"
+        },
+        "support": {
+         "supervision_visits_last_quarter": 1,
+         "kit_received": null,
+         "kit_condition": null
+        },
+        "remarks": null,
+        "score_amenities": "71.428571",
+        "score_equipment": "66.666667",
+        "score_precautions": "55.555556",
+        "score_diagnostics": "87.5",
+        "score_medicines": "50.0",
+        "readiness_index_device": "66.2",
+        "readiness_note": null,
+        "meta": {
+         "instanceID": "uuid:00000000-0000-4000-8000-000000000001",
+         "instanceName": "N4045-baseline"
+        },
+        "__id": "uuid:12b42389-34b7-4d92-a749-2365010236a8",
+        "__system": {
+         "submissionDate": "2026-12-23T15:32:08.499Z",
+         "updatedAt": "2026-12-23T15:32:09.037Z",
+         "submitterId": "5",
+         "submitterName": "admin@example.org",
+         "attachmentsPresent": 0,
+         "attachmentsExpected": 0,
+         "status": null,
+         "reviewState": "edited",
+         "deviceId": null,
+         "edits": 1,
+         "formVersion": "2026011501",
+         "deletedAt": null
+        },
+        "staff@odata.navigationLink": "Submissions('uuid%3A12b42389-34b7-4d92-a749-2365010236a8')/staff"
+       }
+      ],
+      "@odata.context": "https://central.example/v1/projects/5/forms/facility_readiness.svc/$metadata#Submissions"
+     }
+    },
+    {
+     "path": "/projects/5/forms/facility_readiness.svc/Submissions",
+     "params": {
+      "$top": 250,
+      "$filter": "__system/deletedAt ge 2026-12-23T15:32:08.575Z"
+     },
+     "body": {
+      "value": [
+       {
+        "start": "2026-02-02T12:06:00.000+03:00",
+        "end": "2026-02-02T13:04:56.993+03:00",
+        "today": "2026-02-02",
+        "deviceid": "tablet-EN-W1",
+        "visit": {
+         "survey_round": "baseline",
+         "enumerator_id": "EN-W1",
+         "region": "western",
+         "district": "W2",
+         "facility": "W2044",
+         "facility_type": "hc4",
+         "gps": {
+          "type": "Point",
+          "coordinates": [
+           29.779599,
+           -0.032728,
+           1399.5
+          ],
+          "properties": {
+           "accuracy": 4
+          }
+         }
+        },
+        "consent_group": {
+         "consent_text": null,
+         "consent": "yes",
+         "respondent_name": "Pacutho Test",
+         "respondent_phone": "0797726682"
+        },
+        "profile": {
+         "catchment_population": null,
+         "outpatient_visits_last_month": null,
+         "staff_total": 43,
+         "staff_present": 33
+        },
+        "amenities_group": {
+         "amenities": "power water sanitation computer transport"
+        },
+        "equipment_group": {
+         "equipment_available": "adult_scale child_scale thermometer stethoscope bp_apparatus",
+         "equipment_functional": "adult_scale child_scale thermometer stethoscope bp_apparatus"
+        },
+        "precautions_group": {
+         "precautions": "sharps_disposal infectious_disposal sharps_storage infectious_storage disinfectant syringes hand_hygiene guidelines"
+        },
+        "diagnostics_group": {
+         "diagnostics": "haemoglobin glucose malaria urine_protein urine_glucose hiv syphilis pregnancy"
+        },
+        "medicines_group": {
+         "medicines": "amoxicillin ors zinc act oxytocin paracetamol metformin magnesium"
+        },
+        "support": {
+         "supervision_visits_last_quarter": 1,
+         "kit_received": null,
+         "kit_condition": null
+        },
+        "remarks": null,
+        "score_amenities": "71.428571",
+        "score_equipment": "83.333333",
+        "score_precautions": "88.888889",
+        "score_diagnostics": "100.0",
+        "score_medicines": "80.0",
+        "readiness_index_device": "84.7",
+        "readiness_note": null,
+        "meta": {
+         "instanceID": "uuid:206efc20-c131-4ccc-a1cc-a19e972aaf86",
+         "instanceName": "W2044-baseline"
+        },
+        "__id": "uuid:206efc20-c131-4ccc-a1cc-a19e972aaf86",
+        "__system": {
+         "submissionDate": "2026-12-23T15:32:08.544Z",
+         "updatedAt": null,
+         "submitterId": "5",
+         "submitterName": "admin@example.org",
+         "attachmentsPresent": 0,
+         "attachmentsExpected": 0,
+         "status": null,
+         "reviewState": null,
+         "deviceId": null,
+         "edits": 0,
+         "formVersion": "2026011501",
+         "deletedAt": "2026-12-23T15:32:09.049Z"
+        },
+        "staff@odata.navigationLink": "Submissions('uuid%3A206efc20-c131-4ccc-a1cc-a19e972aaf86')/staff"
+       }
+      ],
+      "@odata.context": "https://central.example/v1/projects/5/forms/facility_readiness.svc/$metadata#Submissions"
+     }
+    },
+    {
+     "path": "/projects/5/forms/facility_readiness.svc/Submissions.staff",
+     "params": {
+      "$top": 1000,
+      "$filter": "$root/Submissions/__system/submissionDate ge 2026-12-23T15:32:08.575Z or $root/Submissions/__system/updatedAt ge 2026-12-23T15:32:08.575Z"
+     },
+     "body": {
+      "value": [
+       {
+        "cadre": "clinical_officer",
+        "years_of_service": 28,
+        "trained_last_2_years": "yes",
+        "__id": "8aead75cdaef65970c312bf6bfeb45e038909128",
+        "__Submissions-id": "uuid:448421c7-c2c8-46b3-a063-e6ea874e1449"
+       },
+       {
+        "cadre": "other",
+        "years_of_service": 16,
+        "trained_last_2_years": "yes",
+        "__id": "bdee02c55e4e0e2525869845d0c078bf5d6f368a",
+        "__Submissions-id": "uuid:448421c7-c2c8-46b3-a063-e6ea874e1449"
+       },
+       {
+        "cadre": "clinical_officer",
+        "years_of_service": 21,
+        "trained_last_2_years": "no",
+        "__id": "76451885eb7b7b459e7d515896a83b24972fcd70",
+        "__Submissions-id": "uuid:12b42389-34b7-4d92-a749-2365010236a8"
+       },
+       {
+        "cadre": "midwife",
+        "years_of_service": 12,
+        "trained_last_2_years": "yes",
+        "__id": "8fe5d425920c85db116351a08173aba07df5535f",
+        "__Submissions-id": "uuid:12b42389-34b7-4d92-a749-2365010236a8"
+       }
+      ],
+      "@odata.context": "https://central.example/v1/projects/5/forms/facility_readiness.svc/$metadata#Submissions.staff"
+     }
+    },
+    {
+     "path": "/projects/5/forms/facility_readiness/submissions/uuid:12b42389-34b7-4d92-a749-2365010236a8/diffs",
+     "params": null,
+     "body": {
+      "uuid:00000000-0000-4000-8000-000000000001": [
+       {
+        "old": "ors zinc act magnesium gentamicin",
+        "new": "zinc",
+        "path": [
+         "medicines_group",
+         "medicines"
+        ]
+       },
+       {
+        "old": "uuid:12b42389-34b7-4d92-a749-2365010236a8",
+        "new": "uuid:00000000-0000-4000-8000-000000000001",
+        "path": [
+         "meta",
+         "instanceID"
+        ]
+       },
+       {
+        "new": "uuid:12b42389-34b7-4d92-a749-2365010236a8",
+        "path": [
+         "meta",
+         "deprecatedID"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": "again",
+   "result": {
+    "rows_read": 1,
+    "submissions_written": 0,
+    "staff_written": 0,
+    "deleted": 1,
+    "silver_written": 0
+   },
+   "calls": [
+    {
+     "path": "/projects/5/forms/facility_readiness",
+     "params": null,
+     "body": {
+      "projectId": 5,
+      "xmlFormId": "facility_readiness",
+      "state": "open",
+      "enketoId": "g9hv40GY36NxymC2Icd68iOzhwruHot",
+      "enketoOnceId": "cad67c2112afecd4bdcb3be4562acff79021a3b896fabe9df9ac48f377d5b1d5",
+      "createdAt": "2026-12-23T15:32:07.687Z",
+      "updatedAt": "2026-12-23T15:32:07.756Z",
+      "webformsEnabled": true,
+      "autosaveEnabled": true,
+      "keyId": null,
+      "version": "2026011501",
+      "hash": "ed888413242b6895b4ced304cf0d92d4",
+      "sha": "07d7fd5c66820d5cc9d9cecac180484068ff665b",
+      "sha256": "44bd2422403c47a774a3d0072cd18d1487fb0dc2c8a119c380c33552dcc2199d",
+      "draftToken": null,
+      "publishedAt": "2026-12-23T15:32:07.755Z",
+      "name": "Facility readiness survey (synthetic data)"
+     }
+    },
+    {
+     "path": "/projects/5/forms/facility_readiness.svc/Submissions",
+     "params": {
+      "$top": 250,
+      "$filter": "__system/submissionDate ge 2026-12-23T15:32:09.049Z or __system/updatedAt ge 2026-12-23T15:32:09.049Z"
+     },
+     "body": {
+      "value": [],
+      "@odata.context": "https://central.example/v1/projects/5/forms/facility_readiness.svc/$metadata#Submissions"
+     }
+    },
+    {
+     "path": "/projects/5/forms/facility_readiness.svc/Submissions",
+     "params": {
+      "$top": 250,
+      "$filter": "__system/deletedAt ge 2026-12-23T15:32:09.049Z"
+     },
+     "body": {
+      "value": [
+       {
+        "start": "2026-02-02T12:06:00.000+03:00",
+        "end": "2026-02-02T13:04:56.993+03:00",
+        "today": "2026-02-02",
+        "deviceid": "tablet-EN-W1",
+        "visit": {
+         "survey_round": "baseline",
+         "enumerator_id": "EN-W1",
+         "region": "western",
+         "district": "W2",
+         "facility": "W2044",
+         "facility_type": "hc4",
+         "gps": {
+          "type": "Point",
+          "coordinates": [
+           29.779599,
+           -0.032728,
+           1399.5
+          ],
+          "properties": {
+           "accuracy": 4
+          }
+         }
+        },
+        "consent_group": {
+         "consent_text": null,
+         "consent": "yes",
+         "respondent_name": "Pacutho Test",
+         "respondent_phone": "0797726682"
+        },
+        "profile": {
+         "catchment_population": null,
+         "outpatient_visits_last_month": null,
+         "staff_total": 43,
+         "staff_present": 33
+        },
+        "amenities_group": {
+         "amenities": "power water sanitation computer transport"
+        },
+        "equipment_group": {
+         "equipment_available": "adult_scale child_scale thermometer stethoscope bp_apparatus",
+         "equipment_functional": "adult_scale child_scale thermometer stethoscope bp_apparatus"
+        },
+        "precautions_group": {
+         "precautions": "sharps_disposal infectious_disposal sharps_storage infectious_storage disinfectant syringes hand_hygiene guidelines"
+        },
+        "diagnostics_group": {
+         "diagnostics": "haemoglobin glucose malaria urine_protein urine_glucose hiv syphilis pregnancy"
+        },
+        "medicines_group": {
+         "medicines": "amoxicillin ors zinc act oxytocin paracetamol metformin magnesium"
+        },
+        "support": {
+         "supervision_visits_last_quarter": 1,
+         "kit_received": null,
+         "kit_condition": null
+        },
+        "remarks": null,
+        "score_amenities": "71.428571",
+        "score_equipment": "83.333333",
+        "score_precautions": "88.888889",
+        "score_diagnostics": "100.0",
+        "score_medicines": "80.0",
+        "readiness_index_device": "84.7",
+        "readiness_note": null,
+        "meta": {
+         "instanceID": "uuid:206efc20-c131-4ccc-a1cc-a19e972aaf86",
+         "instanceName": "W2044-baseline"
+        },
+        "__id": "uuid:206efc20-c131-4ccc-a1cc-a19e972aaf86",
+        "__system": {
+         "submissionDate": "2026-12-23T15:32:08.544Z",
+         "updatedAt": null,
+         "submitterId": "5",
+         "submitterName": "admin@example.org",
+         "attachmentsPresent": 0,
+         "attachmentsExpected": 0,
+         "status": null,
+         "reviewState": null,
+         "deviceId": null,
+         "edits": 0,
+         "formVersion": "2026011501",
+         "deletedAt": "2026-12-23T15:32:09.049Z"
+        },
+        "staff@odata.navigationLink": "Submissions('uuid%3A206efc20-c131-4ccc-a1cc-a19e972aaf86')/staff"
+       }
+      ],
+      "@odata.context": "https://central.example/v1/projects/5/forms/facility_readiness.svc/$metadata#Submissions"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -5,7 +5,7 @@ Nothing here is evidence about a real programme.**
 
 The method was fixed in the [pre-analysis plan](pre-analysis-plan.md), which was committed before the endline
 data was generated. The generator refuses to make an endline without the plan, and it stores the plan's
-SHA-256. The git tag `pre-analysis-plan` marks the commit. The author wrote the generator and knew the
+SHA-256. The plan is commit `7a6fe10`. The author wrote the generator and knew the
 planted effect, so the plan is not blind.
 
 ## Questions
