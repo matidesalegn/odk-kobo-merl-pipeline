@@ -64,7 +64,7 @@ powerbi: ## Write the Power BI model, the report files and the expected DAX answ
 	$(PY) python powerbi/tools/build_model.py
 	$(PY) python powerbi/tools/build_report.py
 	$(PY) python powerbi/tools/expected_values.py
-	$(PY) python powerbi/tools/check_model.py powerbi/Merl.SemanticModel/definition
+	$(PY) python powerbi/tools/check_model.py powerbi/Merl.SemanticModel/definition | tail -1
 
 preview: ## Draw the layout preview of the Power BI pages (this is not Power BI)
 	$(PY) python powerbi/tools/preview.py

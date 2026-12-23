@@ -13,6 +13,7 @@ import yaml
 from openpyxl import Workbook
 
 from merl.config import ROOT, items, programme
+from merl.exports import save_stable
 from merl.synth.frame import read_sample
 
 SRC = ROOT / "forms" / "src"
@@ -92,6 +93,6 @@ def main() -> list[str]:
     paths = []
     for version in versions():
         path = OUT / version["file"]
-        workbook_for(version).save(path)
+        save_stable(workbook_for(version), path)
         paths.append(str(path.relative_to(ROOT)))
     return paths

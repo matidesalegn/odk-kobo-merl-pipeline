@@ -23,14 +23,18 @@ def one(measure: str, *filters: str) -> str:
     return f'EVALUATE ROW ( "v", CALCULATE ( {inside} ) )' if filters else f'EVALUATE ROW ( "v", [{measure}] )'
 
 
+def tidy(value):
+    return round(value, 9) if isinstance(value, float) else value
+
+
 def build(con) -> list[dict]:
     tests: list[dict] = []
 
     def scalar(name: str, dax: str, sql: str, tolerance: float = 1e-6) -> None:
-        tests.append({"name": name, "kind": "scalar", "dax": dax, "expected": con.execute(sql).fetchone()[0], "tolerance": tolerance})
+        tests.append({"name": name, "kind": "scalar", "dax": dax, "expected": tidy(con.execute(sql).fetchone()[0]), "tolerance": tolerance})
 
     def rows(name: str, dax: str, sql: str, tolerance: float = 1e-6) -> None:
-        tests.append({"name": name, "kind": "table", "dax": dax, "expected": [list(r) for r in con.execute(sql).fetchall()], "tolerance": tolerance})
+        tests.append({"name": name, "kind": "table", "dax": dax, "expected": [[tidy(v) for v in r] for r in con.execute(sql).fetchall()], "tolerance": tolerance})
 
     # every indicator: actual, target and achievement at the endline, baseline where there is one
     for code, kind, scope, base in con.execute("select indicator_code, kind, scope, baseline_round from reference.indicators order by sort_order").fetchall():
