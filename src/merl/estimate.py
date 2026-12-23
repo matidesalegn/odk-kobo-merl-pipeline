@@ -45,7 +45,7 @@ def analysis_table(con) -> pd.DataFrame:
     """
     df = con.execute(
         """
-        select s.*, f.arm, f.stratum, f.stratum_frame_n, f.stratum_sample_n, f.design_weight, f.facility_name
+        select s.* exclude (region, district_code, facility_type), f.region, f.district_code, f.facility_type, f.arm, f.stratum, f.stratum_frame_n, f.stratum_sample_n, f.design_weight, f.facility_name
         from silver.submissions s join reference.facility_sample f using (facility_id)
         where s.deleted_at is null and s.consent = 'yes' and s.source = 'odk_central'
         qualify row_number() over (partition by facility_id, survey_round order by started_at, submitted_at, instance_id) = 1
