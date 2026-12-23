@@ -28,7 +28,7 @@ ENV
 
 compose=(docker compose --project-name "${CENTRAL_PROJECT:-odk-merl}" --project-directory "$SRC" -f "$SRC/docker-compose.yml")
 if [ -n "${CENTRAL_COMPOSE_OVERRIDE:-}" ]; then compose+=(-f "$CENTRAL_COMPOSE_OVERRIDE"); fi
-printf '%q ' "${compose[@]}" > "$STATE/compose.cmd"
+{ printf '%q ' "${compose[@]}"; echo; } > "$STATE/compose.cmd"
 
 "${compose[@]}" up --detach --build
 
