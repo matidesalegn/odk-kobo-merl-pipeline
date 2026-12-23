@@ -1,0 +1,508 @@
+/// Home of all measures. The indicator measures are generated from config/indicators.yaml.
+table _Measures
+
+	/// Count for an output indicator.
+	measure 'Output Count' = SUM ( 'Output Counts'[Count] )
+		formatString: #,0
+		displayFolder: 1 Indicators
+
+	/// Weighted mean from the stored numerator and denominator, so it is right at every level.
+	measure 'Weighted Mean' = DIVIDE ( SUM ( 'District Results'[Weighted Sum] ), SUM ( 'District Results'[Weight] ) )
+		formatString: 0.0
+		displayFolder: 1 Indicators
+
+	/// Value of one indicator in the latest round in the filter. Blank when more than one indicator is in the filter.
+	measure 'Indicator Value' =
+			VAR LatestOrder = MAX ( Rounds[Round Order] )
+			VAR IndicatorKind = SELECTEDVALUE ( Indicators[Kind] )
+			RETURN
+				IF (
+					HASONEVALUE ( Indicators[Indicator Code] ),
+					CALCULATE (
+						IF ( IndicatorKind = "count", [Output Count], [Weighted Mean] ),
+						KEEPFILTERS ( Rounds[Round Order] = LatestOrder )
+					)
+				)
+		displayFolder: 1 Indicators
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( Indicators[Kind] ) = "count", "#,0", "0.0" )
+
+	/// Indicator value for the group that the indicator covers: supported facilities, or all sampled ones.
+	measure Actual =
+			VAR IndicatorScope = SELECTEDVALUE ( Indicators[Scope] )
+			RETURN
+				IF (
+					IndicatorScope = "supported facilities",
+					CALCULATE ( [Indicator Value], KEEPFILTERS ( 'Study Groups'[Study Group] = "Intervention" ) ),
+					[Indicator Value]
+				)
+		displayFolder: 1 Indicators
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( Indicators[Kind] ) = "count", "#,0", "0.0" )
+
+	/// National target of one indicator for the latest round in the filter. Blank for a count when only some regions are in view, because there are no regional targets.
+	measure Target =
+			VAR LatestOrder = MAX ( Rounds[Round Order] )
+			VAR CountForSomeRegions = SELECTEDVALUE ( Indicators[Kind] ) = "count" && COUNTROWS ( Regions ) < 4
+			RETURN
+				IF (
+					HASONEVALUE ( Indicators[Indicator Code] ) && NOT CountForSomeRegions,
+					CALCULATE ( SUM ( 'Tracking Table'[Target] ), KEEPFILTERS ( Rounds[Round Order] = LatestOrder ) )
+				)
+		displayFolder: 1 Indicators
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( Indicators[Kind] ) = "count", "#,0", "0.0" )
+
+	/// Actual value at baseline, whatever round is selected.
+	measure 'Baseline Value' = CALCULATE ( [Actual], REMOVEFILTERS ( Rounds ), Rounds[Survey Round] = "baseline" )
+		displayFolder: 1 Indicators
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( Indicators[Kind] ) = "count", "#,0", "0.0" )
+
+	/// Actual divided by target.
+	measure 'Achievement %' = DIVIDE ( [Actual], [Target] )
+		formatString: 0%
+		displayFolder: 1 Indicators
+
+	/// Share of the planned change from baseline to target that happened. For outcomes only.
+	measure 'Planned Change Reached %' = IF ( SELECTEDVALUE ( Indicators[Kind] ) <> "count", DIVIDE ( [Actual] - [Baseline Value], [Target] - [Baseline Value] ) )
+		formatString: 0%
+		displayFolder: 1 Indicators
+
+	/// 95% margin of error of the national value, from the pipeline.
+	measure 'Margin of Error' =
+			VAR LatestOrder = MAX ( Rounds[Round Order] )
+			RETURN
+				IF (
+					HASONEVALUE ( Indicators[Indicator Code] ),
+					CALCULATE ( SUM ( 'Tracking Table'[Pipeline Margin] ), KEEPFILTERS ( Rounds[Round Order] = LatestOrder ) )
+				)
+		formatString: 0.0
+		displayFolder: 1 Indicators
+
+	/// Met, close (within 10%) or not met.
+	measure 'Target Status' =
+			SWITCH (
+				TRUE (),
+				ISBLANK ( [Target] ) || ISBLANK ( [Actual] ), "No target",
+				[Actual] >= [Target], "Met",
+				[Actual] >= 0.9 * [Target], "Close",
+				"Not met"
+			)
+		displayFolder: 8 Labels
+
+	/// Outcome value by facility type, region and study group.
+	measure 'Value by Type' =
+			VAR LatestOrder = MAX ( Rounds[Round Order] )
+			RETURN
+				IF (
+					HASONEVALUE ( Indicators[Indicator Code] ),
+					CALCULATE (
+						DIVIDE ( SUM ( 'Type Results'[Weighted Sum] ), SUM ( 'Type Results'[Weight] ) ),
+						KEEPFILTERS ( Rounds[Round Order] = LatestOrder )
+					)
+				)
+		formatString: 0.0
+		displayFolder: 1 Indicators
+
+	/// Facilities behind the outcome values.
+	measure 'Facilities Assessed' =
+			VAR LatestOrder = MAX ( Rounds[Round Order] )
+			RETURN
+				CALCULATE (
+					SUM ( 'District Results'[Facilities] ),
+					KEEPFILTERS ( Indicators[Indicator Code] = "OC1" ),
+					KEEPFILTERS ( Rounds[Round Order] = LatestOrder )
+				)
+		formatString: #,0
+		displayFolder: 1 Indicators
+
+	/// Weighted mean score of a readiness domain.
+	measure 'Domain Score' =
+			VAR LatestOrder = MAX ( Rounds[Round Order] )
+			RETURN
+				CALCULATE (
+					DIVIDE ( SUM ( 'Domain Results'[Weighted Sum] ), SUM ( 'Domain Results'[Weight] ) ),
+					KEEPFILTERS ( Rounds[Round Order] = LatestOrder )
+				)
+		formatString: 0.0
+		displayFolder: 1 Indicators
+
+	/// Facilities assessed: actual, all sampled facilities.
+	measure 'OP1 Actual' = CALCULATE ( [Actual], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OP1" )
+		formatString: #,0
+		displayFolder: 2 By indicator\OP1 Facilities assessed
+
+	/// Facilities assessed: target.
+	measure 'OP1 Target' = CALCULATE ( [Target], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OP1" )
+		formatString: #,0
+		displayFolder: 2 By indicator\OP1 Facilities assessed
+
+	/// Facilities assessed: actual divided by target.
+	measure 'OP1 Achievement %' = CALCULATE ( [Achievement %], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OP1" )
+		formatString: 0%
+		displayFolder: 2 By indicator\OP1 Facilities assessed
+
+	/// Facilities assessed: one line for the card.
+	measure 'OP1 Card Note' =
+			IF (
+				ISBLANK ( [OP1 Target] ),
+				"No target in this round",
+				"Target " & FORMAT ( [OP1 Target], "#,0" ) & ", " & FORMAT ( [OP1 Achievement %], "0%" ) & " reached"
+			)
+		displayFolder: 8 Labels
+
+	/// Facilities assessed: baseline.
+	measure 'OP1 Baseline' = CALCULATE ( [Baseline Value], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OP1" )
+		formatString: #,0
+		displayFolder: 2 By indicator\OP1 Facilities assessed
+
+	/// Supportive supervision visits held: actual, supported facilities.
+	measure 'OP2 Actual' = CALCULATE ( [Actual], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OP2" )
+		formatString: #,0
+		displayFolder: 2 By indicator\OP2 Supportive supervision visits held
+
+	/// Supportive supervision visits held: target.
+	measure 'OP2 Target' = CALCULATE ( [Target], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OP2" )
+		formatString: #,0
+		displayFolder: 2 By indicator\OP2 Supportive supervision visits held
+
+	/// Supportive supervision visits held: actual divided by target.
+	measure 'OP2 Achievement %' = CALCULATE ( [Achievement %], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OP2" )
+		formatString: 0%
+		displayFolder: 2 By indicator\OP2 Supportive supervision visits held
+
+	/// Supportive supervision visits held: one line for the card.
+	measure 'OP2 Card Note' =
+			IF (
+				ISBLANK ( [OP2 Target] ),
+				"No target in this round",
+				"Target " & FORMAT ( [OP2 Target], "#,0" ) & ", " & FORMAT ( [OP2 Achievement %], "0%" ) & " reached"
+			)
+		displayFolder: 8 Labels
+
+	/// Equipment kits delivered: actual, supported facilities.
+	measure 'OP3 Actual' = CALCULATE ( [Actual], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OP3" )
+		formatString: #,0
+		displayFolder: 2 By indicator\OP3 Equipment kits delivered
+
+	/// Equipment kits delivered: target.
+	measure 'OP3 Target' = CALCULATE ( [Target], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OP3" )
+		formatString: #,0
+		displayFolder: 2 By indicator\OP3 Equipment kits delivered
+
+	/// Equipment kits delivered: actual divided by target.
+	measure 'OP3 Achievement %' = CALCULATE ( [Achievement %], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OP3" )
+		formatString: 0%
+		displayFolder: 2 By indicator\OP3 Equipment kits delivered
+
+	/// Equipment kits delivered: one line for the card.
+	measure 'OP3 Card Note' =
+			IF (
+				ISBLANK ( [OP3 Target] ),
+				"No target in this round",
+				"Target " & FORMAT ( [OP3 Target], "#,0" ) & ", " & FORMAT ( [OP3 Achievement %], "0%" ) & " reached"
+			)
+		displayFolder: 8 Labels
+
+	/// Mean readiness index: actual, supported facilities.
+	measure 'OC1 Actual' = CALCULATE ( [Actual], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC1" )
+		formatString: 0.0
+		displayFolder: 2 By indicator\OC1 Mean readiness index
+
+	/// Mean readiness index: target.
+	measure 'OC1 Target' = CALCULATE ( [Target], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC1" )
+		formatString: 0.0
+		displayFolder: 2 By indicator\OC1 Mean readiness index
+
+	/// Mean readiness index: actual divided by target.
+	measure 'OC1 Achievement %' = CALCULATE ( [Achievement %], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC1" )
+		formatString: 0%
+		displayFolder: 2 By indicator\OC1 Mean readiness index
+
+	/// Mean readiness index: one line for the card.
+	measure 'OC1 Card Note' =
+			IF (
+				ISBLANK ( [OC1 Target] ),
+				"No target in this round",
+				"Target " & FORMAT ( [OC1 Target], "0" ) & ", " & FORMAT ( [OC1 Achievement %], "0%" ) & " reached"
+			)
+		displayFolder: 8 Labels
+
+	/// Mean readiness index: baseline.
+	measure 'OC1 Baseline' = CALCULATE ( [Baseline Value], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC1" )
+		formatString: 0.0
+		displayFolder: 2 By indicator\OC1 Mean readiness index
+
+	/// Facilities with a readiness index of 70 or more: actual, supported facilities.
+	measure 'OC2 Actual' = CALCULATE ( [Actual], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC2" )
+		formatString: 0.0
+		displayFolder: 2 By indicator\OC2 Facilities with a readiness index of 70 or more
+
+	/// Facilities with a readiness index of 70 or more: target.
+	measure 'OC2 Target' = CALCULATE ( [Target], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC2" )
+		formatString: 0.0
+		displayFolder: 2 By indicator\OC2 Facilities with a readiness index of 70 or more
+
+	/// Facilities with a readiness index of 70 or more: actual divided by target.
+	measure 'OC2 Achievement %' = CALCULATE ( [Achievement %], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC2" )
+		formatString: 0%
+		displayFolder: 2 By indicator\OC2 Facilities with a readiness index of 70 or more
+
+	/// Facilities with a readiness index of 70 or more: one line for the card.
+	measure 'OC2 Card Note' =
+			IF (
+				ISBLANK ( [OC2 Target] ),
+				"No target in this round",
+				"Target " & FORMAT ( [OC2 Target], "0" ) & ", " & FORMAT ( [OC2 Achievement %], "0%" ) & " reached"
+			)
+		displayFolder: 8 Labels
+
+	/// Facilities with a readiness index of 70 or more: baseline.
+	measure 'OC2 Baseline' = CALCULATE ( [Baseline Value], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC2" )
+		formatString: 0.0
+		displayFolder: 2 By indicator\OC2 Facilities with a readiness index of 70 or more
+
+	/// Facilities with all tracer medicines in stock: actual, supported facilities.
+	measure 'OC3 Actual' = CALCULATE ( [Actual], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC3" )
+		formatString: 0.0
+		displayFolder: 2 By indicator\OC3 Facilities with all tracer medicines in stock
+
+	/// Facilities with all tracer medicines in stock: target.
+	measure 'OC3 Target' = CALCULATE ( [Target], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC3" )
+		formatString: 0.0
+		displayFolder: 2 By indicator\OC3 Facilities with all tracer medicines in stock
+
+	/// Facilities with all tracer medicines in stock: actual divided by target.
+	measure 'OC3 Achievement %' = CALCULATE ( [Achievement %], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC3" )
+		formatString: 0%
+		displayFolder: 2 By indicator\OC3 Facilities with all tracer medicines in stock
+
+	/// Facilities with all tracer medicines in stock: one line for the card.
+	measure 'OC3 Card Note' =
+			IF (
+				ISBLANK ( [OC3 Target] ),
+				"No target in this round",
+				"Target " & FORMAT ( [OC3 Target], "0" ) & ", " & FORMAT ( [OC3 Achievement %], "0%" ) & " reached"
+			)
+		displayFolder: 8 Labels
+
+	/// Facilities with all tracer medicines in stock: baseline.
+	measure 'OC3 Baseline' = CALCULATE ( [Baseline Value], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC3" )
+		formatString: 0.0
+		displayFolder: 2 By indicator\OC3 Facilities with all tracer medicines in stock
+
+	/// Facilities with all basic equipment working: actual, supported facilities.
+	measure 'OC4 Actual' = CALCULATE ( [Actual], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC4" )
+		formatString: 0.0
+		displayFolder: 2 By indicator\OC4 Facilities with all basic equipment working
+
+	/// Facilities with all basic equipment working: target.
+	measure 'OC4 Target' = CALCULATE ( [Target], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC4" )
+		formatString: 0.0
+		displayFolder: 2 By indicator\OC4 Facilities with all basic equipment working
+
+	/// Facilities with all basic equipment working: actual divided by target.
+	measure 'OC4 Achievement %' = CALCULATE ( [Achievement %], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC4" )
+		formatString: 0%
+		displayFolder: 2 By indicator\OC4 Facilities with all basic equipment working
+
+	/// Facilities with all basic equipment working: one line for the card.
+	measure 'OC4 Card Note' =
+			IF (
+				ISBLANK ( [OC4 Target] ),
+				"No target in this round",
+				"Target " & FORMAT ( [OC4 Target], "0" ) & ", " & FORMAT ( [OC4 Achievement %], "0%" ) & " reached"
+			)
+		displayFolder: 8 Labels
+
+	/// Facilities with all basic equipment working: baseline.
+	measure 'OC4 Baseline' = CALCULATE ( [Baseline Value], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC4" )
+		formatString: 0.0
+		displayFolder: 2 By indicator\OC4 Facilities with all basic equipment working
+
+	/// Live survey records.
+	measure Submissions = SUM ( 'Enumerator Days'[Submissions] )
+		formatString: #,0
+		displayFolder: 3 Data quality
+
+	/// Records with one or more flags.
+	measure 'Flagged Records' = SUM ( 'Enumerator Days'[Flagged Submissions] )
+		formatString: #,0
+		displayFolder: 3 Data quality
+
+	/// Share of records with a flag.
+	measure 'Flag Rate %' = DIVIDE ( [Flagged Records], [Submissions] )
+		formatString: 0%
+		displayFolder: 3 Data quality
+
+	/// Flags by check. One record can have several.
+	measure 'Flag Count' = SUM ( 'HFC Flags'[Flagged] )
+		formatString: #,0
+		displayFolder: 3 Data quality
+
+	/// Of the flags raised, the share that were seeded problems.
+	measure 'Check Precision %' = DIVIDE ( SUM ( 'Check Scores'[True Positive] ), SUM ( 'Check Scores'[Flagged] ) )
+		formatString: 0%
+		displayFolder: 3 Data quality
+
+	/// Of the seeded problems, the share that a check found.
+	measure 'Check Recall %' = DIVIDE ( SUM ( 'Check Scores'[True Positive] ), SUM ( 'Check Scores'[Seeded] ) )
+		formatString: 0%
+		displayFolder: 3 Data quality
+
+	/// Result of one data quality metric in one round.
+	measure 'DQA Value' = IF ( HASONEVALUE ( 'DQA Results'[Metric] ) && HASONEVALUE ( Rounds[Survey Round] ), SUM ( 'DQA Results'[Value] ) )
+		formatString: 0.0
+		displayFolder: 3 Data quality
+
+	/// Limit set for the metric.
+	measure 'DQA Limit' = IF ( HASONEVALUE ( 'DQA Results'[Metric] ), MAX ( 'DQA Results'[Limit] ) )
+		formatString: 0.0
+		displayFolder: 3 Data quality
+
+	/// Metrics that reached their limit.
+	measure 'DQA Metrics Met' = CALCULATE ( COUNTROWS ( 'DQA Results' ), KEEPFILTERS ( 'DQA Results'[Met] = TRUE () ) )
+		formatString: #,0
+		displayFolder: 3 Data quality
+
+	/// Metrics measured.
+	measure 'DQA Metrics' = COUNTROWS ( 'DQA Results' )
+		formatString: #,0
+		displayFolder: 3 Data quality
+
+	/// Met or not met for one metric, or a count for several.
+	measure 'DQA Result' =
+			VAR MetCount = [DQA Metrics Met] + 0
+			RETURN
+				IF ( NOT ISBLANK ( [DQA Metrics] ), IF ( HASONEVALUE ( 'DQA Results'[Metric] ) && [DQA Metrics] = 1, IF ( MetCount = 1, "Met", "Not met" ), MetCount & " of " & [DQA Metrics] & " met" ) )
+		displayFolder: 8 Labels
+
+	/// Difference-in-differences estimate of the effect on the readiness index, in points.
+	measure 'Effect Estimate' = CALCULATE ( MAX ( 'Evaluation Effects'[Estimate] ), 'Evaluation Effects'[Analysis] = "Primary" )
+		formatString: 0.0
+		displayFolder: 4 Evaluation
+
+	/// Lower end of the 95% confidence interval.
+	measure 'Effect Low' = CALCULATE ( MAX ( 'Evaluation Effects'[Low] ), 'Evaluation Effects'[Analysis] = "Primary" )
+		formatString: 0.0
+		displayFolder: 4 Evaluation
+
+	/// Upper end of the 95% confidence interval.
+	measure 'Effect High' = CALCULATE ( MAX ( 'Evaluation Effects'[High] ), 'Evaluation Effects'[Analysis] = "Primary" )
+		formatString: 0.0
+		displayFolder: 4 Evaluation
+
+	/// The effect that the data generator put in. Known only because the data is synthetic.
+	measure 'Injected Effect' = CALCULATE ( MAX ( 'Evaluation Effects'[Injected] ), 'Evaluation Effects'[Analysis] = "Primary" )
+		formatString: 0.0
+		displayFolder: 4 Evaluation
+
+	/// Estimate for one outcome.
+	measure 'Outcome Effect' = IF ( HASONEVALUE ( 'Evaluation Effects'[Outcome] ), MAX ( 'Evaluation Effects'[Estimate] ) )
+		formatString: 0.0
+		displayFolder: 4 Evaluation
+
+	/// Lower end of its interval.
+	measure 'Outcome Low' = IF ( HASONEVALUE ( 'Evaluation Effects'[Outcome] ), MAX ( 'Evaluation Effects'[Low] ) )
+		formatString: 0.0
+		displayFolder: 4 Evaluation
+
+	/// Upper end of its interval.
+	measure 'Outcome High' = IF ( HASONEVALUE ( 'Evaluation Effects'[Outcome] ), MAX ( 'Evaluation Effects'[High] ) )
+		formatString: 0.0
+		displayFolder: 4 Evaluation
+
+	/// Injected effect, where the generator defines one.
+	measure 'Outcome Injected' = IF ( HASONEVALUE ( 'Evaluation Effects'[Outcome] ), MAX ( 'Evaluation Effects'[Injected] ) )
+		formatString: 0.0
+		displayFolder: 4 Evaluation
+
+	/// Gap between the groups against 2025, before the programme.
+	measure 'Pre-programme Difference' = SUM ( 'Pre-programme Trend'[Difference] )
+		formatString: 0.0
+		displayFolder: 4 Evaluation
+
+	/// Share of the variation in the index that a domain explains.
+	measure 'Variation Share %' = SUM ( 'Research Shares'[Share] )
+		formatString: 0%
+		displayFolder: 4 Evaluation
+
+	/// Change in supported districts less change in comparison districts, from the totals. The registered estimate uses the facility panel instead.
+	measure 'Simple Difference in Differences' =
+			VAR GroupChange =
+				ADDCOLUMNS (
+					VALUES ( 'Study Groups'[Study Group] ),
+					"@Change",
+						CALCULATE ( [OC1 Group Value], Rounds[Survey Round] = "endline" )
+							- CALCULATE ( [OC1 Group Value], Rounds[Survey Round] = "baseline" )
+				)
+			RETURN
+				SUMX ( FILTER ( GroupChange, 'Study Groups'[Study Group] = "Intervention" ), [@Change] )
+					- SUMX ( FILTER ( GroupChange, 'Study Groups'[Study Group] = "Comparison" ), [@Change] )
+		formatString: 0.0
+		displayFolder: 4 Evaluation
+
+	/// Mean readiness index for whichever study group is in the filter.
+	measure 'OC1 Group Value' = CALCULATE ( [Indicator Value], REMOVEFILTERS ( Indicators ), Indicators[Indicator Code] = "OC1" )
+		formatString: 0.0
+		displayFolder: 4 Evaluation
+
+	/// One sentence for the evaluation page.
+	measure 'Evaluation Headline' =
+			"The estimate is " & FORMAT ( [Effect Estimate], "0.0" ) & " points (95% interval " & FORMAT ( [Effect Low], "0.0" ) & " to "
+				& FORMAT ( [Effect High], "0.0" ) & "). The generator put in " & FORMAT ( [Injected Effect], "0.0" ) & " points."
+		displayFolder: 8 Labels
+
+	/// Shown in the header of every page.
+	measure 'Data As Of' = "Synthetic data, pipeline run of " & MAX ( 'Run Info'[Run Date] )
+		displayFolder: 8 Labels
+
+	/// Definition of the selected indicator.
+	measure 'Indicator Definition' = SELECTEDVALUE ( Indicators[Definition], "Choose one indicator" )
+		displayFolder: 8 Labels
+
+	/// Map of the programme districts, coloured by mean readiness index. Drawn as SVG from the district outlines.
+	measure 'Readiness Map' =
+			VAR Shapes =
+				CONCATENATEX (
+					Districts,
+					VAR ShapeText = Districts[Map Shape]
+					VAR Outline = LEFT ( ShapeText, SEARCH ( "|", ShapeText ) - 1 )
+					VAR Position = MID ( ShapeText, SEARCH ( "|", ShapeText ) + 1, 20 )
+					VAR LabelX = LEFT ( Position, SEARCH ( "|", Position ) - 1 )
+					VAR LabelY = MID ( Position, SEARCH ( "|", Position ) + 1, 9 )
+					VAR Score = [OC1 Group Value]
+					VAR Shade = MIN ( 1, MAX ( 0, DIVIDE ( Score - 50, 25 ) ) )
+					VAR Fill =
+						IF (
+							ISBLANK ( Score ),
+							"rgb(226,232,236)",
+							"rgb(" & ROUND ( 222 - 202 * Shade, 0 ) & "," & ROUND ( 238 - 168 * Shade, 0 ) & "," & ROUND ( 236 - 146 * Shade, 0 ) & ")"
+						)
+					VAR Ink = IF ( Shade > 0.5, "white", "rgb(20,50,64)" )
+					RETURN
+						"<path d='" & Outline & "' fill='" & Fill & "' stroke='white' stroke-width='1'/>"
+							& IF (
+								NOT ISBLANK ( Score ),
+								"<text x='" & LabelX & "' y='" & LabelY & "' text-anchor='middle' font-family='Segoe UI,Arial' font-size='11' font-weight='600' fill='" & Ink & "'>"
+									& FORMAT ( Score, "0" ) & "</text>"
+							),
+					""
+				)
+			RETURN
+				"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'>"
+					& "<path d='M95 359L83 363L63 363L50 382L36 390L28 380L12 384L10 354L14 349L20 287L36 258L36 236L50 231L56 216L72 209L125 151L118 138L110 139L105 131L98 136L94 129L87 128L97 101L90 88L101 65L100 57L96 59L103 46L121 38L142 47L159 37L169 51L185 57L186 50L198 42L224 40L240 32L251 40L273 41L308 11L314 27L313 33L321 33L318 40L337 47L333 60L336 79L343 83L346 96L356 101L362 118L366 119L369 126L365 135L374 164L372 181L359 199L360 210L340 219L333 237L317 251L313 269L300 284L304 302L301 359L95 359Z' fill='rgb(240,243,245)' stroke='rgb(190,200,206)' stroke-width='1'/>"
+					& Shapes & "</svg>"
+		displayFolder: 9 Visuals (SVG)
+		dataCategory: ImageUrl
+
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Placeholder", "" )

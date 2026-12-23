@@ -1,0 +1,17 @@
+/// Folder that holds the exported CSV files. Point it at a fork or a private copy to use other data.
+expression DataBaseUrl = "https://raw.githubusercontent.com/matidesalegn/odk-kobo-merl-pipeline/main/exports/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	queryGroup: Parameters
+
+/// Reads one exported CSV file. Empty cells become null.
+expression fnReadExport =
+		(FileName as text) as table =>
+			let
+				Source = Csv.Document(
+					Web.Contents(DataBaseUrl, [RelativePath = FileName & ".csv"]),
+					[Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers))
+			in
+				Nulls
+	queryGroup: Functions

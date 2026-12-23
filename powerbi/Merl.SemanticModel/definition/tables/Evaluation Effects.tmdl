@@ -1,0 +1,66 @@
+/// Difference-in-differences estimates from the pre-analysis plan. Not filtered by the other tables.
+table 'Evaluation Effects'
+
+	column Analysis
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Analysis
+
+	column 'Outcome Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Outcome Code
+
+	column Outcome
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Outcome
+
+	column Estimate
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Estimate
+
+	column Low
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Low
+
+	column High
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: High
+
+	column 'P Value'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: P Value
+
+	column Injected
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Injected
+
+	partition 'Evaluation Effects' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("evaluation_effects"),
+					Chosen = Table.SelectColumns(Source, {"analysis", "outcome", "label", "estimate", "ci_low", "ci_high", "p_value", "injected"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"analysis", type text}, {"outcome", type text}, {"label", type text}, {"estimate", type number}, {"ci_low", type number}, {"ci_high", type number}, {"p_value", type number}, {"injected", type number}}, "en-US"),
+					Capital = Table.TransformColumns(Typed, {{"analysis", Text.Proper, type text}}),
+					Renamed = Table.RenameColumns(Capital, {{"analysis", "Analysis"}, {"outcome", "Outcome Code"}, {"label", "Outcome"}, {"estimate", "Estimate"}, {"ci_low", "Low"}, {"ci_high", "High"}, {"p_value", "P Value"}, {"injected", "Injected"}})
+				in
+					Renamed

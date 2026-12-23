@@ -1,0 +1,49 @@
+/// Submissions and flagged submissions by field day and enumerator.
+table 'Enumerator Days'
+
+	column 'Field Day'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Field Day
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Survey Round'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Survey Round
+
+	column Enumerator
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Enumerator
+
+	column Submissions
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Submissions
+
+	column 'Flagged Submissions'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Flagged Submissions
+
+	partition 'Enumerator Days' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("enumerator_days"),
+					Chosen = Table.SelectColumns(Source, {"field_day", "survey_round", "enumerator_id", "submissions", "flagged_submissions"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"field_day", type date}, {"survey_round", type text}, {"enumerator_id", type text}, {"submissions", Int64.Type}, {"flagged_submissions", Int64.Type}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"field_day", "Field Day"}, {"survey_round", "Survey Round"}, {"enumerator_id", "Enumerator"}, {"submissions", "Submissions"}, {"flagged_submissions", "Flagged Submissions"}})
+				in
+					Renamed

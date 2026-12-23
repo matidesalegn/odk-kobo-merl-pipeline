@@ -1,0 +1,37 @@
+/// Calendar for 2026, one row per day. Marked as the date table.
+table Date
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Number'
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Month Number
+
+	partition Date = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					Days = List.Dates(#date(2026, 1, 1), 365, #duration(1, 0, 0, 0)),
+					Source = Table.FromList(Days, Splitter.SplitByNothing(), type table [Date = date]),
+					Month = Table.AddColumn(Source, "Month", each Date.ToText([Date], [Format = "MMM yyyy", Culture = "en-US"]), type text),
+					MonthNumber = Table.AddColumn(Month, "Month Number", each Date.Month([Date]), Int64.Type)
+				in
+					MonthNumber

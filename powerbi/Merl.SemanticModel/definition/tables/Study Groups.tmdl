@@ -1,0 +1,17 @@
+/// Intervention and comparison districts.
+table 'Study Groups'
+
+	column 'Study Group'
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Study Group
+
+	partition 'Study Groups' = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					Source = #table(type table [Study Group = text], {{"Intervention"}, {"Comparison"}})
+				in
+					Source

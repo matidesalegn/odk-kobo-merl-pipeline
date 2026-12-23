@@ -1,0 +1,114 @@
+{
+  "name": "Readiness",
+  "dataColors": [
+    "#14708A",
+    "#E0A458",
+    "#3D7EA6",
+    "#C8553D",
+    "#7A5C8E",
+    "#A9B8BD",
+    "#2E7D5B",
+    "#1D5C63"
+  ],
+  "foreground": "#14323A",
+  "foregroundNeutralSecondary": "#5C7079",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F7FAFA",
+  "backgroundNeutral": "#DEE6E8",
+  "tableAccent": "#14708A",
+  "good": "#2E7D5B",
+  "neutral": "#D7E0E2",
+  "bad": "#C8553D",
+  "maximum": "#0F4C5C",
+  "center": "#7FB3BE",
+  "minimum": "#EAF3F4",
+  "textClasses": {
+    "callout": {
+      "fontSize": 22,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14323A"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14323A"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14323A"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#5C7079"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F2F5F5"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#14323A"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

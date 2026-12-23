@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='720' viewBox='0 0 1280 720'>
+<defs><linearGradient id='h' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#123C46'/><stop offset='1' stop-color='#1D5C63'/></linearGradient></defs>
+<rect width='1280' height='720' fill='#F2F5F5'/><rect width='1280' height='60' fill='url(#h)'/>
+<rect x='24' y='17' width='26' height='26' rx='6' fill='none' stroke='white' stroke-width='2'/><path d='M30 30 L35 36 L45 24' stroke='white' stroke-width='2.4' fill='none'/>
+<text x='62' y='27' font-family='Inter, Segoe UI, Arial' font-size='18' font-weight='600' fill='white'>Facility readiness programme (fictional)</text>
+<text x='62' y='46' font-family='Inter, Segoe UI, Arial' font-size='12' fill='#CFE3E6'>Programme overview: targets, actuals and achievement for every indicator</text>
+<rect x='24' y='130' width='196' height='112' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<rect x='230' y='130' width='196' height='112' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<rect x='436' y='130' width='196' height='112' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<rect x='642' y='130' width='196' height='112' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<rect x='848' y='130' width='196' height='112' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<rect x='1054' y='130' width='196' height='112' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<rect x='24' y='254' width='770' height='262' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<text x='38' y='274' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Indicator tracking table</text>
+<text x='38' y='288' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Outcomes cover supported facilities. A round with no target shows no status.</text>
+<rect x='24' y='528' width='770' height='172' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<text x='38' y='548' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Mean readiness index by region and study group</text>
+<text x='38' y='562' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Selected round</text>
+<rect x='806' y='254' width='450' height='446' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<text x='820' y='274' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Outcomes: baseline, target and actual</text>
+<text x='820' y='288' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Supported facilities. Index in points, the others in % of facilities.</text>
+</svg>

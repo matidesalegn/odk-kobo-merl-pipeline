@@ -1,0 +1,48 @@
+/// Flags against the problems the generator seeded, by round and check.
+table 'Check Scores'
+
+	column 'Survey Round'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Survey Round
+
+	column 'Check Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Check Code
+
+	column Seeded
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Seeded
+
+	column Flagged
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Flagged
+
+	column 'True Positive'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: True Positive
+
+	partition 'Check Scores' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("hfc_scores"),
+					Chosen = Table.SelectColumns(Source, {"survey_round", "check_name", "seeded", "flagged", "true_positive"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"survey_round", type text}, {"check_name", type text}, {"seeded", Int64.Type}, {"flagged", Int64.Type}, {"true_positive", Int64.Type}}, "en-US"),
+					Single = Table.SelectRows(Typed, each [check_name] <> "all_checks"),
+					Renamed = Table.RenameColumns(Single, {{"survey_round", "Survey Round"}, {"check_name", "Check Code"}, {"seeded", "Seeded"}, {"flagged", "Flagged"}, {"true_positive", "True Positive"}})
+				in
+					Renamed

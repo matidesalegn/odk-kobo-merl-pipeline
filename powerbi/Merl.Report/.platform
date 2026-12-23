@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MERL Facility Readiness (synthetic)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d9a58a63-4afd-5e67-a7cd-9248ee6e2d23"
+  }
+}

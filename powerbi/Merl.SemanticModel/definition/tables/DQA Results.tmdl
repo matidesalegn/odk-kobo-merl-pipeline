@@ -1,0 +1,60 @@
+/// Data quality assessment by round and metric.
+table 'DQA Results'
+
+	column 'Survey Round'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Survey Round
+
+	column Standard
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Standard
+
+	column Metric
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Metric
+
+	column Value
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Value
+
+	column Unit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Unit
+
+	column Limit
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Limit
+
+	column Direction
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Direction
+
+	column Met
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: Met
+
+	partition 'DQA Results' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("dqa"),
+					Chosen = Table.SelectColumns(Source, {"survey_round", "standard", "label", "value", "unit", "target", "direction", "met"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"survey_round", type text}, {"standard", type text}, {"label", type text}, {"value", type number}, {"unit", type text}, {"target", type number}, {"direction", type text}, {"met", type logical}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"survey_round", "Survey Round"}, {"standard", "Standard"}, {"label", "Metric"}, {"value", "Value"}, {"unit", "Unit"}, {"target", "Limit"}, {"direction", "Direction"}, {"met", "Met"}})
+				in
+					Renamed

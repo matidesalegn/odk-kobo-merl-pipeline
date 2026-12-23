@@ -1,0 +1,20 @@
+/// When the pipeline wrote the files.
+table 'Run Info'
+
+	column 'Run Date'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Run Date
+
+	partition 'Run Info' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("run_info"),
+					Chosen = Table.SelectColumns(Source, {"run_date"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"run_date", type text}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"run_date", "Run Date"}})
+				in
+					Renamed

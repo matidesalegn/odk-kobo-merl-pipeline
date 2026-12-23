@@ -1,0 +1,60 @@
+/// One row per indicator, from config/indicators.yaml.
+table Indicators
+
+	column 'Indicator Code'
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Indicator Code
+
+	column Indicator
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Indicator
+		sortByColumn: 'Sort Order'
+
+	column Level
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Level
+
+	column Unit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Unit
+
+	column Kind
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Kind
+
+	column Scope
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scope
+
+	column Definition
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Definition
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+	partition Indicators = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					Source = fnReadExport("indicators"),
+					Chosen = Table.SelectColumns(Source, {"indicator_code", "indicator_name", "level", "unit", "kind", "scope", "definition", "sort_order"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"indicator_code", type text}, {"indicator_name", type text}, {"level", type text}, {"unit", type text}, {"kind", type text}, {"scope", type text}, {"definition", type text}, {"sort_order", Int64.Type}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"indicator_code", "Indicator Code"}, {"indicator_name", "Indicator"}, {"level", "Level"}, {"unit", "Unit"}, {"kind", "Kind"}, {"scope", "Scope"}, {"definition", "Definition"}, {"sort_order", "Sort Order"}})
+				in
+					Renamed

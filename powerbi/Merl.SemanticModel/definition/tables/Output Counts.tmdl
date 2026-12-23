@@ -1,0 +1,39 @@
+/// Counts for the output indicators by round and district.
+table 'Output Counts'
+
+	column 'Survey Round'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Survey Round
+
+	column 'District Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: District Code
+
+	column 'Indicator Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Indicator Code
+
+	column Count
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Count
+
+	partition 'Output Counts' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("output_counts"),
+					Chosen = Table.SelectColumns(Source, {"survey_round", "district_code", "indicator_code", "value"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"survey_round", type text}, {"district_code", type text}, {"indicator_code", type text}, {"value", Int64.Type}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"survey_round", "Survey Round"}, {"district_code", "District Code"}, {"indicator_code", "Indicator Code"}, {"value", "Count"}})
+				in
+					Renamed

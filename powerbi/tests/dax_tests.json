@@ -1,0 +1,543 @@
+{
+ "source": "facility-level tables in the local DuckDB warehouse",
+ "tests": [
+  {
+   "name": "OP1_actual",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OP1 Actual] )",
+   "expected": 300,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OP1_target",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OP1 Target] )",
+   "expected": 304,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OP1_achievement",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OP1 Achievement %] )",
+   "expected": 0.9868421052631579,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OP1_baseline",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OP1 Baseline] )",
+   "expected": 314,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OP2_actual",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OP2 Actual] )",
+   "expected": 1558,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OP2_target",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OP2 Target] )",
+   "expected": 1650,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OP2_achievement",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OP2 Achievement %] )",
+   "expected": 0.9442424242424242,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OP3_actual",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OP3 Actual] )",
+   "expected": 391,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OP3_target",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OP3 Target] )",
+   "expected": 420,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OP3_achievement",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OP3 Achievement %] )",
+   "expected": 0.930952380952381,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC1_actual",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC1 Actual] )",
+   "expected": 69.11240156043063,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC1_target",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC1 Target] )",
+   "expected": 66,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC1_achievement",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC1 Achievement %] )",
+   "expected": 1.047157599400464,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC1_baseline",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC1 Baseline] )",
+   "expected": 58.42275680616225,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC2_actual",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC2 Actual] )",
+   "expected": 48.572088376126395,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC2_target",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC2 Target] )",
+   "expected": 45,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC2_achievement",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC2 Achievement %] )",
+   "expected": 1.0793797416916977,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC2_baseline",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC2 Baseline] )",
+   "expected": 27.58879086076237,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC3_actual",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC3 Actual] )",
+   "expected": 39.17826037778536,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC3_target",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC3 Target] )",
+   "expected": 30,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC3_achievement",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC3 Achievement %] )",
+   "expected": 1.3059420125928451,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC3_baseline",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC3 Baseline] )",
+   "expected": 21.762244090035068,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC4_actual",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC4 Actual] )",
+   "expected": 36.09800927496892,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC4_target",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC4 Target] )",
+   "expected": 35,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC4_achievement",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC4 Achievement %] )",
+   "expected": 1.0313716935705406,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "OC4_baseline",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [OC4 Baseline] )",
+   "expected": 14.473287335520114,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "index_by_district",
+   "kind": "table",
+   "dax": "EVALUATE CALCULATETABLE ( SUMMARIZECOLUMNS ( Districts[District Code], \"v\", [Indicator Value] ), Indicators[Indicator Code] = \"OC1\" ) ORDER BY Districts[District Code]",
+   "expected": [
+    [
+     "C1",
+     72.2787037037037
+    ],
+    [
+     "C2",
+     65.07905982905983
+    ],
+    [
+     "C3",
+     67.13358800310249
+    ],
+    [
+     "C4",
+     52.21539449112979
+    ],
+    [
+     "E1",
+     57.41025842226406
+    ],
+    [
+     "E2",
+     61.97840617728571
+    ],
+    [
+     "E3",
+     63.94969026257844
+    ],
+    [
+     "E4",
+     68.58467241491932
+    ],
+    [
+     "N1",
+     57.990873015873014
+    ],
+    [
+     "N2",
+     71.78026056101452
+    ],
+    [
+     "N3",
+     76.45559678416822
+    ],
+    [
+     "N4",
+     61.96122581586242
+    ],
+    [
+     "W1",
+     54.814992877492884
+    ],
+    [
+     "W2",
+     76.00526147959185
+    ],
+    [
+     "W3",
+     53.141504555038395
+    ],
+    [
+     "W4",
+     65.05592863926196
+    ]
+   ],
+   "tolerance": 1e-06
+  },
+  {
+   "name": "index_by_type_and_group",
+   "kind": "table",
+   "dax": "EVALUATE CALCULATETABLE ( SUMMARIZECOLUMNS ( 'Study Groups'[Study Group], 'Facility Types'[Facility Type Code], \"v\", [Value by Type] ), Indicators[Indicator Code] = \"OC1\" ) ORDER BY 'Study Groups'[Study Group], 'Facility Types'[Facility Type Code]",
+   "expected": [
+    [
+     "Comparison",
+     "hc2",
+     50.616050230633554
+    ],
+    [
+     "Comparison",
+     "hc3",
+     64.95917495203211
+    ],
+    [
+     "Comparison",
+     "hc4",
+     80.2232905982906
+    ],
+    [
+     "Intervention",
+     "hc2",
+     61.09036696689255
+    ],
+    [
+     "Intervention",
+     "hc3",
+     74.51659046132112
+    ],
+    [
+     "Intervention",
+     "hc4",
+     89.60310954983086
+    ]
+   ],
+   "tolerance": 1e-06
+  },
+  {
+   "name": "index_by_group_and_round",
+   "kind": "table",
+   "dax": "EVALUATE SUMMARIZECOLUMNS ( 'Study Groups'[Study Group], Rounds[Survey Round], \"v\", [OC1 Group Value] ) ORDER BY 'Study Groups'[Study Group], Rounds[Survey Round]",
+   "expected": [
+    [
+     "Comparison",
+     "baseline",
+     56.64394058460281
+    ],
+    [
+     "Comparison",
+     "endline",
+     58.79918175202778
+    ],
+    [
+     "Intervention",
+     "baseline",
+     58.42275680616225
+    ],
+    [
+     "Intervention",
+     "endline",
+     69.11240156043063
+    ]
+   ],
+   "tolerance": 1e-06
+  },
+  {
+   "name": "domain_scores_endline",
+   "kind": "table",
+   "dax": "EVALUATE SUMMARIZECOLUMNS ( 'Domain Results'[Domain], \"v\", [Domain Score] ) ORDER BY 'Domain Results'[Domain]",
+   "expected": [
+    [
+     "Amenities",
+     58.48722762701261
+    ],
+    [
+     "Diagnostics",
+     51.816596262160765
+    ],
+    [
+     "Equipment",
+     76.2594030709324
+    ],
+    [
+     "Medicines",
+     63.25432857332498
+    ],
+    [
+     "Precautions",
+     70.11542335417289
+    ]
+   ],
+   "tolerance": 1e-06
+  },
+  {
+   "name": "index_northern_region",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", CALCULATE ( [Actual], Indicators[Indicator Code] = \"OC1\", Regions[Region] = \"Northern\" ) )",
+   "expected": 74.13937516902783,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "submissions",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [Submissions] )",
+   "expected": 644,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "flag_rate_baseline",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", CALCULATE ( [Flag Rate %], Rounds[Survey Round] = \"baseline\" ) )",
+   "expected": 0.2319277108433735,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "flag_rate_by_enumerator_endline",
+   "kind": "table",
+   "dax": "EVALUATE CALCULATETABLE ( SUMMARIZECOLUMNS ( Enumerators[Enumerator], \"v\", [Flag Rate %] ), Rounds[Survey Round] = \"endline\" ) ORDER BY Enumerators[Enumerator]",
+   "expected": [
+    [
+     "EN-C1",
+     0.19047619047619047
+    ],
+    [
+     "EN-C2",
+     0.1111111111111111
+    ],
+    [
+     "EN-C3",
+     0.16666666666666666
+    ],
+    [
+     "EN-C4",
+     0.2631578947368421
+    ],
+    [
+     "EN-E1",
+     0.3181818181818182
+    ],
+    [
+     "EN-E2",
+     0.15
+    ],
+    [
+     "EN-E3",
+     0.15
+    ],
+    [
+     "EN-E4",
+     0.2631578947368421
+    ],
+    [
+     "EN-N1",
+     0.2
+    ],
+    [
+     "EN-N2",
+     0.05263157894736842
+    ],
+    [
+     "EN-N3",
+     0.3
+    ],
+    [
+     "EN-N4",
+     0.1111111111111111
+    ],
+    [
+     "EN-W1",
+     0.3333333333333333
+    ],
+    [
+     "EN-W2",
+     0.05263157894736842
+    ],
+    [
+     "EN-W3",
+     0.05263157894736842
+    ],
+    [
+     "EN-W4",
+     0.15789473684210525
+    ]
+   ],
+   "tolerance": 1e-06
+  },
+  {
+   "name": "flags_by_check",
+   "kind": "table",
+   "dax": "EVALUATE SUMMARIZECOLUMNS ( Checks[Check Code], \"v\", [Flag Count] ) ORDER BY Checks[Check Code]",
+   "expected": [
+    [
+     "duplicate",
+     21
+    ],
+    [
+     "gps_outside",
+     27
+    ],
+    [
+     "late_edit",
+     24
+    ],
+    [
+     "logic_break",
+     19
+    ],
+    [
+     "out_of_range",
+     30
+    ],
+    [
+     "speeder",
+     28
+    ]
+   ],
+   "tolerance": 1e-06
+  },
+  {
+   "name": "check_precision_baseline",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", CALCULATE ( [Check Precision %], Rounds[Survey Round] = \"baseline\" ) )",
+   "expected": 0.8901098901098901,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "check_recall_baseline",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", CALCULATE ( [Check Recall %], Rounds[Survey Round] = \"baseline\" ) )",
+   "expected": 0.9204545454545454,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "dqa_metrics_met",
+   "kind": "table",
+   "dax": "EVALUATE SUMMARIZECOLUMNS ( Rounds[Survey Round], \"v\", [DQA Metrics Met] ) ORDER BY Rounds[Survey Round]",
+   "expected": [
+    [
+     "baseline",
+     8
+    ],
+    [
+     "endline",
+     11
+    ]
+   ],
+   "tolerance": 1e-06
+  },
+  {
+   "name": "effect_estimate",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [Effect Estimate] )",
+   "expected": 8.443225312289298,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "effect_low",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [Effect Low] )",
+   "expected": 4.272193923343893,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "effect_high",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [Effect High] )",
+   "expected": 12.614256701234705,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "injected_effect",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [Injected Effect] )",
+   "expected": 8.0,
+   "tolerance": 1e-06
+  },
+  {
+   "name": "simple_did",
+   "kind": "scalar",
+   "dax": "EVALUATE ROW ( \"v\", [Simple Difference in Differences] )",
+   "expected": 8.534403586843418,
+   "tolerance": 1e-06
+  }
+ ]
+}

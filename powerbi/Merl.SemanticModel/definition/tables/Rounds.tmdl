@@ -1,0 +1,34 @@
+/// Survey rounds in order.
+table Rounds
+
+	column 'Survey Round'
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Survey Round
+
+	column Round
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Round
+		sortByColumn: 'Round Order'
+
+	column 'Round Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Round Order
+
+	partition Rounds = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					Source = fnReadExport("rounds"),
+					Chosen = Table.SelectColumns(Source, {"survey_round", "round_label", "round_order"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"survey_round", type text}, {"round_label", type text}, {"round_order", Int64.Type}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"survey_round", "Survey Round"}, {"round_label", "Round"}, {"round_order", "Round Order"}})
+				in
+					Renamed

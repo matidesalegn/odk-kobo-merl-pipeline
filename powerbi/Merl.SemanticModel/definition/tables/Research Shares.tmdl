@@ -1,0 +1,27 @@
+/// Share of the variation in the index that each domain explains.
+table 'Research Shares'
+
+	column Domain
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Domain
+
+	column Share
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Share
+
+	partition 'Research Shares' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("evaluation_research"),
+					Chosen = Table.SelectColumns(Source, {"domain", "share"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"domain", type text}, {"share", type number}}, "en-US"),
+					Capital = Table.TransformColumns(Typed, {{"domain", Text.Proper, type text}}),
+					Renamed = Table.RenameColumns(Capital, {{"domain", "Domain"}, {"share", "Share"}})
+				in
+					Renamed

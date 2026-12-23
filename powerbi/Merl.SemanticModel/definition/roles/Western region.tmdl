@@ -1,0 +1,5 @@
+/// Sees district, facility type and enumerator results for the Western region only.
+role 'Western region'
+	modelPermission: read
+
+	tablePermission Regions = Regions[Region] = "Western"

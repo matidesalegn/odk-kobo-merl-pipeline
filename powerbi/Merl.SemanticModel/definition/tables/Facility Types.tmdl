@@ -1,0 +1,34 @@
+/// Health centre levels.
+table 'Facility Types'
+
+	column 'Facility Type Code'
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Facility Type Code
+
+	column 'Facility Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Facility Type
+		sortByColumn: 'Type Order'
+
+	column 'Type Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Type Order
+
+	partition 'Facility Types' = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					Source = fnReadExport("facility_types"),
+					Chosen = Table.SelectColumns(Source, {"facility_type", "facility_type_label", "sort_order"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"facility_type", type text}, {"facility_type_label", type text}, {"sort_order", Int64.Type}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"facility_type", "Facility Type Code"}, {"facility_type_label", "Facility Type"}, {"sort_order", "Type Order"}})
+				in
+					Renamed

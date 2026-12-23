@@ -1,0 +1,48 @@
+/// Flagged records by field day, enumerator and check.
+table 'HFC Flags'
+
+	column 'Field Day'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Field Day
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Survey Round'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Survey Round
+
+	column Enumerator
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Enumerator
+
+	column 'Check Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Check Code
+
+	column Flagged
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Flagged
+
+	partition 'HFC Flags' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("hfc_daily"),
+					Chosen = Table.SelectColumns(Source, {"field_day", "survey_round", "enumerator_id", "check_name", "flagged"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"field_day", type date}, {"survey_round", type text}, {"enumerator_id", type text}, {"check_name", type text}, {"flagged", Int64.Type}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"field_day", "Field Day"}, {"survey_round", "Survey Round"}, {"enumerator_id", "Enumerator"}, {"check_name", "Check Code"}, {"flagged", "Flagged"}})
+				in
+					Renamed

@@ -1,0 +1,47 @@
+/// The indicator tracking table: target, actual and margin of error as the pipeline computed them.
+table 'Tracking Table'
+
+	column 'Indicator Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Indicator Code
+
+	column 'Survey Round'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Survey Round
+
+	column Target
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Target
+
+	column 'Pipeline Actual'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Pipeline Actual
+
+	column 'Pipeline Margin'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Pipeline Margin
+
+	partition 'Tracking Table' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("itt"),
+					Chosen = Table.SelectColumns(Source, {"indicator_code", "survey_round", "target", "actual", "margin_of_error"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"indicator_code", type text}, {"survey_round", type text}, {"target", type number}, {"actual", type number}, {"margin_of_error", type number}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"indicator_code", "Indicator Code"}, {"survey_round", "Survey Round"}, {"target", "Target"}, {"actual", "Pipeline Actual"}, {"margin_of_error", "Pipeline Margin"}})
+				in
+					Renamed

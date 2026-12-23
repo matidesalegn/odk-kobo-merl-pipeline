@@ -1,0 +1,53 @@
+/// Weighted sums by round, district and outcome indicator. Numerator and denominator, so totals roll up correctly.
+table 'District Results'
+
+	column 'Survey Round'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Survey Round
+
+	column 'District Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: District Code
+
+	column 'Indicator Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Indicator Code
+
+	column Facilities
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Facilities
+
+	column Weight
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Weight
+
+	column 'Weighted Sum'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Weighted Sum
+
+	partition 'District Results' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("results_by_district"),
+					Chosen = Table.SelectColumns(Source, {"survey_round", "district_code", "indicator_code", "facilities", "weight", "weighted_sum"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"survey_round", type text}, {"district_code", type text}, {"indicator_code", type text}, {"facilities", Int64.Type}, {"weight", type number}, {"weighted_sum", type number}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"survey_round", "Survey Round"}, {"district_code", "District Code"}, {"indicator_code", "Indicator Code"}, {"facilities", "Facilities"}, {"weight", "Weight"}, {"weighted_sum", "Weighted Sum"}})
+				in
+					Renamed

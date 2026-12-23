@@ -1,0 +1,41 @@
+/// Difference between the groups in the routine assessments before the programme, against 2025.
+table 'Pre-programme Trend'
+
+	column 'Assessment Year'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Assessment Year
+
+	column Difference
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Difference
+
+	column Low
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Low
+
+	column High
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: High
+
+	partition 'Pre-programme Trend' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("evaluation_event_study"),
+					Chosen = Table.SelectColumns(Source, {"assessment_year", "difference", "ci_low", "ci_high"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"assessment_year", Int64.Type}, {"difference", type number}, {"ci_low", type number}, {"ci_high", type number}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"assessment_year", "Assessment Year"}, {"difference", "Difference"}, {"ci_low", "Low"}, {"ci_high", "High"}})
+				in
+					Renamed

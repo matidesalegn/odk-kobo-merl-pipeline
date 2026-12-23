@@ -1,0 +1,20 @@
+/// Regions. The row-level security roles filter this table.
+table Regions
+
+	column Region
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition Regions = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					Source = fnReadExport("regions"),
+					Chosen = Table.SelectColumns(Source, {"region"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"region", type text}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"region", "Region"}})
+				in
+					Renamed

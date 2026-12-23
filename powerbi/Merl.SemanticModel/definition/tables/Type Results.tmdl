@@ -1,0 +1,65 @@
+/// Weighted sums by round, region, study group, facility type and outcome indicator.
+table 'Type Results'
+
+	column 'Survey Round'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Survey Round
+
+	column Region
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Region
+
+	column 'Study Group'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Study Group
+
+	column 'Facility Type Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Facility Type Code
+
+	column 'Indicator Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Indicator Code
+
+	column Facilities
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Facilities
+
+	column Weight
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Weight
+
+	column 'Weighted Sum'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Weighted Sum
+
+	partition 'Type Results' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("results_by_type"),
+					Chosen = Table.SelectColumns(Source, {"survey_round", "region", "study_group", "facility_type", "indicator_code", "facilities", "weight", "weighted_sum"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"survey_round", type text}, {"region", type text}, {"study_group", type text}, {"facility_type", type text}, {"indicator_code", type text}, {"facilities", Int64.Type}, {"weight", type number}, {"weighted_sum", type number}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"survey_round", "Survey Round"}, {"region", "Region"}, {"study_group", "Study Group"}, {"facility_type", "Facility Type Code"}, {"indicator_code", "Indicator Code"}, {"facilities", "Facilities"}, {"weight", "Weight"}, {"weighted_sum", "Weighted Sum"}})
+				in
+					Renamed

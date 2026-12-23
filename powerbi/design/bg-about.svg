@@ -1,0 +1,8 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='720' viewBox='0 0 1280 720'>
+<defs><linearGradient id='h' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#123C46'/><stop offset='1' stop-color='#1D5C63'/></linearGradient></defs>
+<rect width='1280' height='720' fill='#F2F5F5'/><rect width='1280' height='60' fill='url(#h)'/>
+<rect x='24' y='17' width='26' height='26' rx='6' fill='none' stroke='white' stroke-width='2'/><path d='M30 30 L35 36 L45 24' stroke='white' stroke-width='2.4' fill='none'/>
+<text x='62' y='27' font-family='Inter, Segoe UI, Arial' font-size='18' font-weight='600' fill='white'>Facility readiness programme (fictional)</text>
+<text x='62' y='46' font-family='Inter, Segoe UI, Arial' font-size='12' fill='#CFE3E6'>About this report: where the numbers come from and what they are not</text>
+<rect x='24' y='72' width='1232' height='628' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+</svg>

@@ -1,0 +1,47 @@
+/// Findings and what the programme decided.
+table 'Action Tracker'
+
+	column Action
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Action
+
+	column Finding
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Finding
+
+	column Decision
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Decision
+
+	column Owner
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owner
+
+	column Due
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: Due
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition 'Action Tracker' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = fnReadExport("action_tracker"),
+					Chosen = Table.SelectColumns(Source, {"action_id", "finding", "decision", "owner", "due_on", "status"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"action_id", type text}, {"finding", type text}, {"decision", type text}, {"owner", type text}, {"due_on", type date}, {"status", type text}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"action_id", "Action"}, {"finding", "Finding"}, {"decision", "Decision"}, {"owner", "Owner"}, {"due_on", "Due"}, {"status", "Status"}})
+				in
+					Renamed

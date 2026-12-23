@@ -1,0 +1,24 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='720' viewBox='0 0 1280 720'>
+<defs><linearGradient id='h' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#123C46'/><stop offset='1' stop-color='#1D5C63'/></linearGradient></defs>
+<rect width='1280' height='720' fill='#F2F5F5'/><rect width='1280' height='60' fill='url(#h)'/>
+<rect x='24' y='17' width='26' height='26' rx='6' fill='none' stroke='white' stroke-width='2'/><path d='M30 30 L35 36 L45 24' stroke='white' stroke-width='2.4' fill='none'/>
+<text x='62' y='27' font-family='Inter, Segoe UI, Arial' font-size='18' font-weight='600' fill='white'>Facility readiness programme (fictional)</text>
+<text x='62' y='46' font-family='Inter, Segoe UI, Arial' font-size='12' fill='#CFE3E6'>Data quality: high-frequency checks by enumerator and the data quality assessment</text>
+<rect x='408' y='66' width='161' height='72' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<rect x='579' y='66' width='161' height='72' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<rect x='750' y='66' width='161' height='72' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<rect x='921' y='66' width='161' height='72' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<rect x='1092' y='66' width='161' height='72' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<rect x='24' y='150' width='610' height='270' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<text x='38' y='170' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Share of records flagged, by enumerator</text>
+<text x='38' y='184' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Fictional enumerator codes. Both rounds, so that a change after training shows.</text>
+<rect x='646' y='150' width='610' height='270' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<text x='660' y='170' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Flags by check</text>
+<text x='660' y='184' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>One record can fail several checks</text>
+<rect x='24' y='432' width='770' height='268' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<text x='38' y='452' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Data quality assessment</text>
+<text x='38' y='466' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Five standards: validity, integrity, precision, reliability, timeliness</text>
+<rect x='806' y='432' width='450' height='268' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<text x='820' y='452' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Records per field day</text>
+<text x='820' y='466' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Records sent, and records with a flag</text>
+</svg>

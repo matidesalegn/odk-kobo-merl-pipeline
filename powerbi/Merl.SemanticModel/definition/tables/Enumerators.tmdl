@@ -1,0 +1,31 @@
+/// Enumerators (fictional codes) and whether they had refresher training after the baseline.
+table Enumerators
+
+	column Enumerator
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Enumerator
+
+	column 'Enumerator Region'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Enumerator Region
+
+	column Retrained
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Retrained
+
+	partition Enumerators = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+					Source = fnReadExport("enumerators"),
+					Chosen = Table.SelectColumns(Source, {"enumerator_id", "region", "retrained"}),
+					Typed = Table.TransformColumnTypes(Chosen, {{"enumerator_id", type text}, {"region", type text}, {"retrained", type logical}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"enumerator_id", "Enumerator"}, {"region", "Enumerator Region"}, {"retrained", "Retrained"}})
+				in
+					Renamed

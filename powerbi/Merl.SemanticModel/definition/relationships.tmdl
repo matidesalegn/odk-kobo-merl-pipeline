@@ -1,0 +1,111 @@
+relationship 576aac17-e82b-5c6e-96b0-69c681c64bdd
+	fromColumn: Districts.'District Region'
+	toColumn: Regions.Region
+
+relationship c5632ff6-38ae-5b2d-a8f7-c7ec093cc349
+	fromColumn: Districts.'District Study Group'
+	toColumn: 'Study Groups'.'Study Group'
+
+relationship c39b103d-7199-549b-918a-26f1482e18ad
+	fromColumn: Enumerators.'Enumerator Region'
+	toColumn: Regions.Region
+
+relationship 442b3dec-56d3-5ba8-88f5-3294c66bde65
+	fromColumn: 'District Results'.'Survey Round'
+	toColumn: Rounds.'Survey Round'
+
+relationship df70f089-f9c0-5dd6-a0f1-f1f365d7026a
+	fromColumn: 'Type Results'.'Survey Round'
+	toColumn: Rounds.'Survey Round'
+
+relationship f55c7c48-1219-57ab-9de0-94f11c426716
+	fromColumn: 'Domain Results'.'Survey Round'
+	toColumn: Rounds.'Survey Round'
+
+relationship 8b413f51-db0f-5151-aed0-1caa2f1d8644
+	fromColumn: 'Output Counts'.'Survey Round'
+	toColumn: Rounds.'Survey Round'
+
+relationship 8e953653-fa8e-5116-896d-b7c6cd4df30b
+	fromColumn: 'Tracking Table'.'Survey Round'
+	toColumn: Rounds.'Survey Round'
+
+relationship 227e8885-3020-56b3-ba95-95b867dcb2ad
+	fromColumn: 'HFC Flags'.'Survey Round'
+	toColumn: Rounds.'Survey Round'
+
+relationship ce8cf5b9-9e41-54a5-8f3c-a7f4f41d6912
+	fromColumn: 'Enumerator Days'.'Survey Round'
+	toColumn: Rounds.'Survey Round'
+
+relationship 0633c611-70e1-5340-b1f1-a4afad8873f6
+	fromColumn: 'Check Scores'.'Survey Round'
+	toColumn: Rounds.'Survey Round'
+
+relationship c0db1b04-0216-5544-b0b7-319a46dc5d68
+	fromColumn: 'DQA Results'.'Survey Round'
+	toColumn: Rounds.'Survey Round'
+
+relationship 5b91b8a6-b334-5900-a82e-58cc8ea2a92e
+	fromColumn: 'District Results'.'District Code'
+	toColumn: Districts.'District Code'
+
+relationship b997a4dc-f065-5e9b-acf7-6c1902c6d1d0
+	fromColumn: 'Domain Results'.'District Code'
+	toColumn: Districts.'District Code'
+
+relationship b4e90e1d-6aeb-567d-84ac-64acf831aa8f
+	fromColumn: 'Output Counts'.'District Code'
+	toColumn: Districts.'District Code'
+
+relationship dfcea57f-2780-5039-b0d4-656d9f273fc1
+	fromColumn: 'District Results'.'Indicator Code'
+	toColumn: Indicators.'Indicator Code'
+
+relationship c30d8279-c5e8-5c0e-af9b-29d391bf6f6a
+	fromColumn: 'Type Results'.'Indicator Code'
+	toColumn: Indicators.'Indicator Code'
+
+relationship 529269d1-6c42-5f1c-9918-22d2f1456903
+	fromColumn: 'Output Counts'.'Indicator Code'
+	toColumn: Indicators.'Indicator Code'
+
+relationship d5c4997b-29b7-5605-bf6c-7f869e7bcc52
+	fromColumn: 'Tracking Table'.'Indicator Code'
+	toColumn: Indicators.'Indicator Code'
+
+relationship e197a497-5a7d-52ed-8fce-6b15e6faba88
+	fromColumn: 'Type Results'.Region
+	toColumn: Regions.Region
+
+relationship 58252734-0deb-5fe4-8603-ac08232890b7
+	fromColumn: 'Type Results'.'Study Group'
+	toColumn: 'Study Groups'.'Study Group'
+
+relationship 6f191aad-a253-5f16-9bb7-b57f53ef3f4b
+	fromColumn: 'Type Results'.'Facility Type Code'
+	toColumn: 'Facility Types'.'Facility Type Code'
+
+relationship 9a183853-8232-5878-a940-328543ced92f
+	fromColumn: 'HFC Flags'.'Check Code'
+	toColumn: Checks.'Check Code'
+
+relationship 2963cc8c-a1c2-5e26-a3ac-4b82ab371b4d
+	fromColumn: 'Check Scores'.'Check Code'
+	toColumn: Checks.'Check Code'
+
+relationship 5364ebc1-a76e-5570-a52a-8bcf5fc95b30
+	fromColumn: 'HFC Flags'.Enumerator
+	toColumn: Enumerators.Enumerator
+
+relationship 62ef1890-6e5f-5d0d-869b-eab8ebeebcee
+	fromColumn: 'Enumerator Days'.Enumerator
+	toColumn: Enumerators.Enumerator
+
+relationship 0f7feeb5-c7b1-5862-b6df-0a34d8550453
+	fromColumn: 'HFC Flags'.'Field Day'
+	toColumn: Date.Date
+
+relationship fbe99f90-f773-59ca-a737-20ed8cf421fe
+	fromColumn: 'Enumerator Days'.'Field Day'
+	toColumn: Date.Date

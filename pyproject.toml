@@ -56,6 +56,9 @@ target-version = "py312"
 select = ["E", "F", "I", "B", "UP", "S", "SIM"]
 ignore = ["S603", "S607", "S608", "S101", "S311", "E501", "SIM905"]
 
+[tool.ruff.lint.per-file-ignores]
+"powerbi/tools/*" = ["S310", "S324", "B905", "B007", "SIM102", "F841"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q -m 'not live'"
