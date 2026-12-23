@@ -1,0 +1,48 @@
+# High-frequency checks. Every threshold is here, with the DQA standard it serves.
+checks:
+  duplicate:
+    label: Duplicate visit
+    standard: integrity
+    rule: "Second or later submission for the same facility and round, by interview start"
+  speeder:
+    label: Interview too short
+    standard: reliability
+    rule: "Shorter than the share of the round's median below, or than the floor"
+    floor_minutes: 15
+    share_of_median: 0.40
+  out_of_range:
+    label: Value out of range
+    standard: validity
+    rule: "Outside the form's own constraint, or far above the median for the facility type"
+    ranges: {catchment_population: [500, 150000], outpatient_visits_last_month: [0, 9000], staff_total: [1, 150], supervision_visits_last_quarter: [0, 12]}
+    times_type_median: 5
+  gps_outside:
+    label: GPS outside the district
+    standard: validity
+    rule: "More than 1.5 km outside the district polygon"
+  logic_break:
+    label: Answers contradict each other
+    standard: integrity
+    rule: "Working equipment not listed as available, more staff present than posted, or a kit before the programme began"
+  late_edit:
+    label: Scored answer edited after submission
+    standard: integrity
+    rule: "An edit changed an answer that feeds an indicator"
+enumerator_checks:
+  productivity:
+    label: Too many interviews in a day
+    standard: reliability
+    max_per_day: 5
+  missingness:
+    label: Many optional answers left blank
+    standard: validity
+    fields: [catchment_population, outpatient_visits_last_month, respondent_phone_token]
+    max_share: 0.10
+  short_interviews:
+    label: Short interviews on average
+    standard: reliability
+    z_below: -1.5
+# An enumerator with at least this share of flagged submissions gets refresher training.
+retraining_flag_rate: 0.30
+# Seeded problem name -> check that should find it.
+truth_map: {duplicate: duplicate, speeder: speeder, out_of_range: out_of_range, gps_displaced: gps_outside, logic_break: logic_break, late_edit: late_edit}
