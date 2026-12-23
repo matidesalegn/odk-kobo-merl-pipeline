@@ -11,7 +11,9 @@ import yaml
 ROOT = Path(os.environ.get("MERL_ROOT", Path(__file__).resolve().parents[2]))
 DATA = Path(os.environ.get("MERL_DATA", ROOT / "data"))
 REFERENCE = ROOT / "data" / "reference"
-RUN = DATA / "run"          # everything a run creates; never committed
+# Everything a run creates, never committed. Each run name has its own folder, warehouse and Central
+# project, so a fresh run never touches an old one.
+RUN = DATA / "run" / os.environ.get("MERL_RUN", "demo")
 TRUTH = RUN / "truth"       # what the generator seeded; the pipeline never reads it
 DB_PATH = Path(os.environ.get("MERL_DB", RUN / "merl.duckdb"))
 EXPORTS = ROOT / "exports"  # small aggregated files that Power BI and the report read

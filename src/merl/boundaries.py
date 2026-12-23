@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
+import math
 from functools import cache
 
 from pyproj import Transformer
+from shapely import transform
 from shapely.geometry import Point, shape
 from shapely.geometry.base import BaseGeometry
-from shapely.ops import transform
 
 from merl.config import REFERENCE, programme
 
@@ -41,7 +42,7 @@ def district_shapes() -> dict[str, BaseGeometry]:
 
 @cache
 def district_shapes_utm() -> dict[str, BaseGeometry]:
-    return {code: transform(_to_utm().transform, geom) for code, geom in district_shapes().items()}
+    return {code: transform(geom, _to_utm().transform, interleaved=False) for code, geom in district_shapes().items()}
 
 
 def to_utm(lon: float, lat: float) -> tuple[float, float]:
@@ -54,7 +55,7 @@ def to_lonlat(x: float, y: float) -> tuple[float, float]:
 
 def metres_outside(district: str, lon: float | None, lat: float | None) -> float | None:
     """Distance from the point to the district polygon. 0 when the point is inside."""
-    if lon is None or lat is None or district not in district_shapes_utm():
+    if lon is None or lat is None or math.isnan(lon) or math.isnan(lat) or district not in district_shapes_utm():
         return None
     return district_shapes_utm()[district].distance(Point(*to_utm(lon, lat)))
 

@@ -54,9 +54,9 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "SIM"]
-ignore = ["S603", "S607", "S608", "S101", "S311", "E501"]
+ignore = ["S603", "S607", "S608", "S101", "S311", "E501", "SIM905"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q -m 'not live'"
 markers = ["live: needs a running ODK Central"]

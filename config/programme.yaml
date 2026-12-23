@@ -46,6 +46,7 @@ problems:                  # share of submissions, before the enumerator multipl
   logic_break: 0.03
   late_edit: 0.02
   missing_optional: 0.02
+  look_alike: 0.05              # honest records that look wrong, so precision is a real test
   weak_enumerators_per_region: 1
   weak_multiplier: 4.0
   retraining_multiplier: 0.35   # endline error rate of enumerators flagged at baseline, times this
