@@ -19,7 +19,7 @@
    "name": "OP1_achievement",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OP1 Achievement %] )",
-   "expected": 0.9868421052631579,
+   "expected": 0.986842105,
    "tolerance": 1e-06
   },
   {
@@ -47,7 +47,7 @@
    "name": "OP2_achievement",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OP2 Achievement %] )",
-   "expected": 0.9442424242424242,
+   "expected": 0.944242424,
    "tolerance": 1e-06
   },
   {
@@ -68,14 +68,14 @@
    "name": "OP3_achievement",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OP3 Achievement %] )",
-   "expected": 0.930952380952381,
+   "expected": 0.930952381,
    "tolerance": 1e-06
   },
   {
    "name": "OC1_actual",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OC1 Actual] )",
-   "expected": 69.11240156043063,
+   "expected": 69.11240156,
    "tolerance": 1e-06
   },
   {
@@ -89,21 +89,21 @@
    "name": "OC1_achievement",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OC1 Achievement %] )",
-   "expected": 1.047157599400464,
+   "expected": 1.047157599,
    "tolerance": 1e-06
   },
   {
    "name": "OC1_baseline",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OC1 Baseline] )",
-   "expected": 58.42275680616225,
+   "expected": 58.422756806,
    "tolerance": 1e-06
   },
   {
    "name": "OC2_actual",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OC2 Actual] )",
-   "expected": 48.572088376126395,
+   "expected": 48.572088376,
    "tolerance": 1e-06
   },
   {
@@ -117,21 +117,21 @@
    "name": "OC2_achievement",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OC2 Achievement %] )",
-   "expected": 1.0793797416916977,
+   "expected": 1.079379742,
    "tolerance": 1e-06
   },
   {
    "name": "OC2_baseline",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OC2 Baseline] )",
-   "expected": 27.58879086076237,
+   "expected": 27.588790861,
    "tolerance": 1e-06
   },
   {
    "name": "OC3_actual",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OC3 Actual] )",
-   "expected": 39.17826037778536,
+   "expected": 39.178260378,
    "tolerance": 1e-06
   },
   {
@@ -145,21 +145,21 @@
    "name": "OC3_achievement",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OC3 Achievement %] )",
-   "expected": 1.3059420125928451,
+   "expected": 1.305942013,
    "tolerance": 1e-06
   },
   {
    "name": "OC3_baseline",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OC3 Baseline] )",
-   "expected": 21.762244090035068,
+   "expected": 21.76224409,
    "tolerance": 1e-06
   },
   {
    "name": "OC4_actual",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OC4 Actual] )",
-   "expected": 36.09800927496892,
+   "expected": 36.098009275,
    "tolerance": 1e-06
   },
   {
@@ -173,14 +173,14 @@
    "name": "OC4_achievement",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OC4 Achievement %] )",
-   "expected": 1.0313716935705406,
+   "expected": 1.031371694,
    "tolerance": 1e-06
   },
   {
    "name": "OC4_baseline",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [OC4 Baseline] )",
-   "expected": 14.473287335520114,
+   "expected": 14.473287336,
    "tolerance": 1e-06
   },
   {
@@ -190,67 +190,67 @@
    "expected": [
     [
      "C1",
-     72.2787037037037
+     72.278703704
     ],
     [
      "C2",
-     65.07905982905983
+     65.079059829
     ],
     [
      "C3",
-     67.13358800310249
+     67.133588003
     ],
     [
      "C4",
-     52.21539449112979
+     52.215394491
     ],
     [
      "E1",
-     57.41025842226406
+     57.410258422
     ],
     [
      "E2",
-     61.97840617728571
+     61.978406177
     ],
     [
      "E3",
-     63.94969026257844
+     63.949690263
     ],
     [
      "E4",
-     68.58467241491932
+     68.584672415
     ],
     [
      "N1",
-     57.990873015873014
+     57.990873016
     ],
     [
      "N2",
-     71.78026056101452
+     71.780260561
     ],
     [
      "N3",
-     76.45559678416822
+     76.455596784
     ],
     [
      "N4",
-     61.96122581586242
+     61.961225816
     ],
     [
      "W1",
-     54.814992877492884
+     54.814992877
     ],
     [
      "W2",
-     76.00526147959185
+     76.00526148
     ],
     [
      "W3",
-     53.141504555038395
+     53.141504555
     ],
     [
      "W4",
-     65.05592863926196
+     65.055928639
     ]
    ],
    "tolerance": 1e-06
@@ -263,32 +263,32 @@
     [
      "Comparison",
      "hc2",
-     50.616050230633554
+     50.616050231
     ],
     [
      "Comparison",
      "hc3",
-     64.95917495203211
+     64.959174952
     ],
     [
      "Comparison",
      "hc4",
-     80.2232905982906
+     80.223290598
     ],
     [
      "Intervention",
      "hc2",
-     61.09036696689255
+     61.090366967
     ],
     [
      "Intervention",
      "hc3",
-     74.51659046132112
+     74.516590461
     ],
     [
      "Intervention",
      "hc4",
-     89.60310954983086
+     89.60310955
     ]
    ],
    "tolerance": 1e-06
@@ -301,22 +301,22 @@
     [
      "Comparison",
      "baseline",
-     56.64394058460281
+     56.643940585
     ],
     [
      "Comparison",
      "endline",
-     58.79918175202778
+     58.799181752
     ],
     [
      "Intervention",
      "baseline",
-     58.42275680616225
+     58.422756806
     ],
     [
      "Intervention",
      "endline",
-     69.11240156043063
+     69.11240156
     ]
    ],
    "tolerance": 1e-06
@@ -328,23 +328,23 @@
    "expected": [
     [
      "Amenities",
-     58.48722762701261
+     58.487227627
     ],
     [
      "Diagnostics",
-     51.816596262160765
+     51.816596262
     ],
     [
      "Equipment",
-     76.2594030709324
+     76.259403071
     ],
     [
      "Medicines",
-     63.25432857332498
+     63.254328573
     ],
     [
      "Precautions",
-     70.11542335417289
+     70.115423354
     ]
    ],
    "tolerance": 1e-06
@@ -353,7 +353,7 @@
    "name": "index_northern_region",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", CALCULATE ( [Actual], Indicators[Indicator Code] = \"OC1\", Regions[Region] = \"Northern\" ) )",
-   "expected": 74.13937516902783,
+   "expected": 74.139375169,
    "tolerance": 1e-06
   },
   {
@@ -367,7 +367,7 @@
    "name": "flag_rate_baseline",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", CALCULATE ( [Flag Rate %], Rounds[Survey Round] = \"baseline\" ) )",
-   "expected": 0.2319277108433735,
+   "expected": 0.231927711,
    "tolerance": 1e-06
   },
   {
@@ -377,23 +377,23 @@
    "expected": [
     [
      "EN-C1",
-     0.19047619047619047
+     0.19047619
     ],
     [
      "EN-C2",
-     0.1111111111111111
+     0.111111111
     ],
     [
      "EN-C3",
-     0.16666666666666666
+     0.166666667
     ],
     [
      "EN-C4",
-     0.2631578947368421
+     0.263157895
     ],
     [
      "EN-E1",
-     0.3181818181818182
+     0.318181818
     ],
     [
      "EN-E2",
@@ -405,7 +405,7 @@
     ],
     [
      "EN-E4",
-     0.2631578947368421
+     0.263157895
     ],
     [
      "EN-N1",
@@ -413,7 +413,7 @@
     ],
     [
      "EN-N2",
-     0.05263157894736842
+     0.052631579
     ],
     [
      "EN-N3",
@@ -421,23 +421,23 @@
     ],
     [
      "EN-N4",
-     0.1111111111111111
+     0.111111111
     ],
     [
      "EN-W1",
-     0.3333333333333333
+     0.333333333
     ],
     [
      "EN-W2",
-     0.05263157894736842
+     0.052631579
     ],
     [
      "EN-W3",
-     0.05263157894736842
+     0.052631579
     ],
     [
      "EN-W4",
-     0.15789473684210525
+     0.157894737
     ]
    ],
    "tolerance": 1e-06
@@ -478,14 +478,14 @@
    "name": "check_precision_baseline",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", CALCULATE ( [Check Precision %], Rounds[Survey Round] = \"baseline\" ) )",
-   "expected": 0.8901098901098901,
+   "expected": 0.89010989,
    "tolerance": 1e-06
   },
   {
    "name": "check_recall_baseline",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", CALCULATE ( [Check Recall %], Rounds[Survey Round] = \"baseline\" ) )",
-   "expected": 0.9204545454545454,
+   "expected": 0.920454545,
    "tolerance": 1e-06
   },
   {
@@ -508,21 +508,21 @@
    "name": "effect_estimate",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [Effect Estimate] )",
-   "expected": 8.443225312289298,
+   "expected": 8.443225312,
    "tolerance": 1e-06
   },
   {
    "name": "effect_low",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [Effect Low] )",
-   "expected": 4.272193923343893,
+   "expected": 4.272193923,
    "tolerance": 1e-06
   },
   {
    "name": "effect_high",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [Effect High] )",
-   "expected": 12.614256701234705,
+   "expected": 12.614256701,
    "tolerance": 1e-06
   },
   {
@@ -536,7 +536,7 @@
    "name": "simple_did",
    "kind": "scalar",
    "dax": "EVALUATE ROW ( \"v\", [Simple Difference in Differences] )",
-   "expected": 8.534403586843418,
+   "expected": 8.534403587,
    "tolerance": 1e-06
   }
  ]

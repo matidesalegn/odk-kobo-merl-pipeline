@@ -28,7 +28,7 @@ All from one run on synthetic data.
 - Estimated an effect of 8.4 points (95% interval 4.3 to 12.6) where the generator had put in 8.0.
 - Wrote 134 flagged records back to a local ODK Central as comments and review states.
 - Extracted 644 synthetic submissions across two form versions. A second run writes 0 rows.
-- Built 7 indicators in dbt with 60 models and tests passing, and 0 Python tests.
+- Built 7 indicators in dbt with 60 models and tests passing, and 165 Python tests.
 <!-- end:case_results -->
 
 ## Limits

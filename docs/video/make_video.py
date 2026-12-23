@@ -136,7 +136,7 @@ def slides() -> list[tuple[Image.Image, float]]:
     met = sum(x["status"] == "Met" for x in r["itt"].values())
     out.append((table(["Indicator", "Baseline", "Target", "Actual", "Status"], rows, [6, 1.4, 1.3, 1.3, 1.3], f"Seven tested indicators against their targets. {met} met, {len(rows) - met} close.", f"From exports/itt.csv, run of {run}"), 5.5))
 
-    out.append((picture(ROOT / "reports" / "figures" / "evaluation.png", f"The evaluation finds {e['estimate']:.1f} points ({e['ci_low']:.1f} to {e['ci_high']:.1f}). The generator had planted {e['injected']:.1f}.", f"Chart from the quarterly report, run of {run}. The plan was committed before the endline data existed."), 6))
+    out.append((picture(ROOT / "reports" / "figures" / "evaluation.png", f"The evaluation finds {e['estimate']:.1f} points ({e['ci_low']:.1f} to {e['ci_high']:.1f}). The planted effect is {e['injected']:.1f}.", f"Chart from the quarterly report, run of {run}. The plan was committed before the endline data existed."), 6))
 
     shot = SCREENS / "powerbi-overview.png"
     if shot.exists():

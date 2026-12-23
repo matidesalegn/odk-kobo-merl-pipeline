@@ -4,5 +4,15 @@
   "failed": 0,
   "models": 12,
   "date": "2026-12-23"
+ },
+ "pytest_offline": {
+  "passed": 165,
+  "failed": 0,
+  "date": "2026-12-23"
+ },
+ "pytest_live": {
+  "passed": 1,
+  "failed": 0,
+  "date": "2026-12-23"
  }
 }

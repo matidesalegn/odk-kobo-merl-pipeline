@@ -16,6 +16,11 @@ mistakes in it. So the project can check its own answers against the truth.
 > recovers an effect that the generator put in. It says nothing about any real programme.
 > Not affiliated with ODK, KoboToolbox, WHO or Microsoft.
 
+![Captioned slideshow made from saved output, not a screen recording](docs/images/walkthrough.gif)
+
+*A [41-second captioned slideshow](docs/video/walkthrough.mp4) made from saved output and charts, not a screen
+recording.*
+
 ## How it fits together
 
 ```mermaid
@@ -68,7 +73,8 @@ make test-live   # the extractor against your local ODK Central
 make airflow     # the same pipeline on a schedule, http://localhost:8088
 ```
 
-`make demo` downloads Docker images on its first run. Then open `reports/quarterly-report.html`. The server is at
+From a clean clone, `make demo` took about 3 minutes on 23 December 2026, on a cloud machine with 16 GB of memory
+that already had the Docker images. The first run on a new machine also downloads those images. Then open `reports/quarterly-report.html`. The server is at
 https://localhost:8443, and its password is in `central/.state/credentials.env`. `make help` lists the rest.
 
 ## Results
@@ -89,8 +95,8 @@ fails when they disagree.
 | Indicators that met their target | 4 of 7, the others within 10% |
 | Estimated effect, and injected effect | 8.4 points (95% interval 4.3 to 12.6), 8.0 points |
 | dbt models and tests | 60 passed, 0 failed |
-| Python tests, offline | not run yet |
-| Python test against the local ODK Central | not run yet |
+| Python tests, offline | 165 passed, 0 failed |
+| Python test against the local ODK Central | 1 passed, 0 failed |
 <!-- end:results -->
 
 ### Indicator tracking table, endline
@@ -177,6 +183,9 @@ been published yet.*
 - The DAX tests have not run in Power BI yet. Their expected answers were checked against the exported files.
 - There are no screenshots of the ODK Central or Enketo pages yet. [docs/video](docs/video/README.md) lists them.
 - Facilities always confirm the kit deliveries, because the generator does not plant false ones.
+- `make demo` ran in a cloud container, not on a laptop. Some download hosts were blocked there, so the ODK Central
+  images were built from the same official release with a small local override. The normal path in
+  `central/up.sh`, with the official images, still needs its first run.
 - The GitHub workflow is set up, run locally. No run has passed on GitHub.
 
 ## What I would do next

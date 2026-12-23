@@ -1,0 +1,13 @@
+{
+ "source": "GET /submissions/{id} and /comments on the local ODK Central",
+ "record": {
+  "survey_round": "baseline",
+  "district_code": "N3",
+  "enumerator_id": "EN-N1",
+  "form_version": "2026011501"
+ },
+ "reviewState": "hasIssues",
+ "comments": [
+  "HFC: 2 checks failed. Duplicate visit (duplicate): N3014 was already surveyed at baseline. GPS outside the district (gps_outside): Point is 34.2 km outside district N3."
+ ]
+}
