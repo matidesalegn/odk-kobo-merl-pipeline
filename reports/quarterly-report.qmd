@@ -1,0 +1,144 @@
+---
+title: "Quarterly MERL report"
+subtitle: "Facility readiness programme (fictional), endline quarter, October to December 2026"
+date: "23 December 2026"
+date-format: "D MMMM YYYY"
+lang: en
+format:
+  html:
+    embed-resources: true
+    toc: true
+    theme: cosmo
+    css: report.css
+  typst:
+    papersize: a4
+    margin:
+      x: 2cm
+      y: 2cm
+    mainfont: "DejaVu Sans"
+    fontsize: 9pt
+    include-in-header:
+      text: '#set text(font: "DejaVu Sans")'
+    include-before-body:
+      text: '#set par(justify: false)'
+---
+
+> **Synthetic data.** This programme does not exist. A generator made every facility, answer and enumerator, and it put in a known effect.
+> The report shows what the synthetic data shows. It is not evidence about any real programme. All numbers come from the pipeline run of 23 December 2026.
+
+## Summary
+
+- **Targets:** 4 of 7 indicators met their endline target. 3 more came within 10% of it.
+- **Evaluation:** the estimated effect on the readiness index is 8.4 points (95% interval 4.3 to 12.6). The generator put in 8.0.
+- **Data quality:** the checks flagged 58 of the endline records. 11 of 14 data quality metrics met their limit, against 8 of 13 at baseline.
+
+## Indicator tracking table
+
+| Code | Indicator | Unit | Baseline | Target | Actual | Achieved | Planned change | Status |
+|:--|:--|:--|--:|--:|--:|--:|--:|:--|
+| OP1 | Facilities assessed | facilities | 314 | 304 | 300 | 99% |  | Close |
+| OP2 | Supportive supervision visits held | visits |  | 1,650 | 1,558 | 94% |  | Close |
+| OP3 | Equipment kits delivered | kits |  | 420 | 391 | 93% |  | Close |
+| OC1 | Mean readiness index | points | 58.4 | 66.0 | 69.1 (± 1.6) | 105% | 141% | Met |
+| OC2 | Facilities with a readiness index of 70 or more | % | 27.6 | 45.0 | 48.6 (± 5.5) | 108% | 121% | Met |
+| OC3 | Facilities with all tracer medicines in stock | % | 21.8 | 30.0 | 39.2 (± 6.4) | 131% | 211% | Met |
+| OC4 | Facilities with all basic equipment working | % | 14.5 | 35.0 | 36.1 (± 5.9) | 103% | 105% | Met |
+
+: {tbl-colwidths="[7,29,10,10,8,14,10,10,8]"}
+
+Outcomes (OC) are weighted estimates for supported facilities, with a 95% margin of error. Outputs (OP) are counts. "Achieved" is the actual value divided by the target.
+"Planned change" is the share of the change from baseline to target that happened.
+
+![Outcomes at baseline and endline, with targets](figures/outcomes.png){width=88%}
+
+## Evaluation result
+
+The evaluation compares the change in supported districts with the change in comparison districts, for the 294 facilities seen in both rounds.
+The plan was committed before the endline data existed.
+
+- The estimated effect is **8.4 points** (95% interval 4.3 to 12.6, p = 0.001).
+- The generator put in 8.0 points. The interval contains it.
+- Routine assessments from 2023 to 2025 show no sign that the groups were already drifting apart (joint test p = 0.72). This supports the main assumption but cannot prove it for 2026.
+- With 16 districts, the interval is wide. The study could not tell a 5-point effect from a 12-point one.
+
+![Change by group, estimated effect and the years before the programme](figures/evaluation.png)
+
+## Data quality assessment
+
+| Standard | Metric | Limit | Baseline | Endline | Endline status |
+|:--|:--|:--|--:|--:|:--|
+| Integrity | Records that are not duplicates | at least 98% | 96.4% | 97.1% | Not met |
+| Integrity | Records with no contradictions | at least 95% | 96.3% | 97.7% | Met |
+| Integrity | Records with no late edit to a scored answer | at least 98% | 95.7% | 96.8% | Not met |
+| Precision | Margin of error of the mean readiness index | at most 3 points | 1.1 | 1.1 | Met |
+| Precision | Margin of error of the share of facilities at 70 or more | at most 6 points | 2.6 | 3.5 | Met |
+| Precision | Optional numbers left blank | at most 5% | 3.8% | 1.8% | Met |
+| Reliability | Interviews of a plausible length | at least 95% | 94.8% | 96.4% | Met |
+| Reliability | Kits confirmed by facilities, as a share of programme records | at least 95% |  | 100.0% | Met |
+| Reliability | Records where the index on the tablet equals the pipeline's | at least 98% | 100.0% | 100.0% | Met |
+| Timeliness | Interviews inside the planned survey window | at least 95% | 99.7% | 99.0% | Met |
+| Timeliness | Records sent within 2 days of the interview | at least 90% | 83.1% | 84.6% | Not met |
+| Validity | Records with GPS inside the district | at least 95% | 94.0% | 97.8% | Met |
+| Validity | Records with every number in range | at least 95% | 95.1% | 95.5% | Met |
+| Validity | Sampled facilities with a completed interview | at least 90% | 98.1% | 93.8% | Met |
+
+: {tbl-colwidths="[13,38,19,10,10,10]"}
+
+The kit check is 100% because the generator does not create false delivery records. These metrics missed their limit in both rounds: records sent within 2 days of the interview; records that are not duplicates; records with no late edit to a scored answer.
+
+## High-frequency checks
+
+The checks ran on every record. The generator keeps a list of the problems it put in, so the checks can be scored.
+At baseline, 89% of flagged records had a real problem and the checks found 92% of the problems. At the endline the figures were 79% and 88%.
+
+| Check | Seeded, baseline | Flagged | Right | Seeded, endline | Flagged | Right |
+|:--|--:|--:|--:|--:|--:|--:|
+| Duplicate visit | 12 | 12 | 12 | 9 | 9 | 9 |
+| Interview too short | 16 | 17 | 14 | 13 | 11 | 8 |
+| Value out of range | 14 | 16 | 13 | 9 | 14 | 9 |
+| GPS outside the district | 23 | 20 | 19 | 8 | 7 | 7 |
+| Answers contradict each other | 12 | 12 | 12 | 7 | 7 | 7 |
+| Scored answer edited after submission | 11 | 14 | 11 | 6 | 10 | 6 |
+
+: {tbl-colwidths="[34,11,11,11,11,11,11]"}
+
+![Records flagged by enumerator. A star marks refresher training after the baseline.](figures/enumerators.png){width=92%}
+
+## Learning brief
+
+What the synthetic data shows, and what the programme would do about it.
+
+### 1. Retrained enumerators sent cleaner data
+
+The 5 enumerators with 30% or more of their baseline records flagged had refresher training. Their flag rate went from 42.5% to 22.3%. The other 11 went from 14.2% to 16.3%. Part of the fall is expected anyway, because the worst scores in one round tend to improve in the next. The generator also builds in the improvement, so this shows that the pipeline can see it.
+
+**Action A1:** Refresher training on GPS, equipment checks and timing before the endline. Owner: Field supervisors. Due 25 September 2026. Status: done.
+
+### 2. Diagnostics is the domain that separates strong and weak facilities
+
+It explains 25% of the variation in the index, the largest share of the five domains. In Health Centre II it is also the lowest score, 36 out of 100 at the endline.
+
+**Action A5:** Add basic test kits for Health Centre II to the next kit list. Owner: Programme manager. Due 28 February 2027. Status: proposed.
+
+### 3. Deliveries and visits ended below target
+
+The programme delivered 391 of 420 equipment kits and held 1,558 of 1,650 supervision visits. The outcome targets were still met, so the next plan can ask whether every visit is needed.
+
+**Action A4:** Finish the remaining deliveries and agree a visit calendar with each district. Owner: Programme manager. Due 31 January 2027. Status: open.
+
+## Action tracker
+
+| No. | Decision | Owner | Due | Status |
+|:--|:--|:--|:--|:--|
+| A1 | Refresher training on GPS, equipment checks and timing before the endline | Field supervisors | 25 Sep 2026 | Done |
+| A2 | Ask supervisors to check tablet uploads every evening | Field supervisors | 5 Oct 2026 | In progress |
+| A3 | Lock scored answers after submission and send changes through the supervisor | MEL manager | 31 Dec 2026 | Open |
+| A4 | Finish the remaining deliveries and agree a visit calendar with each district | Programme manager | 31 Jan 2027 | Open |
+| A5 | Add basic test kits for Health Centre II to the next kit list | Programme manager | 28 Feb 2027 | Proposed |
+
+: {tbl-colwidths="[6,46,18,15,15]"}
+
+## Notes
+
+Not affiliated with ODK, KoboToolbox, WHO or Microsoft. The readiness index follows the style of the WHO SARA survey with a shorter list of items, so it cannot be compared with SARA results.
+District boundaries are from Natural Earth (public domain). Methods are in `docs/merl/evaluation.md` and the indicator sheets in `docs/merl/pirs`.

@@ -151,5 +151,13 @@ def export() -> None:
     _show(exports.main())
 
 
+@app.command()
+def report() -> None:
+    """Write the quarterly MERL report as HTML and PDF."""
+    from merl import report as r
+
+    _show(r.main())
+
+
 if __name__ == "__main__":
     app()

@@ -20,3 +20,5 @@ node_modules/
 .tools/
 bin/
 obj/
+reports/*.typ
+reports/*_files/
