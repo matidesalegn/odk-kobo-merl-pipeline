@@ -1,0 +1,7 @@
+check_name,check_label,standard,rule
+duplicate,Duplicate visit,Integrity,"Second or later submission for the same facility and round, by interview start"
+speeder,Interview too short,Reliability,"Shorter than the share of the round's median below, or than the floor"
+out_of_range,Value out of range,Validity,"Outside the form's own constraint, or far above the median for the facility type"
+gps_outside,GPS outside the district,Validity,More than 1.5 km outside the district polygon
+logic_break,Answers contradict each other,Integrity,"Working equipment not listed as available, more staff present than posted, or a kit before the programme began"
+late_edit,Scored answer edited after submission,Integrity,An edit changed an answer that feeds an indicator

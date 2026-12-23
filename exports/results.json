@@ -1,0 +1,120 @@
+{
+ "run_date": "23 December 2026",
+ "frame_facilities": 837,
+ "sample_facilities": 320,
+ "live_submissions": 644,
+ "deleted_submissions": 4,
+ "edited_submissions": 39,
+ "staff_rows": 1257,
+ "form_versions": 2,
+ "records_written_back": 134,
+ "hfc": {
+  "baseline": {
+   "seeded": 88.0,
+   "flagged": 91.0,
+   "precision": 0.8901098901098901,
+   "recall": 0.9204545454545454
+  },
+  "endline": {
+   "seeded": 52.0,
+   "flagged": 58.0,
+   "precision": 0.7931034482758621,
+   "recall": 0.8846153846153846
+  }
+ },
+ "dqa": {
+  "baseline": {
+   "met": 8,
+   "total": 13
+  },
+  "endline": {
+   "met": 11,
+   "total": 14
+  }
+ },
+ "evaluation": {
+  "estimate": 8.443225312289298,
+  "ci_low": 4.272193923343893,
+  "ci_high": 12.614256701234705,
+  "p_value": 0.0009700770036220721,
+  "p_wild": 0.0006,
+  "injected": 8.0,
+  "n": 294.0
+ },
+ "pre_trends": {
+  "joint_f": "0.3368359630969772",
+  "joint_p": "0.7196554446882024",
+  "slope": "-0.2925687245356151",
+  "slope_low90": "-1.1380256907399673",
+  "slope_high90": "0.552888241668737",
+  "passes": "True"
+ },
+ "research": {
+  "largest": "diagnostics",
+  "gap": "0.04803670669809884",
+  "gap_low": "0.017957939861465575",
+  "gap_high": "0.08172042364573782",
+  "settled": "True"
+ },
+ "itt": {
+  "OC1": {
+   "baseline": 58.42275680616225,
+   "target": 66.0,
+   "actual": 69.11240156043063,
+   "margin": 1.5727196302858346,
+   "status": "Met"
+  },
+  "OC2": {
+   "baseline": 27.58879086076237,
+   "target": 45.0,
+   "actual": 48.572088376126395,
+   "margin": 5.489829574113468,
+   "status": "Met"
+  },
+  "OC3": {
+   "baseline": 21.762244090035068,
+   "target": 30.0,
+   "actual": 39.17826037778536,
+   "margin": 6.385233631139217,
+   "status": "Met"
+  },
+  "OC4": {
+   "baseline": 14.473287335520105,
+   "target": 35.0,
+   "actual": 36.0980092749689,
+   "margin": 5.8713341848549705,
+   "status": "Met"
+  },
+  "OP1": {
+   "baseline": 314.0,
+   "target": 304.0,
+   "actual": 300.0,
+   "margin": null,
+   "status": "Close"
+  },
+  "OP2": {
+   "baseline": null,
+   "target": 1650.0,
+   "actual": 1558.0,
+   "margin": null,
+   "status": "Close"
+  },
+  "OP3": {
+   "baseline": null,
+   "target": 420.0,
+   "actual": 391.0,
+   "margin": null,
+   "status": "Close"
+  }
+ },
+ "retrained": [
+  42.5,
+  22.3,
+  5
+ ],
+ "not_retrained": [
+  14.2,
+  16.3,
+  11
+ ]
+}

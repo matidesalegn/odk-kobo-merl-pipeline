@@ -1,0 +1,15 @@
+survey_round,check_name,seeded,flagged,true_positive,false_positive,false_negative,precision,recall
+baseline,all_checks,88,91,81,10,7,0.890110,0.920455
+baseline,duplicate,12,12,12,0,0,1.000000,1.000000
+baseline,gps_outside,23,20,19,1,4,0.950000,0.826087
+baseline,late_edit,11,14,11,3,0,0.785714,1.000000
+baseline,logic_break,12,12,12,0,0,1.000000,1.000000
+baseline,out_of_range,14,16,13,3,1,0.812500,0.928571
+baseline,speeder,16,17,14,3,2,0.823529,0.875000
+endline,all_checks,52,58,46,12,6,0.793103,0.884615
+endline,duplicate,9,9,9,0,0,1.000000,1.000000
+endline,gps_outside,8,7,7,0,1,1.000000,0.875000
+endline,late_edit,6,10,6,4,0,0.600000,1.000000
+endline,logic_break,7,7,7,0,0,1.000000,1.000000
+endline,out_of_range,9,14,9,5,0,0.642857,1.000000
+endline,speeder,13,11,8,3,5,0.727273,0.615385

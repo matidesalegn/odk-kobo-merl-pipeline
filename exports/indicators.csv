@@ -1,0 +1,8 @@
+sort_order,indicator_code,indicator_name,level,unit,kind,scope,definition
+1,OP1,Facilities assessed,Output,facilities,count,all sampled facilities,"Sampled facilities with a completed, consented interview in the round."
+2,OP2,Supportive supervision visits held,Output,visits,count,supported facilities,"Supportive supervision visits recorded by the programme, April to September 2026."
+3,OP3,Equipment kits delivered,Output,kits,count,supported facilities,"Equipment kits recorded as delivered to supported facilities, April to September 2026."
+4,OC1,Mean readiness index,Outcome,points,mean,supported facilities,"Mean of the five domain scores, each the share of its items present and working today (0 to 100)."
+5,OC2,Facilities with a readiness index of 70 or more,Outcome,%,share,supported facilities,Share of facilities whose readiness index is 70 or more.
+6,OC3,Facilities with all tracer medicines in stock,Outcome,%,share,supported facilities,Share of facilities with all five tracer medicines in stock and in date on the day of the visit.
+7,OC4,Facilities with all basic equipment working,Outcome,%,share,supported facilities,Share of facilities where all six basic equipment items were seen and work.

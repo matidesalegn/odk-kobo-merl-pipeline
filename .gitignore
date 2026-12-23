@@ -16,3 +16,7 @@ airflow/.venv/
 airflow/home/
 powerbi/.schemas/
 node_modules/
+.schemas/
+.tools/
+bin/
+obj/

@@ -7,6 +7,7 @@
 indicators:
   - code: OP1
     name: Facilities assessed
+    short: Facilities assessed
     level: Output
     unit: facilities
     kind: count
@@ -25,6 +26,7 @@ indicators:
     limitations: A count says nothing about the quality of the visit.
   - code: OP2
     name: Supportive supervision visits held
+    short: Supervision visits
     level: Output
     unit: visits
     kind: count
@@ -43,6 +45,7 @@ indicators:
     limitations: Counts visits, not what happened during them.
   - code: OP3
     name: Equipment kits delivered
+    short: Kits delivered
     level: Output
     unit: kits
     kind: count
@@ -61,6 +64,7 @@ indicators:
     limitations: A delivered kit may be incomplete or unused. The survey asks about its condition.
   - code: OC1
     name: Mean readiness index
+    short: Mean readiness index
     level: Outcome
     unit: points
     kind: mean
@@ -79,6 +83,7 @@ indicators:
     limitations: In the style of the WHO SARA index, with a shorter item list, so not comparable with SARA results.
   - code: OC2
     name: Facilities with a readiness index of 70 or more
+    short: Index of 70 or more (%)
     level: Outcome
     unit: "%"
     kind: share
@@ -97,6 +102,7 @@ indicators:
     limitations: The cut-off of 70 is a programme choice, not a WHO standard.
   - code: OC3
     name: Facilities with all tracer medicines in stock
+    short: All tracer medicines (%)
     level: Outcome
     unit: "%"
     kind: share
@@ -115,6 +121,7 @@ indicators:
     limitations: Stock on one day. It does not show how long a medicine was out of stock.
   - code: OC4
     name: Facilities with all basic equipment working
+    short: All equipment working (%)
     level: Outcome
     unit: "%"
     kind: share

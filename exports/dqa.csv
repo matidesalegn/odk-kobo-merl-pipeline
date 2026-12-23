@@ -1,0 +1,28 @@
+survey_round,standard,metric,label,value,unit,target,direction,met
+baseline,Integrity,consistent_share,Records with no contradictions,96.319000,%,95.000000,at least,True
+baseline,Integrity,no_duplicate_share,Records that are not duplicates,96.385500,%,98.000000,at least,False
+baseline,Integrity,no_late_edit_share,Records with no late edit to a scored answer,95.705500,%,98.000000,at least,False
+baseline,Precision,index_margin,Margin of error of the mean readiness index,1.108200,points,3.000000,at most,True
+baseline,Precision,optional_blank_share,Optional numbers left blank,3.834400,%,5.000000,at most,True
+baseline,Precision,ready_margin,Margin of error of the share of facilities at 70 or more,2.647800,points,6.000000,at most,True
+baseline,Reliability,device_match_share,Records where the index on the tablet equals the pipeline's,100.000000,%,98.000000,at least,True
+baseline,Reliability,duration_ok_share,Interviews of a plausible length,94.785300,%,95.000000,at least,False
+baseline,Timeliness,in_window_share,Interviews inside the planned survey window,99.698800,%,95.000000,at least,True
+baseline,Timeliness,synced_2_days_share,Records sent within 2 days of the interview,83.132500,%,90.000000,at least,False
+baseline,Validity,gps_inside_share,Records with GPS inside the district,93.975900,%,95.000000,at least,False
+baseline,Validity,in_range_share,Records with every number in range,95.092000,%,95.000000,at least,True
+baseline,Validity,response_rate,Sampled facilities with a completed interview,98.125000,%,90.000000,at least,True
+endline,Integrity,consistent_share,Records with no contradictions,97.734600,%,95.000000,at least,True
+endline,Integrity,no_duplicate_share,Records that are not duplicates,97.115400,%,98.000000,at least,False
+endline,Integrity,no_late_edit_share,Records with no late edit to a scored answer,96.763800,%,98.000000,at least,False
+endline,Precision,index_margin,Margin of error of the mean readiness index,1.134400,points,3.000000,at most,True
+endline,Precision,optional_blank_share,Optional numbers left blank,1.779900,%,5.000000,at most,True
+endline,Precision,ready_margin,Margin of error of the share of facilities at 70 or more,3.498000,points,6.000000,at most,True
+endline,Reliability,device_match_share,Records where the index on the tablet equals the pipeline's,100.000000,%,98.000000,at least,True
+endline,Reliability,duration_ok_share,Interviews of a plausible length,96.440100,%,95.000000,at least,True
+endline,Reliability,kit_verification,"Kits confirmed by facilities, as a share of programme records",100.000000,%,95.000000,at least,True
+endline,Timeliness,in_window_share,Interviews inside the planned survey window,99.038500,%,95.000000,at least,True
+endline,Timeliness,synced_2_days_share,Records sent within 2 days of the interview,84.615400,%,90.000000,at least,False
+endline,Validity,gps_inside_share,Records with GPS inside the district,97.756400,%,95.000000,at least,True
+endline,Validity,in_range_share,Records with every number in range,95.469300,%,95.000000,at least,True
+endline,Validity,response_rate,Sampled facilities with a completed interview,93.750000,%,90.000000,at least,True

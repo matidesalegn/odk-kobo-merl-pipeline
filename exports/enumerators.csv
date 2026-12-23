@@ -1,0 +1,17 @@
+enumerator_id,region,retrained
+EN-C1,Central,True
+EN-C2,Central,False
+EN-C3,Central,False
+EN-C4,Central,False
+EN-E1,Eastern,True
+EN-E2,Eastern,False
+EN-E3,Eastern,False
+EN-E4,Eastern,False
+EN-N1,Northern,True
+EN-N2,Northern,True
+EN-N3,Northern,False
+EN-N4,Northern,False
+EN-W1,Western,True
+EN-W2,Western,False
+EN-W3,Western,False
+EN-W4,Western,False

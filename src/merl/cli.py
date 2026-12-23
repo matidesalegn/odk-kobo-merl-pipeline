@@ -143,5 +143,13 @@ def evaluate() -> None:
     _show(evaluation.run())
 
 
+@app.command()
+def export() -> None:
+    """Write the aggregated files for Power BI and the report, and the tracking table in CSV and Excel."""
+    from merl import exports
+
+    _show(exports.main())
+
+
 if __name__ == "__main__":
     app()

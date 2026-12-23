@@ -1,0 +1,17 @@
+district_code,district,region,study_group,longitude,latitude
+C1,Luweero,Central,Intervention,32.630000,0.800000
+C2,Mubende,Central,Comparison,31.580000,0.520000
+C3,Masaka,Central,Intervention,31.830000,-0.500000
+C4,Mukono,Central,Comparison,32.850000,0.350000
+E1,Soroti,Eastern,Intervention,33.600000,1.800000
+E2,Kumi,Eastern,Comparison,33.950000,1.460000
+E3,Kamuli,Eastern,Comparison,33.130000,0.930000
+E4,Tororo,Eastern,Intervention,34.090000,0.740000
+N1,Lira,Northern,Comparison,32.870000,2.330000
+N2,Kitgum,Northern,Intervention,33.270000,3.390000
+N3,Nebbi,Northern,Intervention,31.260000,2.470000
+N4,Adjumani,Northern,Comparison,31.790000,3.230000
+W1,Hoima,Western,Comparison,31.040000,1.430000
+W2,Kasese,Western,Intervention,29.970000,0.090000
+W3,Masindi,Western,Comparison,31.720000,1.830000
+W4,Kyenjojo,Western,Intervention,30.680000,0.610000
