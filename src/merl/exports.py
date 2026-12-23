@@ -8,7 +8,10 @@ numerator and the denominator lets a tool roll the numbers up correctly.
 from __future__ import annotations
 
 import csv
+import io
 import json
+import re
+import zipfile
 from datetime import UTC, datetime
 
 import pandas as pd
@@ -80,6 +83,8 @@ def tables(con) -> dict[str, pd.DataFrame]:
            from evaluation.effects order by case analysis when 'primary' then 1 when 'secondary' then 2 else 3 end, outcome""")
     out["evaluation_event_study"] = q("select * from evaluation.event_study order by 1")
     out["evaluation_research"] = q("select * from evaluation.research order by share desc")
+    out["evaluation_attrition"] = q("select * from evaluation.attrition order by all")
+    out["evaluation_balance"] = q("select * from evaluation.balance")
     out["action_tracker"] = pd.read_csv(ROOT / "docs" / "merl" / "action-tracker.csv")
     out["run_info"] = pd.DataFrame([{"run_date": today()}])
     return out
@@ -123,7 +128,19 @@ def write_tracking_table(itt: pd.DataFrame, indicators: pd.DataFrame) -> None:
     for k, width in enumerate([8, 46, 10, 11, 10, 10, 10, 10, 11, 13, 15, 11], 1):
         ws.column_dimensions[get_column_letter(k)].width = width
     ws.freeze_panes = "A5"
-    wb.save(EXPORTS / "indicator_tracking_table.xlsx")
+    save_stable(wb, EXPORTS / "indicator_tracking_table.xlsx")
+
+
+def save_stable(wb: Workbook, path) -> None:
+    """Save with fixed dates inside, so the same numbers always give the same file."""
+    first = io.BytesIO()
+    wb.save(first)
+    with zipfile.ZipFile(first) as old, zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as new:
+        for name in old.namelist():
+            body = old.read(name)
+            if name == "docProps/core.xml":
+                body = re.sub(rb"(<dcterms:modified[^>]*>)[^<]*", rb"\g<1>2026-01-01T00:00:00Z", body)
+            new.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), body, zipfile.ZIP_DEFLATED)
 
 
 def results_summary(con, frames: dict[str, pd.DataFrame]) -> dict:
@@ -163,6 +180,17 @@ def results_summary(con, frames: dict[str, pd.DataFrame]) -> dict:
     }
 
 
+def tidy(value):
+    """Round every float to 6 places, so that the last digits of a sum do not change the file."""
+    if isinstance(value, dict):
+        return {k: tidy(v) for k, v in value.items()}
+    if isinstance(value, list | tuple):
+        return [tidy(v) for v in value]
+    if isinstance(value, str) and re.fullmatch(r"-?\d+\.\d+(e-?\d+)?", value):
+        return round(float(value), 6)
+    return round(value, 6) if isinstance(value, float) else value
+
+
 def main() -> dict:
     EXPORTS.mkdir(parents=True, exist_ok=True)
     with store.connect(read_only=True) as con:
@@ -172,6 +200,6 @@ def main() -> dict:
             df.to_csv(EXPORTS / f"{name}.csv", index=False, float_format="%.6f", lineterminator="\n", quoting=csv.QUOTE_MINIMAL)
         write_tracking_table(frames["itt"], frames["indicators"])
         summary = results_summary(con, frames)
-    (EXPORTS / "results.json").write_text(json.dumps(summary, indent=1) + "\n")
+    (EXPORTS / "results.json").write_text(json.dumps(tidy(summary), indent=1) + "\n")
     return {"files": len(frames) + 3, "rows": sum(len(f) for f in frames.values()), "run_date": summary["run_date"]}
 

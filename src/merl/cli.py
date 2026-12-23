@@ -159,5 +159,26 @@ def report() -> None:
     _show(r.main())
 
 
+@app.command()
+def freshness(target_minutes: Annotated[float | None, typer.Option(help="Default: config/operations.yaml")] = None) -> None:
+    """Check that new submissions reach the indicators in time. Exits with an error and writes an alert if not."""
+    from merl import freshness as f
+    from merl.odk.client import connect, project
+
+    project_id = project()["project_id"]
+    result = f.check(f.central_arrivals(connect(project_id), project_id), target=target_minutes)
+    _show(result)
+    if not result["met"]:
+        raise typer.Exit(1)
+
+
+@app.command()
+def docs() -> None:
+    """Fill the numbers in README.md and docs/ from the last run."""
+    from merl import docs as d
+
+    typer.echo("Updated: " + (", ".join(d.main()) or "nothing, the pages already match"))
+
+
 if __name__ == "__main__":
     app()

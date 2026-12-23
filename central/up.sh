@@ -26,7 +26,7 @@ HTTP_PORT=$HTTP_PORT
 HTTPS_PORT=$HTTPS_PORT
 ENV
 
-compose=(docker compose --project-name odk-merl --project-directory "$SRC" -f "$SRC/docker-compose.yml")
+compose=(docker compose --project-name "${CENTRAL_PROJECT:-odk-merl}" --project-directory "$SRC" -f "$SRC/docker-compose.yml")
 if [ -n "${CENTRAL_COMPOSE_OVERRIDE:-}" ]; then compose+=(-f "$CENTRAL_COMPOSE_OVERRIDE"); fi
 printf '%q ' "${compose[@]}" > "$STATE/compose.cmd"
 
@@ -45,7 +45,8 @@ done
 
 if [ ! -f "$STATE/credentials.env" ]; then
   password="$(openssl rand -hex 16)"
-  printf '%s\n' "$password" | "${compose[@]}" exec -T service odk-cmd --email "$EMAIL" user-create > /dev/null
+  printf '%s\n' "$password" | "${compose[@]}" exec -T service odk-cmd --email "$EMAIL" user-create > /dev/null 2>&1 ||
+    printf '%s\n' "$password" | "${compose[@]}" exec -T service odk-cmd --email "$EMAIL" user-set-password > /dev/null  # the volumes outlived this clone
   "${compose[@]}" exec -T service odk-cmd --email "$EMAIL" user-promote > /dev/null
   umask 077
   printf 'ODK_CENTRAL_URL=https://localhost:%s\nODK_CENTRAL_USER=%s\nODK_CENTRAL_PASSWORD=%s\n' \

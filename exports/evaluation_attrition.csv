@@ -1,0 +1,5 @@
+arm,status,facilities,baseline_index
+comparison,kept,151,59.995585
+comparison,lost,8,54.258929
+intervention,kept,143,61.721556
+intervention,lost,12,55.201058

@@ -41,6 +41,7 @@ create table if not exists ops.extract_runs (
 create table if not exists ops.writebacks (
   source varchar, instance_id varchar, flags_hash varchar, written_at timestamptz,
   primary key (source, instance_id));
+create table if not exists ops.builds (built_at timestamptz, ok boolean, newest_submission timestamptz);
 create table if not exists ops.freshness_checks (
   checked_at timestamptz, newest_submission timestamptz, indicators_built_at timestamptz,
   lag_minutes double, target_minutes double, met boolean, detail varchar);

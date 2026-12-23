@@ -1,0 +1,5 @@
+# How the pipeline runs. The runbook explains what to do when a check fails.
+schedule_minutes: 15           # how often Airflow starts the pipeline
+freshness_target_minutes: 30   # a new submission must be in the indicators within this many minutes
+retries: 2
+retry_delay_minutes: 2

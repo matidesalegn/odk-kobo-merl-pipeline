@@ -285,8 +285,10 @@ def main() -> dict:
         text = build_text(con, r)
     source = REPORTS / "quarterly-report.qmd"
     source.write_text(text, encoding="utf-8")
+    epoch = str(int(pd.Timestamp(r["run_date"], tz="UTC").timestamp()))  # a fixed date inside the PDF
     for kind in ("html", "typst"):
-        done = subprocess.run([quarto(), "render", source.name, "--to", kind], cwd=REPORTS, capture_output=True, text=True)
+        done = subprocess.run([quarto(), "render", source.name, "--to", kind], cwd=REPORTS, capture_output=True, text=True,
+                              env=os.environ | {"SOURCE_DATE_EPOCH": epoch})
         if done.returncode:  # the report uses no Typst packages, so this step needs no network
             raise SystemExit(f"Quarto could not make the {kind} report:\n{done.stderr[-2000:]}")
     made = [REPORTS / "quarterly-report.html", REPORTS / "quarterly-report.pdf"]
