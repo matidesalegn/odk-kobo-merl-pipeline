@@ -1,0 +1,8 @@
+# Form versions in order. "renames" maps the version 1 name to the name used in that version.
+versions:
+  - version: "2026011501"
+    file: facility_readiness.xlsx
+  - version: "2026100901"
+    file: facility_readiness_v2.xlsx
+    renames:
+      outpatient_visits_last_month: opd_visits_last_month

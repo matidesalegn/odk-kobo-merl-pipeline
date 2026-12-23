@@ -1,0 +1,13 @@
+list_name,name,label
+yes_no,yes,Yes
+yes_no,no,No
+survey_round,baseline,Baseline
+survey_round,endline,Endline
+cadre,clinical_officer,Clinical officer
+cadre,nurse,Nurse
+cadre,midwife,Midwife
+cadre,lab,Laboratory staff
+cadre,other,Other
+kit_condition,complete,Complete and in use
+kit_condition,partial,Some items missing or broken
+kit_condition,unused,Not in use

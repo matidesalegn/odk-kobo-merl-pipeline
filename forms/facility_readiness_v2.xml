@@ -1,0 +1,2682 @@
+<?xml version="1.0"?>
+<h:html xmlns="http://www.w3.org/2002/xforms" xmlns:h="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:jr="http://openrosa.org/javarosa" xmlns:orx="http://openrosa.org/xforms" xmlns:odk="http://www.opendatakit.org/xforms">
+  <h:head>
+    <h:title>Facility readiness survey (synthetic data)</h:title>
+    <model odk:xforms-version="1.0.0">
+      <instance>
+        <data id="facility_readiness" version="2026100901">
+          <start/>
+          <end/>
+          <today/>
+          <deviceid/>
+          <visit>
+            <survey_round/>
+            <enumerator_id/>
+            <region/>
+            <district/>
+            <facility/>
+            <facility_type/>
+            <gps/>
+          </visit>
+          <consent_group>
+            <consent_text/>
+            <consent/>
+            <respondent_name/>
+            <respondent_phone/>
+          </consent_group>
+          <profile>
+            <catchment_population/>
+            <opd_visits_last_month/>
+            <staff_total/>
+            <staff_present/>
+          </profile>
+          <staff jr:template="">
+            <cadre/>
+            <years_of_service/>
+            <trained_last_2_years/>
+          </staff>
+          <staff>
+            <cadre/>
+            <years_of_service/>
+            <trained_last_2_years/>
+          </staff>
+          <amenities_group>
+            <amenities/>
+          </amenities_group>
+          <equipment_group>
+            <equipment_available/>
+            <equipment_functional/>
+          </equipment_group>
+          <precautions_group>
+            <precautions/>
+          </precautions_group>
+          <diagnostics_group>
+            <diagnostics/>
+          </diagnostics_group>
+          <medicines_group>
+            <medicines/>
+          </medicines_group>
+          <support>
+            <supervision_visits_last_quarter/>
+            <kit_received/>
+            <kit_condition/>
+          </support>
+          <remarks/>
+          <score_amenities/>
+          <score_equipment/>
+          <score_precautions/>
+          <score_diagnostics/>
+          <score_medicines/>
+          <readiness_index_device/>
+          <readiness_note/>
+          <meta>
+            <instanceID/>
+            <instanceName/>
+          </meta>
+        </data>
+      </instance>
+      <instance id="yes_no">
+        <root>
+          <item>
+            <name>yes</name>
+            <label>Yes</label>
+          </item>
+          <item>
+            <name>no</name>
+            <label>No</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="survey_round">
+        <root>
+          <item>
+            <name>baseline</name>
+            <label>Baseline</label>
+          </item>
+          <item>
+            <name>endline</name>
+            <label>Endline</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="cadre">
+        <root>
+          <item>
+            <name>clinical_officer</name>
+            <label>Clinical officer</label>
+          </item>
+          <item>
+            <name>nurse</name>
+            <label>Nurse</label>
+          </item>
+          <item>
+            <name>midwife</name>
+            <label>Midwife</label>
+          </item>
+          <item>
+            <name>lab</name>
+            <label>Laboratory staff</label>
+          </item>
+          <item>
+            <name>other</name>
+            <label>Other</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="kit_condition">
+        <root>
+          <item>
+            <name>complete</name>
+            <label>Complete and in use</label>
+          </item>
+          <item>
+            <name>partial</name>
+            <label>Some items missing or broken</label>
+          </item>
+          <item>
+            <name>unused</name>
+            <label>Not in use</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="enumerator">
+        <root>
+          <item>
+            <name>EN-C1</name>
+            <label>EN-C1</label>
+          </item>
+          <item>
+            <name>EN-C2</name>
+            <label>EN-C2</label>
+          </item>
+          <item>
+            <name>EN-C3</name>
+            <label>EN-C3</label>
+          </item>
+          <item>
+            <name>EN-C4</name>
+            <label>EN-C4</label>
+          </item>
+          <item>
+            <name>EN-E1</name>
+            <label>EN-E1</label>
+          </item>
+          <item>
+            <name>EN-E2</name>
+            <label>EN-E2</label>
+          </item>
+          <item>
+            <name>EN-E3</name>
+            <label>EN-E3</label>
+          </item>
+          <item>
+            <name>EN-E4</name>
+            <label>EN-E4</label>
+          </item>
+          <item>
+            <name>EN-N1</name>
+            <label>EN-N1</label>
+          </item>
+          <item>
+            <name>EN-N2</name>
+            <label>EN-N2</label>
+          </item>
+          <item>
+            <name>EN-N3</name>
+            <label>EN-N3</label>
+          </item>
+          <item>
+            <name>EN-N4</name>
+            <label>EN-N4</label>
+          </item>
+          <item>
+            <name>EN-W1</name>
+            <label>EN-W1</label>
+          </item>
+          <item>
+            <name>EN-W2</name>
+            <label>EN-W2</label>
+          </item>
+          <item>
+            <name>EN-W3</name>
+            <label>EN-W3</label>
+          </item>
+          <item>
+            <name>EN-W4</name>
+            <label>EN-W4</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="region">
+        <root>
+          <item>
+            <name>central</name>
+            <label>Central</label>
+          </item>
+          <item>
+            <name>eastern</name>
+            <label>Eastern</label>
+          </item>
+          <item>
+            <name>northern</name>
+            <label>Northern</label>
+          </item>
+          <item>
+            <name>western</name>
+            <label>Western</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="district">
+        <root>
+          <item>
+            <name>C1</name>
+            <label>Luweero</label>
+            <region>central</region>
+          </item>
+          <item>
+            <name>C2</name>
+            <label>Mubende</label>
+            <region>central</region>
+          </item>
+          <item>
+            <name>C3</name>
+            <label>Masaka</label>
+            <region>central</region>
+          </item>
+          <item>
+            <name>C4</name>
+            <label>Mukono</label>
+            <region>central</region>
+          </item>
+          <item>
+            <name>E1</name>
+            <label>Soroti</label>
+            <region>eastern</region>
+          </item>
+          <item>
+            <name>E2</name>
+            <label>Kumi</label>
+            <region>eastern</region>
+          </item>
+          <item>
+            <name>E3</name>
+            <label>Kamuli</label>
+            <region>eastern</region>
+          </item>
+          <item>
+            <name>E4</name>
+            <label>Tororo</label>
+            <region>eastern</region>
+          </item>
+          <item>
+            <name>N1</name>
+            <label>Lira</label>
+            <region>northern</region>
+          </item>
+          <item>
+            <name>N2</name>
+            <label>Kitgum</label>
+            <region>northern</region>
+          </item>
+          <item>
+            <name>N3</name>
+            <label>Nebbi</label>
+            <region>northern</region>
+          </item>
+          <item>
+            <name>N4</name>
+            <label>Adjumani</label>
+            <region>northern</region>
+          </item>
+          <item>
+            <name>W1</name>
+            <label>Hoima</label>
+            <region>western</region>
+          </item>
+          <item>
+            <name>W2</name>
+            <label>Kasese</label>
+            <region>western</region>
+          </item>
+          <item>
+            <name>W3</name>
+            <label>Masindi</label>
+            <region>western</region>
+          </item>
+          <item>
+            <name>W4</name>
+            <label>Kyenjojo</label>
+            <region>western</region>
+          </item>
+        </root>
+      </instance>
+      <instance id="facility">
+        <root>
+          <item>
+            <name>C1002</name>
+            <label>Ember Hollow HC II (C1002)</label>
+            <district>C1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C1007</name>
+            <label>Jade Grove HC II (C1007)</label>
+            <district>C1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C1016</name>
+            <label>White Lantern HC II (C1016)</label>
+            <district>C1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C1018</name>
+            <label>Fern Crossing HC II (C1018)</label>
+            <district>C1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C1020</name>
+            <label>Maple Lantern HC II (C1020)</label>
+            <district>C1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C1022</name>
+            <label>Hazel Falcon HC II (C1022)</label>
+            <district>C1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C1024</name>
+            <label>Misty Hollow HC II (C1024)</label>
+            <district>C1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C1027</name>
+            <label>Coral Field HC II (C1027)</label>
+            <district>C1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C1028</name>
+            <label>Clear Valley HC II (C1028)</label>
+            <district>C1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C1031</name>
+            <label>Willow Mill HC III (C1031)</label>
+            <district>C1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C1032</name>
+            <label>Lilac Bend HC III (C1032)</label>
+            <district>C1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C1033</name>
+            <label>Red Ibis HC III (C1033)</label>
+            <district>C1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C1035</name>
+            <label>Opal Bridge HC III (C1035)</label>
+            <district>C1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C1036</name>
+            <label>Dawn Ibis HC III (C1036)</label>
+            <district>C1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C1038</name>
+            <label>Golden Meadow HC III (C1038)</label>
+            <district>C1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C1040</name>
+            <label>Stone Stork HC III (C1040)</label>
+            <district>C1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C1044</name>
+            <label>Grey Crane HC IV (C1044)</label>
+            <district>C1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C1045</name>
+            <label>Golden Rock HC IV (C1045)</label>
+            <district>C1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C1046</name>
+            <label>Hazel Summit HC IV (C1046)</label>
+            <district>C1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C1047</name>
+            <label>Maple Falcon HC IV (C1047)</label>
+            <district>C1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C2008</name>
+            <label>Amber Falcon HC II (C2008)</label>
+            <district>C2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C2010</name>
+            <label>Misty Acacia HC II (C2010)</label>
+            <district>C2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C2014</name>
+            <label>Hazel Path HC II (C2014)</label>
+            <district>C2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C2017</name>
+            <label>Ember Path HC II (C2017)</label>
+            <district>C2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C2018</name>
+            <label>Olive Falcon HC II (C2018)</label>
+            <district>C2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C2020</name>
+            <label>Violet Spring HC II (C2020)</label>
+            <district>C2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C2022</name>
+            <label>Blue Well HC II (C2022)</label>
+            <district>C2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C2024</name>
+            <label>Jade Bridge HC II (C2024)</label>
+            <district>C2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C2028</name>
+            <label>Pearl Garden HC II (C2028)</label>
+            <district>C2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C2029</name>
+            <label>Swift Anthill HC III (C2029)</label>
+            <district>C2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C2030</name>
+            <label>Red Valley HC III (C2030)</label>
+            <district>C2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C2034</name>
+            <label>Silver Brook HC III (C2034)</label>
+            <district>C2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C2035</name>
+            <label>Sunny Rock HC III (C2035)</label>
+            <district>C2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C2039</name>
+            <label>Swift Weaver HC III (C2039)</label>
+            <district>C2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C2040</name>
+            <label>River Drum HC III (C2040)</label>
+            <district>C2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C2045</name>
+            <label>Amber Harbour HC III (C2045)</label>
+            <district>C2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C2047</name>
+            <label>Indigo Bridge HC IV (C2047)</label>
+            <district>C2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C2049</name>
+            <label>Amber Bend HC IV (C2049)</label>
+            <district>C2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C2051</name>
+            <label>Lilac Valley HC IV (C2051)</label>
+            <district>C2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C2052</name>
+            <label>Green Stork HC IV (C2052)</label>
+            <district>C2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C3004</name>
+            <label>Grey Grove HC II (C3004)</label>
+            <district>C3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C3005</name>
+            <label>Swift Valley HC II (C3005)</label>
+            <district>C3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C3007</name>
+            <label>Cedar Well HC II (C3007)</label>
+            <district>C3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C3009</name>
+            <label>Ember Garden HC II (C3009)</label>
+            <district>C3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C3014</name>
+            <label>Silver Falcon HC II (C3014)</label>
+            <district>C3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C3015</name>
+            <label>Sunny Lantern HC II (C3015)</label>
+            <district>C3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C3017</name>
+            <label>Willow Orchard HC II (C3017)</label>
+            <district>C3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C3018</name>
+            <label>Coral Orchard HC II (C3018)</label>
+            <district>C3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C3024</name>
+            <label>Copper Meadow HC II (C3024)</label>
+            <district>C3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C3032</name>
+            <label>Stone Ridge HC III (C3032)</label>
+            <district>C3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C3034</name>
+            <label>Willow Gate HC III (C3034)</label>
+            <district>C3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C3035</name>
+            <label>Red Crossing HC III (C3035)</label>
+            <district>C3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C3036</name>
+            <label>Grey Spring HC III (C3036)</label>
+            <district>C3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C3038</name>
+            <label>Olive Hollow HC III (C3038)</label>
+            <district>C3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C3040</name>
+            <label>Sage Brook HC III (C3040)</label>
+            <district>C3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C3042</name>
+            <label>Olive Acacia HC III (C3042)</label>
+            <district>C3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C3046</name>
+            <label>Bright Harbour HC IV (C3046)</label>
+            <district>C3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C3049</name>
+            <label>Willow Papyrus HC IV (C3049)</label>
+            <district>C3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C3050</name>
+            <label>Fern Anthill HC IV (C3050)</label>
+            <district>C3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C3051</name>
+            <label>White Mill HC IV (C3051)</label>
+            <district>C3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C4001</name>
+            <label>Sunny Anthill HC II (C4001)</label>
+            <district>C4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C4003</name>
+            <label>Blue Valley HC II (C4003)</label>
+            <district>C4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C4004</name>
+            <label>Quiet Bridge HC II (C4004)</label>
+            <district>C4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C4005</name>
+            <label>Silver Path HC II (C4005)</label>
+            <district>C4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C4006</name>
+            <label>Misty Grove HC II (C4006)</label>
+            <district>C4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C4008</name>
+            <label>Golden Brook HC II (C4008)</label>
+            <district>C4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C4010</name>
+            <label>Ember Heron HC II (C4010)</label>
+            <district>C4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C4011</name>
+            <label>Swift Brook HC II (C4011)</label>
+            <district>C4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C4024</name>
+            <label>Hazel Field HC II (C4024)</label>
+            <district>C4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>C4026</name>
+            <label>Red Kingfisher HC III (C4026)</label>
+            <district>C4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C4028</name>
+            <label>Dawn Gate HC III (C4028)</label>
+            <district>C4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C4033</name>
+            <label>Violet Hill HC III (C4033)</label>
+            <district>C4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C4034</name>
+            <label>Cedar Heron HC III (C4034)</label>
+            <district>C4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C4035</name>
+            <label>Golden Lantern HC III (C4035)</label>
+            <district>C4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C4036</name>
+            <label>River Falcon HC III (C4036)</label>
+            <district>C4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C4040</name>
+            <label>Swift Crane HC III (C4040)</label>
+            <district>C4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>C4045</name>
+            <label>Ivory Stork HC IV (C4045)</label>
+            <district>C4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C4048</name>
+            <label>Blue Falcon HC IV (C4048)</label>
+            <district>C4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C4050</name>
+            <label>Quiet Hill HC IV (C4050)</label>
+            <district>C4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>C4051</name>
+            <label>Misty Mill HC IV (C4051)</label>
+            <district>C4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E1002</name>
+            <label>Misty Lantern HC II (E1002)</label>
+            <district>E1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E1010</name>
+            <label>Ivory Heron HC II (E1010)</label>
+            <district>E1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E1013</name>
+            <label>Silver Orchard HC II (E1013)</label>
+            <district>E1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E1015</name>
+            <label>Fern Ridge HC II (E1015)</label>
+            <district>E1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E1022</name>
+            <label>Pearl Drum HC II (E1022)</label>
+            <district>E1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E1027</name>
+            <label>Ember Brook HC II (E1027)</label>
+            <district>E1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E1031</name>
+            <label>Olive Harbour HC II (E1031)</label>
+            <district>E1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E1033</name>
+            <label>Violet Summit HC II (E1033)</label>
+            <district>E1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E1034</name>
+            <label>Opal Kingfisher HC II (E1034)</label>
+            <district>E1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E1036</name>
+            <label>Sunny Bend HC III (E1036)</label>
+            <district>E1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E1038</name>
+            <label>Violet Meadow HC III (E1038)</label>
+            <district>E1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E1039</name>
+            <label>Bright Rock HC III (E1039)</label>
+            <district>E1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E1040</name>
+            <label>Coral Mill HC III (E1040)</label>
+            <district>E1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E1045</name>
+            <label>River Hollow HC III (E1045)</label>
+            <district>E1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E1049</name>
+            <label>Swift Kingfisher HC III (E1049)</label>
+            <district>E1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E1052</name>
+            <label>River Brook HC III (E1052)</label>
+            <district>E1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E1053</name>
+            <label>Dawn Crossing HC IV (E1053)</label>
+            <district>E1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E1054</name>
+            <label>Silver Gate HC IV (E1054)</label>
+            <district>E1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E1056</name>
+            <label>Grey Valley HC IV (E1056)</label>
+            <district>E1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E1058</name>
+            <label>Copper Well HC IV (E1058)</label>
+            <district>E1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E2004</name>
+            <label>Cedar Field HC II (E2004)</label>
+            <district>E2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E2007</name>
+            <label>Jade Papyrus HC II (E2007)</label>
+            <district>E2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E2009</name>
+            <label>River Papyrus HC II (E2009)</label>
+            <district>E2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E2015</name>
+            <label>Copper Anthill HC II (E2015)</label>
+            <district>E2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E2017</name>
+            <label>Blue Bridge HC II (E2017)</label>
+            <district>E2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E2023</name>
+            <label>Opal Drum HC II (E2023)</label>
+            <district>E2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E2025</name>
+            <label>Bright Kingfisher HC II (E2025)</label>
+            <district>E2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E2030</name>
+            <label>Olive Garden HC II (E2030)</label>
+            <district>E2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E2032</name>
+            <label>Amber Stork HC II (E2032)</label>
+            <district>E2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E2034</name>
+            <label>Lilac Heron HC III (E2034)</label>
+            <district>E2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E2035</name>
+            <label>Sage Grove HC III (E2035)</label>
+            <district>E2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E2036</name>
+            <label>Coral Valley HC III (E2036)</label>
+            <district>E2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E2037</name>
+            <label>Willow Kingfisher HC III (E2037)</label>
+            <district>E2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E2040</name>
+            <label>Coral Falcon HC III (E2040)</label>
+            <district>E2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E2041</name>
+            <label>Lilac Harbour HC III (E2041)</label>
+            <district>E2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E2042</name>
+            <label>Lilac Summit HC III (E2042)</label>
+            <district>E2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E2046</name>
+            <label>Swift Rock HC IV (E2046)</label>
+            <district>E2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E2047</name>
+            <label>Silver Ridge HC IV (E2047)</label>
+            <district>E2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E2048</name>
+            <label>Maple Hill HC IV (E2048)</label>
+            <district>E2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E2049</name>
+            <label>White Orchard HC IV (E2049)</label>
+            <district>E2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E3005</name>
+            <label>Quiet Well HC II (E3005)</label>
+            <district>E3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E3006</name>
+            <label>Indigo Hollow HC II (E3006)</label>
+            <district>E3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E3010</name>
+            <label>White Rock HC II (E3010)</label>
+            <district>E3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E3011</name>
+            <label>Stone Garden HC II (E3011)</label>
+            <district>E3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E3013</name>
+            <label>Golden Stork HC II (E3013)</label>
+            <district>E3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E3020</name>
+            <label>White Crossing HC II (E3020)</label>
+            <district>E3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E3022</name>
+            <label>Indigo Field HC II (E3022)</label>
+            <district>E3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E3023</name>
+            <label>Red Well HC II (E3023)</label>
+            <district>E3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E3024</name>
+            <label>Lilac Acacia HC II (E3024)</label>
+            <district>E3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E3027</name>
+            <label>Grey Acacia HC III (E3027)</label>
+            <district>E3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E3029</name>
+            <label>Quiet Harbour HC III (E3029)</label>
+            <district>E3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E3032</name>
+            <label>Jade Drum HC III (E3032)</label>
+            <district>E3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E3033</name>
+            <label>Ivory Summit HC III (E3033)</label>
+            <district>E3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E3034</name>
+            <label>Stone Valley HC III (E3034)</label>
+            <district>E3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E3035</name>
+            <label>Grey Brook HC III (E3035)</label>
+            <district>E3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E3039</name>
+            <label>Swift Papyrus HC III (E3039)</label>
+            <district>E3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E3042</name>
+            <label>Silver Acacia HC IV (E3042)</label>
+            <district>E3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E3043</name>
+            <label>Jade Weaver HC IV (E3043)</label>
+            <district>E3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E3045</name>
+            <label>Olive Gate HC IV (E3045)</label>
+            <district>E3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E3046</name>
+            <label>Jade Hill HC IV (E3046)</label>
+            <district>E3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E4007</name>
+            <label>Fern Bridge HC II (E4007)</label>
+            <district>E4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E4008</name>
+            <label>Lilac Ridge HC II (E4008)</label>
+            <district>E4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E4010</name>
+            <label>Maple Meadow HC II (E4010)</label>
+            <district>E4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E4011</name>
+            <label>Cedar Harbour HC II (E4011)</label>
+            <district>E4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E4013</name>
+            <label>Maple Grove HC II (E4013)</label>
+            <district>E4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E4014</name>
+            <label>Grey Summit HC II (E4014)</label>
+            <district>E4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E4016</name>
+            <label>Sunny Orchard HC II (E4016)</label>
+            <district>E4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E4021</name>
+            <label>Willow Ridge HC II (E4021)</label>
+            <district>E4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E4026</name>
+            <label>Silver Spring HC II (E4026)</label>
+            <district>E4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>E4030</name>
+            <label>Sunny Falcon HC III (E4030)</label>
+            <district>E4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E4033</name>
+            <label>Maple Acacia HC III (E4033)</label>
+            <district>E4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E4036</name>
+            <label>Grey Mill HC III (E4036)</label>
+            <district>E4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E4037</name>
+            <label>Clear Gate HC III (E4037)</label>
+            <district>E4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E4038</name>
+            <label>Indigo Lantern HC III (E4038)</label>
+            <district>E4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E4042</name>
+            <label>Dawn Bridge HC III (E4042)</label>
+            <district>E4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E4043</name>
+            <label>Lilac Hill HC III (E4043)</label>
+            <district>E4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>E4050</name>
+            <label>Grey Gate HC IV (E4050)</label>
+            <district>E4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E4052</name>
+            <label>Ivory Valley HC IV (E4052)</label>
+            <district>E4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E4053</name>
+            <label>Swift Heron HC IV (E4053)</label>
+            <district>E4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>E4054</name>
+            <label>Misty Harbour HC IV (E4054)</label>
+            <district>E4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N1001</name>
+            <label>Red Brook HC II (N1001)</label>
+            <district>N1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N1005</name>
+            <label>Golden Ridge HC II (N1005)</label>
+            <district>N1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N1006</name>
+            <label>Green Lantern HC II (N1006)</label>
+            <district>N1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N1008</name>
+            <label>Violet Acacia HC II (N1008)</label>
+            <district>N1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N1010</name>
+            <label>Copper Papyrus HC II (N1010)</label>
+            <district>N1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N1015</name>
+            <label>Stone Anthill HC II (N1015)</label>
+            <district>N1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N1017</name>
+            <label>Fern Meadow HC II (N1017)</label>
+            <district>N1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N1024</name>
+            <label>Fern Lantern HC II (N1024)</label>
+            <district>N1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N1025</name>
+            <label>Opal Orchard HC II (N1025)</label>
+            <district>N1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N1032</name>
+            <label>Willow Valley HC III (N1032)</label>
+            <district>N1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N1033</name>
+            <label>Golden Valley HC III (N1033)</label>
+            <district>N1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N1034</name>
+            <label>Maple Crossing HC III (N1034)</label>
+            <district>N1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N1036</name>
+            <label>Stone Mill HC III (N1036)</label>
+            <district>N1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N1037</name>
+            <label>Indigo Drum HC III (N1037)</label>
+            <district>N1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N1040</name>
+            <label>River Spring HC III (N1040)</label>
+            <district>N1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N1041</name>
+            <label>Lilac Anthill HC III (N1041)</label>
+            <district>N1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N1046</name>
+            <label>Olive Bend HC IV (N1046)</label>
+            <district>N1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N1047</name>
+            <label>Opal Weaver HC IV (N1047)</label>
+            <district>N1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N1049</name>
+            <label>Grey Ridge HC IV (N1049)</label>
+            <district>N1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N1050</name>
+            <label>Misty Valley HC IV (N1050)</label>
+            <district>N1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N2006</name>
+            <label>Red Acacia HC II (N2006)</label>
+            <district>N2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N2012</name>
+            <label>Coral Grove HC II (N2012)</label>
+            <district>N2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N2013</name>
+            <label>Violet Valley HC II (N2013)</label>
+            <district>N2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N2015</name>
+            <label>Pearl Well HC II (N2015)</label>
+            <district>N2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N2022</name>
+            <label>Cedar Path HC II (N2022)</label>
+            <district>N2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N2024</name>
+            <label>Golden Path HC II (N2024)</label>
+            <district>N2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N2026</name>
+            <label>Swift Gate HC II (N2026)</label>
+            <district>N2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N2027</name>
+            <label>Cedar Ridge HC II (N2027)</label>
+            <district>N2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N2029</name>
+            <label>Misty Bend HC II (N2029)</label>
+            <district>N2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N2032</name>
+            <label>Grey Bend HC III (N2032)</label>
+            <district>N2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N2035</name>
+            <label>Clear Papyrus HC III (N2035)</label>
+            <district>N2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N2038</name>
+            <label>Ivory Bridge HC III (N2038)</label>
+            <district>N2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N2039</name>
+            <label>Sunny Acacia HC III (N2039)</label>
+            <district>N2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N2041</name>
+            <label>Quiet Acacia HC III (N2041)</label>
+            <district>N2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N2045</name>
+            <label>Coral Brook HC III (N2045)</label>
+            <district>N2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N2046</name>
+            <label>Red Meadow HC III (N2046)</label>
+            <district>N2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N2047</name>
+            <label>Green Gate HC IV (N2047)</label>
+            <district>N2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N2049</name>
+            <label>Clear Harbour HC IV (N2049)</label>
+            <district>N2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N2052</name>
+            <label>Clear Grove HC IV (N2052)</label>
+            <district>N2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N2053</name>
+            <label>White Meadow HC IV (N2053)</label>
+            <district>N2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N3002</name>
+            <label>Copper Rock HC II (N3002)</label>
+            <district>N3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N3007</name>
+            <label>Hazel Crossing HC II (N3007)</label>
+            <district>N3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N3011</name>
+            <label>Stone Grove HC II (N3011)</label>
+            <district>N3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N3014</name>
+            <label>Pearl Anthill HC II (N3014)</label>
+            <district>N3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N3022</name>
+            <label>Dawn Hollow HC II (N3022)</label>
+            <district>N3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N3023</name>
+            <label>Ivory Gate HC II (N3023)</label>
+            <district>N3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N3024</name>
+            <label>Pearl Spring HC II (N3024)</label>
+            <district>N3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N3027</name>
+            <label>Willow Drum HC II (N3027)</label>
+            <district>N3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N3030</name>
+            <label>Stone Brook HC II (N3030)</label>
+            <district>N3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N3033</name>
+            <label>Swift Acacia HC III (N3033)</label>
+            <district>N3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N3034</name>
+            <label>Pearl Bridge HC III (N3034)</label>
+            <district>N3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N3036</name>
+            <label>Violet Rock HC III (N3036)</label>
+            <district>N3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N3039</name>
+            <label>Golden Drum HC III (N3039)</label>
+            <district>N3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N3040</name>
+            <label>Quiet Garden HC III (N3040)</label>
+            <district>N3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N3044</name>
+            <label>Olive Kingfisher HC III (N3044)</label>
+            <district>N3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N3047</name>
+            <label>Ember Kingfisher HC III (N3047)</label>
+            <district>N3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N3048</name>
+            <label>Dawn Kingfisher HC IV (N3048)</label>
+            <district>N3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N3051</name>
+            <label>Cedar Weaver HC IV (N3051)</label>
+            <district>N3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N3053</name>
+            <label>Grey Bridge HC IV (N3053)</label>
+            <district>N3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N3054</name>
+            <label>Dawn Rock HC IV (N3054)</label>
+            <district>N3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N4004</name>
+            <label>Stone Field HC II (N4004)</label>
+            <district>N4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N4005</name>
+            <label>Ember Bend HC II (N4005)</label>
+            <district>N4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N4008</name>
+            <label>Jade Falcon HC II (N4008)</label>
+            <district>N4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N4012</name>
+            <label>Willow Hill HC II (N4012)</label>
+            <district>N4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N4015</name>
+            <label>Copper Hollow HC II (N4015)</label>
+            <district>N4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N4017</name>
+            <label>Green Weaver HC II (N4017)</label>
+            <district>N4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N4019</name>
+            <label>Clear Weaver HC II (N4019)</label>
+            <district>N4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N4027</name>
+            <label>Stone Heron HC II (N4027)</label>
+            <district>N4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N4030</name>
+            <label>River Bend HC II (N4030)</label>
+            <district>N4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>N4032</name>
+            <label>Violet Kingfisher HC III (N4032)</label>
+            <district>N4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N4036</name>
+            <label>Blue Hill HC III (N4036)</label>
+            <district>N4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N4037</name>
+            <label>Ember Harbour HC III (N4037)</label>
+            <district>N4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N4038</name>
+            <label>Cedar Meadow HC III (N4038)</label>
+            <district>N4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N4039</name>
+            <label>Cedar Rock HC III (N4039)</label>
+            <district>N4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N4045</name>
+            <label>White Harbour HC III (N4045)</label>
+            <district>N4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N4048</name>
+            <label>Amber Mill HC III (N4048)</label>
+            <district>N4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>N4052</name>
+            <label>Violet Anthill HC IV (N4052)</label>
+            <district>N4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N4054</name>
+            <label>Blue Kingfisher HC IV (N4054)</label>
+            <district>N4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N4056</name>
+            <label>Jade Hollow HC IV (N4056)</label>
+            <district>N4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>N4057</name>
+            <label>Cedar Bridge HC IV (N4057)</label>
+            <district>N4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W1003</name>
+            <label>Stone Well HC II (W1003)</label>
+            <district>W1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W1005</name>
+            <label>Lilac Stork HC II (W1005)</label>
+            <district>W1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W1006</name>
+            <label>Golden Ibis HC II (W1006)</label>
+            <district>W1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W1008</name>
+            <label>Quiet Rock HC II (W1008)</label>
+            <district>W1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W1010</name>
+            <label>Stone Drum HC II (W1010)</label>
+            <district>W1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W1019</name>
+            <label>Cedar Orchard HC II (W1019)</label>
+            <district>W1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W1025</name>
+            <label>Quiet Kingfisher HC II (W1025)</label>
+            <district>W1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W1030</name>
+            <label>Hazel Crane HC II (W1030)</label>
+            <district>W1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W1032</name>
+            <label>Green Falcon HC II (W1032)</label>
+            <district>W1</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W1035</name>
+            <label>Bright Bridge HC III (W1035)</label>
+            <district>W1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W1036</name>
+            <label>Bright Crossing HC III (W1036)</label>
+            <district>W1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W1038</name>
+            <label>Pearl Papyrus HC III (W1038)</label>
+            <district>W1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W1040</name>
+            <label>Sage Anthill HC III (W1040)</label>
+            <district>W1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W1042</name>
+            <label>Bright Hollow HC III (W1042)</label>
+            <district>W1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W1044</name>
+            <label>Sage Rock HC III (W1044)</label>
+            <district>W1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W1046</name>
+            <label>Fern Harbour HC III (W1046)</label>
+            <district>W1</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W1048</name>
+            <label>Copper Gate HC IV (W1048)</label>
+            <district>W1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W1049</name>
+            <label>Red Lantern HC IV (W1049)</label>
+            <district>W1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W1050</name>
+            <label>Quiet Stork HC IV (W1050)</label>
+            <district>W1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W1052</name>
+            <label>Willow Brook HC IV (W1052)</label>
+            <district>W1</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W2002</name>
+            <label>White Spring HC II (W2002)</label>
+            <district>W2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W2006</name>
+            <label>Sunny Ibis HC II (W2006)</label>
+            <district>W2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W2008</name>
+            <label>Hazel Weaver HC II (W2008)</label>
+            <district>W2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W2010</name>
+            <label>Cedar Anthill HC II (W2010)</label>
+            <district>W2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W2011</name>
+            <label>Golden Bend HC II (W2011)</label>
+            <district>W2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W2012</name>
+            <label>Lilac Lantern HC II (W2012)</label>
+            <district>W2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W2017</name>
+            <label>Amber Rock HC II (W2017)</label>
+            <district>W2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W2023</name>
+            <label>Silver Hollow HC II (W2023)</label>
+            <district>W2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W2024</name>
+            <label>Fern Valley HC II (W2024)</label>
+            <district>W2</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W2027</name>
+            <label>White Path HC III (W2027)</label>
+            <district>W2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W2030</name>
+            <label>Olive Spring HC III (W2030)</label>
+            <district>W2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W2032</name>
+            <label>Misty Falcon HC III (W2032)</label>
+            <district>W2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W2034</name>
+            <label>Fern Grove HC III (W2034)</label>
+            <district>W2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W2036</name>
+            <label>Copper Heron HC III (W2036)</label>
+            <district>W2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W2038</name>
+            <label>Ivory Hill HC III (W2038)</label>
+            <district>W2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W2041</name>
+            <label>Clear Hill HC III (W2041)</label>
+            <district>W2</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W2042</name>
+            <label>Bright Mill HC IV (W2042)</label>
+            <district>W2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W2044</name>
+            <label>Fern Mill HC IV (W2044)</label>
+            <district>W2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W2047</name>
+            <label>Willow Rock HC IV (W2047)</label>
+            <district>W2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W2048</name>
+            <label>Blue Crossing HC IV (W2048)</label>
+            <district>W2</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W3001</name>
+            <label>Blue Mill HC II (W3001)</label>
+            <district>W3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W3004</name>
+            <label>Golden Gate HC II (W3004)</label>
+            <district>W3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W3006</name>
+            <label>Quiet Grove HC II (W3006)</label>
+            <district>W3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W3011</name>
+            <label>Fern Orchard HC II (W3011)</label>
+            <district>W3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W3017</name>
+            <label>Red Bend HC II (W3017)</label>
+            <district>W3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W3020</name>
+            <label>Violet Crane HC II (W3020)</label>
+            <district>W3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W3023</name>
+            <label>Ivory Garden HC II (W3023)</label>
+            <district>W3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W3026</name>
+            <label>Amber Acacia HC II (W3026)</label>
+            <district>W3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W3030</name>
+            <label>Sage Stork HC II (W3030)</label>
+            <district>W3</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W3033</name>
+            <label>River Ibis HC III (W3033)</label>
+            <district>W3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W3039</name>
+            <label>Silver Weaver HC III (W3039)</label>
+            <district>W3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W3040</name>
+            <label>Maple Crane HC III (W3040)</label>
+            <district>W3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W3041</name>
+            <label>Sunny Ridge HC III (W3041)</label>
+            <district>W3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W3046</name>
+            <label>Quiet Heron HC III (W3046)</label>
+            <district>W3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W3047</name>
+            <label>Red Garden HC III (W3047)</label>
+            <district>W3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W3049</name>
+            <label>Stone Acacia HC III (W3049)</label>
+            <district>W3</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W3054</name>
+            <label>Hazel Garden HC IV (W3054)</label>
+            <district>W3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W3055</name>
+            <label>Hazel Stork HC IV (W3055)</label>
+            <district>W3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W3056</name>
+            <label>Violet Heron HC IV (W3056)</label>
+            <district>W3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W3057</name>
+            <label>Copper Spring HC IV (W3057)</label>
+            <district>W3</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W4003</name>
+            <label>Indigo Valley HC II (W4003)</label>
+            <district>W4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W4005</name>
+            <label>Dawn Ridge HC II (W4005)</label>
+            <district>W4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W4010</name>
+            <label>Red Stork HC II (W4010)</label>
+            <district>W4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W4016</name>
+            <label>Fern Kingfisher HC II (W4016)</label>
+            <district>W4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W4017</name>
+            <label>Bright Valley HC II (W4017)</label>
+            <district>W4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W4025</name>
+            <label>Lilac Garden HC II (W4025)</label>
+            <district>W4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W4028</name>
+            <label>Sage Bridge HC II (W4028)</label>
+            <district>W4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W4031</name>
+            <label>Clear Crossing HC II (W4031)</label>
+            <district>W4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W4032</name>
+            <label>Pearl Summit HC II (W4032)</label>
+            <district>W4</district>
+            <facility_type>hc2</facility_type>
+          </item>
+          <item>
+            <name>W4033</name>
+            <label>Sage Hill HC III (W4033)</label>
+            <district>W4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W4034</name>
+            <label>Copper Lantern HC III (W4034)</label>
+            <district>W4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W4035</name>
+            <label>Indigo Papyrus HC III (W4035)</label>
+            <district>W4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W4037</name>
+            <label>Grey Stork HC III (W4037)</label>
+            <district>W4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W4038</name>
+            <label>Copper Acacia HC III (W4038)</label>
+            <district>W4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W4043</name>
+            <label>Silver Crane HC III (W4043)</label>
+            <district>W4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W4044</name>
+            <label>Swift Ridge HC III (W4044)</label>
+            <district>W4</district>
+            <facility_type>hc3</facility_type>
+          </item>
+          <item>
+            <name>W4045</name>
+            <label>Hazel Meadow HC IV (W4045)</label>
+            <district>W4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W4046</name>
+            <label>Swift Lantern HC IV (W4046)</label>
+            <district>W4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W4048</name>
+            <label>Sage Gate HC IV (W4048)</label>
+            <district>W4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+          <item>
+            <name>W4051</name>
+            <label>Swift Falcon HC IV (W4051)</label>
+            <district>W4</district>
+            <facility_type>hc4</facility_type>
+          </item>
+        </root>
+      </instance>
+      <instance id="amenities">
+        <root>
+          <item>
+            <name>power</name>
+            <label>Working power source</label>
+          </item>
+          <item>
+            <name>water</name>
+            <label>Improved water source on site</label>
+          </item>
+          <item>
+            <name>privacy</name>
+            <label>Room with visual and auditory privacy</label>
+          </item>
+          <item>
+            <name>sanitation</name>
+            <label>Sanitation facility for clients</label>
+          </item>
+          <item>
+            <name>comms</name>
+            <label>Working phone or radio</label>
+          </item>
+          <item>
+            <name>computer</name>
+            <label>Computer with internet</label>
+          </item>
+          <item>
+            <name>transport</name>
+            <label>Emergency transport</label>
+          </item>
+          <item>
+            <name>none</name>
+            <label>None of these</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="equipment">
+        <root>
+          <item>
+            <name>adult_scale</name>
+            <label>Adult scale</label>
+          </item>
+          <item>
+            <name>child_scale</name>
+            <label>Child scale</label>
+          </item>
+          <item>
+            <name>thermometer</name>
+            <label>Thermometer</label>
+          </item>
+          <item>
+            <name>stethoscope</name>
+            <label>Stethoscope</label>
+          </item>
+          <item>
+            <name>bp_apparatus</name>
+            <label>Blood pressure apparatus</label>
+          </item>
+          <item>
+            <name>light</name>
+            <label>Examination light</label>
+          </item>
+          <item>
+            <name>none</name>
+            <label>None of these</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="precautions">
+        <root>
+          <item>
+            <name>sharps_disposal</name>
+            <label>Safe final disposal of sharps</label>
+          </item>
+          <item>
+            <name>infectious_disposal</name>
+            <label>Safe final disposal of infectious waste</label>
+          </item>
+          <item>
+            <name>sharps_storage</name>
+            <label>Sharps box in use</label>
+          </item>
+          <item>
+            <name>infectious_storage</name>
+            <label>Lined bin for infectious waste</label>
+          </item>
+          <item>
+            <name>disinfectant</name>
+            <label>Disinfectant</label>
+          </item>
+          <item>
+            <name>syringes</name>
+            <label>Single use syringes</label>
+          </item>
+          <item>
+            <name>hand_hygiene</name>
+            <label>Soap and water or hand rub</label>
+          </item>
+          <item>
+            <name>gloves</name>
+            <label>Latex gloves</label>
+          </item>
+          <item>
+            <name>guidelines</name>
+            <label>Standard precaution guidelines</label>
+          </item>
+          <item>
+            <name>none</name>
+            <label>None of these</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="diagnostics">
+        <root>
+          <item>
+            <name>haemoglobin</name>
+            <label>Haemoglobin test</label>
+          </item>
+          <item>
+            <name>glucose</name>
+            <label>Blood glucose test</label>
+          </item>
+          <item>
+            <name>malaria</name>
+            <label>Malaria test</label>
+          </item>
+          <item>
+            <name>urine_protein</name>
+            <label>Urine protein test</label>
+          </item>
+          <item>
+            <name>urine_glucose</name>
+            <label>Urine glucose test</label>
+          </item>
+          <item>
+            <name>hiv</name>
+            <label>HIV test</label>
+          </item>
+          <item>
+            <name>syphilis</name>
+            <label>Syphilis test</label>
+          </item>
+          <item>
+            <name>pregnancy</name>
+            <label>Urine pregnancy test</label>
+          </item>
+          <item>
+            <name>none</name>
+            <label>None of these</label>
+          </item>
+        </root>
+      </instance>
+      <instance id="medicines">
+        <root>
+          <item>
+            <name>amoxicillin</name>
+            <label>Amoxicillin</label>
+          </item>
+          <item>
+            <name>ors</name>
+            <label>Oral rehydration salts</label>
+          </item>
+          <item>
+            <name>zinc</name>
+            <label>Zinc tablets</label>
+          </item>
+          <item>
+            <name>act</name>
+            <label>Artemisinin combination therapy</label>
+          </item>
+          <item>
+            <name>oxytocin</name>
+            <label>Oxytocin injection</label>
+          </item>
+          <item>
+            <name>paracetamol</name>
+            <label>Paracetamol</label>
+          </item>
+          <item>
+            <name>metformin</name>
+            <label>Metformin</label>
+          </item>
+          <item>
+            <name>amlodipine</name>
+            <label>Amlodipine</label>
+          </item>
+          <item>
+            <name>magnesium</name>
+            <label>Magnesium sulphate</label>
+          </item>
+          <item>
+            <name>gentamicin</name>
+            <label>Gentamicin injection</label>
+          </item>
+          <item>
+            <name>none</name>
+            <label>None of these</label>
+          </item>
+        </root>
+      </instance>
+      <bind nodeset="/data/start" jr:preload="timestamp" type="dateTime" jr:preloadParams="start"/>
+      <bind nodeset="/data/end" jr:preload="timestamp" type="dateTime" jr:preloadParams="end"/>
+      <bind nodeset="/data/today" jr:preload="date" type="date" jr:preloadParams="today"/>
+      <bind nodeset="/data/deviceid" jr:preload="property" type="string" jr:preloadParams="deviceid"/>
+      <bind nodeset="/data/visit/survey_round" type="string" required="true()" jr:requiredMsg="Choose the round"/>
+      <bind nodeset="/data/visit/enumerator_id" type="string" required="true()" jr:requiredMsg="Choose your code"/>
+      <bind nodeset="/data/visit/region" type="string" required="true()" jr:requiredMsg="Choose the region"/>
+      <bind nodeset="/data/visit/district" type="string" required="true()" jr:requiredMsg="Choose the district"/>
+      <bind nodeset="/data/visit/facility" type="string" required="true()" jr:requiredMsg="Choose the facility"/>
+      <bind nodeset="/data/visit/facility_type" type="string" calculate="instance('facility')/root/item[name =  /data/visit/facility ]/facility_type"/>
+      <bind nodeset="/data/visit/gps" type="geopoint" required="true()" jr:requiredMsg="Take a location reading"/>
+      <bind nodeset="/data/consent_group/consent_text" readonly="true()" type="string"/>
+      <bind nodeset="/data/consent_group/consent" type="string" required="true()" jr:requiredMsg="Record the answer"/>
+      <bind nodeset="/data/consent_group/respondent_name" type="string" required="true()" jr:requiredMsg="Enter a name" relevant=" /data/consent_group/consent  = 'yes'" constraint="string-length(.) &gt;= 3" jr:constraintMsg="Enter the full name"/>
+      <bind nodeset="/data/consent_group/respondent_phone" type="string" relevant=" /data/consent_group/consent  = 'yes'" constraint="regex(., '^0[0-9]{9}$')" jr:constraintMsg="Use ten digits starting with 0"/>
+      <bind nodeset="/data/profile" relevant=" /data/consent_group/consent  = 'yes'"/>
+      <bind nodeset="/data/profile/catchment_population" type="int" constraint=". &gt;= 500 and . &lt;= 150000" jr:constraintMsg="Expected 500 to 150000"/>
+      <bind nodeset="/data/profile/opd_visits_last_month" type="int" constraint=". &gt;= 0 and . &lt;= 9000" jr:constraintMsg="Expected 0 to 9000"/>
+      <bind nodeset="/data/profile/staff_total" type="int" required="true()" jr:requiredMsg="Enter a number" constraint=". &gt;= 1 and . &lt;= 150" jr:constraintMsg="Expected 1 to 150"/>
+      <bind nodeset="/data/profile/staff_present" type="int" required="true()" jr:requiredMsg="Enter a number" constraint=". &gt;= 0 and . &lt;=  /data/profile/staff_total " jr:constraintMsg="Cannot be more than the staff posted"/>
+      <bind nodeset="/data/staff" relevant=" /data/consent_group/consent  = 'yes'"/>
+      <bind nodeset="/data/staff/cadre" type="string" required="true()" jr:requiredMsg="Choose a cadre"/>
+      <bind nodeset="/data/staff/years_of_service" type="int" constraint=". &gt;= 0 and . &lt;= 45" jr:constraintMsg="Expected 0 to 45"/>
+      <bind nodeset="/data/staff/trained_last_2_years" type="string" required="true()" jr:requiredMsg="Record the answer"/>
+      <bind nodeset="/data/amenities_group" relevant=" /data/consent_group/consent  = 'yes'"/>
+      <bind nodeset="/data/amenities_group/amenities" type="string" required="true()" jr:requiredMsg="Choose at least one answer" constraint="not(selected(., 'none') and count-selected(.) &gt; 1)" jr:constraintMsg="None cannot be combined with other answers"/>
+      <bind nodeset="/data/equipment_group" relevant=" /data/consent_group/consent  = 'yes'"/>
+      <bind nodeset="/data/equipment_group/equipment_available" type="string" required="true()" jr:requiredMsg="Choose at least one answer" constraint="not(selected(., 'none') and count-selected(.) &gt; 1)" jr:constraintMsg="None cannot be combined with other answers"/>
+      <bind nodeset="/data/equipment_group/equipment_functional" type="string" required="true()" jr:requiredMsg="Choose at least one answer" relevant="not(selected( /data/equipment_group/equipment_available , 'none'))" constraint="not(selected(., 'none') and count-selected(.) &gt; 1)" jr:constraintMsg="None cannot be combined with other answers"/>
+      <bind nodeset="/data/precautions_group" relevant=" /data/consent_group/consent  = 'yes'"/>
+      <bind nodeset="/data/precautions_group/precautions" type="string" required="true()" jr:requiredMsg="Choose at least one answer" constraint="not(selected(., 'none') and count-selected(.) &gt; 1)" jr:constraintMsg="None cannot be combined with other answers"/>
+      <bind nodeset="/data/diagnostics_group" relevant=" /data/consent_group/consent  = 'yes'"/>
+      <bind nodeset="/data/diagnostics_group/diagnostics" type="string" required="true()" jr:requiredMsg="Choose at least one answer" constraint="not(selected(., 'none') and count-selected(.) &gt; 1)" jr:constraintMsg="None cannot be combined with other answers"/>
+      <bind nodeset="/data/medicines_group" relevant=" /data/consent_group/consent  = 'yes'"/>
+      <bind nodeset="/data/medicines_group/medicines" type="string" required="true()" jr:requiredMsg="Choose at least one answer" constraint="not(selected(., 'none') and count-selected(.) &gt; 1)" jr:constraintMsg="None cannot be combined with other answers"/>
+      <bind nodeset="/data/support" relevant=" /data/consent_group/consent  = 'yes'"/>
+      <bind nodeset="/data/support/supervision_visits_last_quarter" type="int" required="true()" jr:requiredMsg="Enter a number" constraint=". &gt;= 0 and . &lt;= 12" jr:constraintMsg="Expected 0 to 12"/>
+      <bind nodeset="/data/support/kit_received" type="string" required="true()" jr:requiredMsg="Record the answer" relevant=" /data/visit/survey_round  = 'endline'"/>
+      <bind nodeset="/data/support/kit_condition" type="string" required="true()" jr:requiredMsg="Choose the condition" relevant=" /data/support/kit_received  = 'yes'"/>
+      <bind nodeset="/data/remarks" type="string"/>
+      <bind nodeset="/data/score_amenities" type="string" relevant=" /data/consent_group/consent  = 'yes'" calculate="if(selected( /data/amenities_group/amenities , 'none'), 0, count-selected( /data/amenities_group/amenities ) div 7 * 100)"/>
+      <bind nodeset="/data/score_equipment" type="string" relevant=" /data/consent_group/consent  = 'yes'" calculate="if( /data/equipment_group/equipment_functional  = '' or selected( /data/equipment_group/equipment_functional , 'none'), 0, count-selected( /data/equipment_group/equipment_functional ) div 6 * 100)"/>
+      <bind nodeset="/data/score_precautions" type="string" relevant=" /data/consent_group/consent  = 'yes'" calculate="if(selected( /data/precautions_group/precautions , 'none'), 0, count-selected( /data/precautions_group/precautions ) div 9 * 100)"/>
+      <bind nodeset="/data/score_diagnostics" type="string" relevant=" /data/consent_group/consent  = 'yes'" calculate="if(selected( /data/diagnostics_group/diagnostics , 'none'), 0, count-selected( /data/diagnostics_group/diagnostics ) div 8 * 100)"/>
+      <bind nodeset="/data/score_medicines" type="string" relevant=" /data/consent_group/consent  = 'yes'" calculate="if(selected( /data/medicines_group/medicines , 'none'), 0, count-selected( /data/medicines_group/medicines ) div 10 * 100)"/>
+      <bind nodeset="/data/readiness_index_device" type="string" relevant=" /data/consent_group/consent  = 'yes'" calculate="round(( /data/score_amenities  +  /data/score_equipment  +  /data/score_precautions  +  /data/score_diagnostics  +  /data/score_medicines ) div 5, 1)"/>
+      <bind nodeset="/data/readiness_note" readonly="true()" type="string" relevant=" /data/consent_group/consent  = 'yes'"/>
+      <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
+      <bind nodeset="/data/meta/instanceName" type="string" calculate="concat( /data/visit/facility , '-',  /data/visit/survey_round )"/>
+    </model>
+  </h:head>
+  <h:body>
+    <group ref="/data/visit">
+      <label>Visit</label>
+      <select1 ref="/data/visit/survey_round">
+        <label>Survey round</label>
+        <itemset nodeset="instance('survey_round')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/visit/enumerator_id" appearance="minimal">
+        <label>Enumerator</label>
+        <itemset nodeset="instance('enumerator')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/visit/region" appearance="minimal">
+        <label>Region</label>
+        <itemset nodeset="instance('region')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/visit/district" appearance="minimal">
+        <label>District</label>
+        <itemset nodeset="instance('district')/root/item[region =  /data/visit/region ]">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/visit/facility" appearance="minimal">
+        <label>Facility</label>
+        <hint>Fictional facility names</hint>
+        <itemset nodeset="instance('facility')/root/item[district =  /data/visit/district ]">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/visit/gps">
+        <label>Location of the facility</label>
+        <hint>Stand at the main entrance</hint>
+      </input>
+    </group>
+    <group ref="/data/consent_group">
+      <label>Consent</label>
+      <input ref="/data/consent_group/consent_text">
+        <label>This survey is about the facility, not about patients. Taking part is voluntary. Names and phone numbers are used only for follow-up calls and are pseudonymised before analysis.</label>
+      </input>
+      <select1 ref="/data/consent_group/consent">
+        <label>Does the respondent agree to take part?</label>
+        <itemset nodeset="instance('yes_no')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <input ref="/data/consent_group/respondent_name">
+        <label>Respondent name</label>
+        <hint>Fictional</hint>
+      </input>
+      <input ref="/data/consent_group/respondent_phone" appearance="numbers">
+        <label>Respondent phone</label>
+        <hint>Ten digits starting with 0</hint>
+      </input>
+    </group>
+    <group ref="/data/profile">
+      <label>Facility profile</label>
+      <input ref="/data/profile/catchment_population">
+        <label>Catchment population</label>
+        <hint>Leave blank if not known</hint>
+      </input>
+      <input ref="/data/profile/opd_visits_last_month">
+        <label>Outpatient visits last month</label>
+        <hint>Leave blank if not known</hint>
+      </input>
+      <input ref="/data/profile/staff_total">
+        <label>Health workers posted to the facility</label>
+      </input>
+      <input ref="/data/profile/staff_present">
+        <label>Health workers present today</label>
+      </input>
+    </group>
+    <group ref="/data/staff">
+      <label>Staff roster (up to three key workers)</label>
+      <repeat nodeset="/data/staff">
+        <select1 ref="/data/staff/cadre">
+          <label>Cadre</label>
+          <itemset nodeset="instance('cadre')/root/item">
+            <value ref="name"/>
+            <label ref="label"/>
+          </itemset>
+        </select1>
+        <input ref="/data/staff/years_of_service">
+          <label>Years of service</label>
+        </input>
+        <select1 ref="/data/staff/trained_last_2_years">
+          <label>Trained in the last two years?</label>
+          <itemset nodeset="instance('yes_no')/root/item">
+            <value ref="name"/>
+            <label ref="label"/>
+          </itemset>
+        </select1>
+      </repeat>
+    </group>
+    <group ref="/data/amenities_group">
+      <label>Basic amenities</label>
+      <select ref="/data/amenities_group/amenities">
+        <label>Which amenities work today?</label>
+        <hint>Choose None if there are none</hint>
+        <itemset nodeset="instance('amenities')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select>
+    </group>
+    <group ref="/data/equipment_group">
+      <label>Basic equipment</label>
+      <select ref="/data/equipment_group/equipment_available">
+        <label>Which equipment did you see?</label>
+        <itemset nodeset="instance('equipment')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select>
+      <select ref="/data/equipment_group/equipment_functional">
+        <label>Which of these work?</label>
+        <hint>Test each item</hint>
+        <itemset nodeset="instance('equipment')/root/item[selected( /data/equipment_group/equipment_available , name) or name = 'none']">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select>
+    </group>
+    <group ref="/data/precautions_group">
+      <label>Standard precautions</label>
+      <select ref="/data/precautions_group/precautions">
+        <label>Which precautions are in place today?</label>
+        <itemset nodeset="instance('precautions')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select>
+    </group>
+    <group ref="/data/diagnostics_group">
+      <label>Diagnostic capacity</label>
+      <select ref="/data/diagnostics_group/diagnostics">
+        <label>Which tests can the facility do today?</label>
+        <itemset nodeset="instance('diagnostics')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select>
+    </group>
+    <group ref="/data/medicines_group">
+      <label>Essential medicines</label>
+      <select ref="/data/medicines_group/medicines">
+        <label>Which medicines are in stock and in date?</label>
+        <hint>Check the shelf</hint>
+        <itemset nodeset="instance('medicines')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select>
+    </group>
+    <group ref="/data/support">
+      <label>Programme support</label>
+      <input ref="/data/support/supervision_visits_last_quarter">
+        <label>Supportive supervision visits in the last quarter</label>
+      </input>
+      <select1 ref="/data/support/kit_received">
+        <label>Has the facility received an equipment kit?</label>
+        <hint>Endline only</hint>
+        <itemset nodeset="instance('yes_no')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+      <select1 ref="/data/support/kit_condition">
+        <label>Condition of the kit</label>
+        <itemset nodeset="instance('kit_condition')/root/item">
+          <value ref="name"/>
+          <label ref="label"/>
+        </itemset>
+      </select1>
+    </group>
+    <input ref="/data/remarks" appearance="multiline">
+      <label>Remarks</label>
+    </input>
+    <input ref="/data/readiness_note">
+      <label>Readiness index on this device: <output value=" /data/readiness_index_device "/></label>
+    </input>
+  </h:body>
+</h:html>
+
