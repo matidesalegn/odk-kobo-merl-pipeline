@@ -5,19 +5,19 @@
 <text x='62' y='27' font-family='Inter, Segoe UI, Arial' font-size='18' font-weight='600' fill='white'>Facility readiness programme (fictional)</text>
 <text x='62' y='46' font-family='Inter, Segoe UI, Arial' font-size='12' fill='#CFE3E6'>Evaluation and learning: difference in differences on synthetic data with a known, planted effect</text>
 <rect x='24' y='72' width='1232' height='58' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
-<rect x='24' y='142' width='400' height='262' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<rect x='24' y='142' width='380' height='306' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
 <text x='38' y='162' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Baseline and endline, by study group</text>
 <text x='38' y='176' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Mean readiness index, all sampled facilities</text>
-<rect x='436' y='142' width='820' height='262' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
-<text x='450' y='162' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Registered analyses</text>
-<text x='450' y='176' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Planned before the endline. The injected effect is known only because the data is synthetic.</text>
-<rect x='24' y='416' width='400' height='284' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
-<text x='38' y='436' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Before the programme</text>
-<text x='38' y='450' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Gap between the groups in routine assessments, against 2025</text>
-<rect x='436' y='416' width='330' height='284' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
-<text x='450' y='436' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>What explains the variation?</text>
-<text x='450' y='450' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Share of the variation in the index, by domain</text>
-<rect x='778' y='416' width='478' height='284' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
-<text x='792' y='436' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Action tracker</text>
-<text x='792' y='450' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>What the programme decided to change</text>
+<rect x='416' y='142' width='470' height='306' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<text x='430' y='162' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Registered analyses</text>
+<text x='430' y='176' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Planned before the endline. The injected effect is known only because the data is synthetic.</text>
+<rect x='898' y='142' width='358' height='306' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<text x='912' y='162' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>What explains the variation?</text>
+<text x='912' y='176' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Share of the variation in the index, by domain</text>
+<rect x='24' y='460' width='380' height='240' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<text x='38' y='480' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Before the programme</text>
+<text x='38' y='494' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>Gap between the groups in routine assessments, against 2025</text>
+<rect x='416' y='460' width='840' height='240' rx='10' fill='#FFFFFF' stroke='#DEE6E8'/>
+<text x='430' y='480' font-family='Inter, Segoe UI, Arial' font-size='13' font-weight='600' fill='#14323A'>Action tracker</text>
+<text x='430' y='494' font-family='Inter, Segoe UI, Arial' font-size='10' fill='#5C7079'>What the programme decided to change, who does it and by when</text>
 </svg>

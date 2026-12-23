@@ -3,9 +3,9 @@
   "name": "8e9dec00a17d93913032",
   "position": {
     "x": 34,
-    "y": 292,
+    "y": 272,
     "z": 2600,
-    "height": 220,
+    "height": 222,
     "width": 750,
     "tabOrder": 2600
   },
@@ -102,8 +102,8 @@
                 }
               },
               "queryRef": "_Measures.Margin of Error",
-              "nativeQueryRef": "Margin (95%)",
-              "displayName": "Margin (95%)"
+              "nativeQueryRef": "Margin",
+              "displayName": "Margin"
             },
             {
               "field": {
@@ -132,8 +132,8 @@
                 }
               },
               "queryRef": "_Measures.Planned Change Reached %",
-              "nativeQueryRef": "Planned change",
-              "displayName": "Planned change"
+              "nativeQueryRef": "Change",
+              "displayName": "Change"
             },
             {
               "field": {

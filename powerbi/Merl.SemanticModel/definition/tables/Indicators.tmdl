@@ -47,6 +47,22 @@ table Indicators
 		summarizeBy: none
 		sourceColumn: Sort Order
 
+	/// Short label of the indicator, for charts.
+	column 'Short Name' =
+				SWITCH (
+					Indicators[Indicator Code],
+					"OP1", "Facilities assessed",
+					"OP2", "Supervision visits",
+					"OP3", "Kits delivered",
+					"OC1", "Mean readiness index",
+					"OC2", "Index of 70 or more (%)",
+					"OC3", "All tracer medicines (%)",
+					"OC4", "All equipment working (%)"
+				)
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Sort Order'
+
 	partition Indicators = m
 		mode: import
 		queryGroup: Dimensions

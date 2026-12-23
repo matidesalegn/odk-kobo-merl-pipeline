@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "1f1b47f13d1a667ce059",
   "position": {
-    "x": 446,
-    "y": 454,
-    "z": 1600,
-    "height": 240,
-    "width": 310,
-    "tabOrder": 1600
+    "x": 908,
+    "y": 180,
+    "z": 1500,
+    "height": 262,
+    "width": 338,
+    "tabOrder": 1500
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -214,6 +214,17 @@
       "dataPoint": [
         {
           "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7A5C8E'"
+                    }
+                  }
+                }
+              }
+            },
             "fill": {
               "solid": {
                 "color": {
@@ -225,9 +236,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "_Measures.Variation Share %"
           }
         }
       ],

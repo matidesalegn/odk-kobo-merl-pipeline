@@ -1,5 +1,9 @@
-/// Folder that holds the exported CSV files. Point it at a fork or a private copy to use other data.
-expression DataBaseUrl = "https://raw.githubusercontent.com/matidesalegn/odk-kobo-merl-pipeline/main/exports/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+/// Site that holds the exported CSV files. It must answer without a sign-in.
+expression DataBaseUrl = "https://raw.githubusercontent.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	queryGroup: Parameters
+
+/// Folder of the exported CSV files on that site, ending in a slash. Point both at a fork to use other data.
+expression DataFolder = "matidesalegn/odk-kobo-merl-pipeline/main/exports/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	queryGroup: Parameters
 
 /// Reads one exported CSV file. Empty cells become null.
@@ -7,7 +11,7 @@ expression fnReadExport =
 		(FileName as text) as table =>
 			let
 				Source = Csv.Document(
-					Web.Contents(DataBaseUrl, [RelativePath = FileName & ".csv"]),
+					Web.Contents(DataBaseUrl, [RelativePath = DataFolder & FileName & ".csv"]),
 					[Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
 				),
 				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),

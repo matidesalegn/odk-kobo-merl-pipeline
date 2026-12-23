@@ -107,6 +107,9 @@ class Page:
         self.panels.append((x, y, w, h, title, note))
 
     def add(self, name: str, x, y, w, h, visual: dict, filters: list | None = None):
+        widths = [float(c["properties"]["value"]["expr"]["Literal"]["Value"][:-1]) for c in visual.get("objects", {}).get("columnWidth", [])]
+        if sum(widths) > w:  # Power BI would hide the last columns behind a scroll bar
+            raise ValueError(f"{self.key}-{name}: columns need {sum(widths):.0f} pixels and the table has {w}")
         self.z += 100
         v = {
             "$schema": VC,
@@ -141,8 +144,11 @@ def line_chart(category, ys, series=None, colors=None, legend=True) -> dict:
 
 
 def column_chart(category, ys, series=None, colors=None, kind="clusteredColumnChart", sort_by=None, desc=True, labels=False,
-                 parameter=None, parent=None) -> dict:
-    """parameter: a field parameter that swaps the category. parent: an outer axis level, such as the year over months."""
+                 parameter=None, parent=None, label_room=None, value_axis=True, legend="TopRight") -> dict:
+    """parameter: a field parameter that swaps the category. parent: an outer axis level, such as the year over months.
+
+    label_room: the share of the width, in percent, that long category names may use. Power BI cuts them at 25.
+    """
     qs = {"Category": {"projections": [proj(category, active=True)]}, "Y": {"projections": [proj(y, d) for y, d in ys]}}
     if series:
         qs["Series"] = {"projections": [proj(series)]}
@@ -158,8 +164,14 @@ def column_chart(category, ys, series=None, colors=None, kind="clusteredColumnCh
     obj = axis_style({})
     if parent:
         obj["categoryAxis"][0]["properties"]["concatenateLabels"] = lit("false")
-    obj["legend"] = [{"properties": {"show": lit("true" if (series or len(ys) > 1) else "false"), "position": lit(s("TopRight")), "fontSize": lit("9D"), "labelColor": color(MUTED)}}]
-    if colors and not series:
+    if label_room:
+        obj["categoryAxis"][0]["properties"]["maxMarginFactor"] = lit(f"{label_room}L")
+    if not value_axis:
+        obj["valueAxis"][0]["properties"]["show"] = lit("false")
+    obj["legend"] = [{"properties": {"show": lit("true" if (series or len(ys) > 1) else "false"), "position": lit(s(legend)), "fontSize": lit("9D"), "labelColor": color(MUTED)}}]
+    if colors and not series and len(ys) == 1:  # with one measure Power BI ignores a colour that is tied to the measure
+        obj["dataPoint"] = [{"properties": {"defaultColor": color(colors[0]), "fill": color(colors[0])}}]
+    elif colors and not series:
         obj["dataPoint"] = [{"properties": {"fill": color(c)}, "selector": {"metadata": qref(y)}} for (y, _), c in zip(ys, colors)]
     elif colors:
         obj["dataPoint"] = [{"properties": {"fill": color(colors[0])}}]
@@ -212,11 +224,12 @@ def slicer(field: dict, mode: str = "Dropdown", title: str = "", single: tuple[d
     return v
 
 
-def table(columns: list[tuple[dict, str]], sort_by: dict | None = None, desc: bool = True, image_height: int = 20) -> dict:
+def table(columns: list[tuple[dict, str]], sort_by: dict | None = None, desc: bool = True, image_height: int = 20, widths: list[int] | None = None) -> dict:
+    """widths: fixed column widths in pixels. Without them Power BI fits each column to its text."""
     query = {"queryState": {"Values": {"projections": [proj(f, d) for f, d in columns]}}}
     if sort_by:
         query["sortDefinition"] = {"sort": [{"field": sort_by, "direction": "Descending" if desc else "Ascending"}], "isDefaultSort": False}
-    return {
+    visual = {
         "visualType": "tableEx",
         "query": query,
         "objects": {
@@ -229,6 +242,10 @@ def table(columns: list[tuple[dict, str]], sort_by: dict | None = None, desc: bo
         "visualContainerObjects": container_off(),
         "drillFilterOtherVisuals": True,
     }
+    if widths:
+        visual["objects"]["columnHeaders"][0]["properties"]["autoSizeColumnWidth"] = lit("false")
+        visual["objects"]["columnWidth"] = [{"properties": {"value": lit(f"{w}D")}, "selector": {"metadata": qref(f)}} for (f, _), w in zip(columns, widths, strict=True)]
+    return visual
 
 
 

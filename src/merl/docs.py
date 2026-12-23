@@ -22,7 +22,10 @@ CHECKS = EXPORTS / "test_results.json"
 
 
 def record_tests() -> None:
-    """Keep the pass counts of the last pytest and dbt runs, if this machine has them."""
+    """Keep the pass counts of the last pytest and dbt runs, if this machine has them.
+
+    The DAX tests need Power BI, so their count is entered by hand from the output of run_dax_tests.py.
+    """
     kept = json.loads(CHECKS.read_text()) if CHECKS.exists() else {}
     for name in ("offline", "live"):
         file = RUN / f"pytest-{name}.xml"
@@ -70,6 +73,7 @@ def blocks() -> dict[str, str]:
         ["dbt models and tests", count("dbt")],
         ["Python tests, offline", count("pytest_offline")],
         ["Python test against the local ODK Central", count("pytest_live")],
+        ["DAX tests in the published Power BI model", count("dax_power_bi")],
     ]  # fmt: skip
     wide = dqa.pivot(index=["standard", "label", "unit", "direction", "target"], columns="survey_round", values=["value", "met"])
     dqa_rows = []
@@ -118,6 +122,7 @@ def blocks() -> dict[str, str]:
             f"- Wrote {r['records_written_back']} flagged records back to a local ODK Central as comments and review states.",
             f"- Extracted {r['live_submissions']} synthetic submissions across two form versions. A second run writes 0 rows.",
             f"- Built 7 indicators in dbt with {tests.get('dbt', {}).get('passed', 0)} models and tests passing, and {tests.get('pytest_offline', {}).get('passed', 0)} Python tests.",
+            f"- Published the Power BI model and report from text files. {tests.get('dax_power_bi', {}).get('passed', 0)} DAX tests passed there.",
         ]),
         "cv": f"- Built an open-source monitoring and evaluation pipeline on synthetic health facility data: ODK Central and KoboToolbox extraction, automated quality checks ({b['recall']:.0%} of seeded problems found), 7 dbt indicators, a difference-in-differences evaluation that recovered a planted effect ({e['estimate']:.1f} against {e['injected']:.1f} points), and Power BI as code.",
         "post": f"How do you know an evaluation pipeline gives the right answer? Plant one and see if it comes back.\n\nI built an open-source MERL system on synthetic data. A fictional health programme, 320 facilities, two survey rounds on a local ODK Central.\n\nThe generator put in an effect of {e['injected']:.1f} points. The pipeline estimated {e['estimate']:.1f}, with a 95% interval of {e['ci_low']:.1f} to {e['ci_high']:.1f}. The analysis plan was committed before the endline data existed.\n\nIt also seeds bad records. The daily checks found {b['recall']:.0%} of them at baseline and wrote the flags back to the server for the supervisors.\n\nFrom there: dbt indicators, a quarterly report, and a Power BI model as text files.\n\nEverything is synthetic. No real facility, no real impact.\n\nCode: [link]",

@@ -23,7 +23,7 @@ table 'Action Tracker'
 
 	column Due
 		dataType: dateTime
-		formatString: Short Date
+		formatString: d mmm yyyy
 		summarizeBy: none
 		sourceColumn: Due
 

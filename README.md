@@ -97,6 +97,7 @@ fails when they disagree.
 | dbt models and tests | 60 passed, 0 failed |
 | Python tests, offline | 165 passed, 0 failed |
 | Python test against the local ODK Central | 1 passed, 0 failed |
+| DAX tests in the published Power BI model | 43 passed, 0 failed |
 <!-- end:results -->
 
 ### Indicator tracking table, endline
@@ -155,10 +156,17 @@ loop ran from end to end, through the server.
 The semantic model (TMDL) and the report (PBIR) are text files, generated from the indicator list. Six pages, one
 role for each region. The [Power BI page](powerbi/README.md) says exactly what was checked and what was not.
 
-![Layout preview of the overview page, drawn by a script. Not a Power BI screenshot.](docs/images/powerbi-preview-overview.png)
+Published to a Power BI workspace on 23 December 2026 from Ubuntu, with the script in this repository. The refresh
+completed, and all 43 DAX tests passed there. The region roles have not been tested in Power BI yet.
 
-*Layout preview drawn by a script from the exported files. This is not a Power BI screenshot. The report has not
-been published yet.*
+![Indicator detail page in Power BI: one indicator by district, facility type, region and study group](docs/images/screens/powerbi-indicator.png)
+
+*Screenshot of the published report, 23 December 2026. All data is synthetic.*
+
+The screenshots also showed cut names and hidden columns on other pages, so the layout of four pages was changed
+after that. The picture below shows the new first page. A script drew it, so it is not a screenshot.
+
+![Layout preview of the overview page, drawn by a script. Not a Power BI screenshot.](docs/images/powerbi-preview-overview.png)
 
 ## Where things are
 
@@ -180,7 +188,8 @@ been published yet.*
 - The data is synthetic, and the generator follows the model that the evaluation uses. Real data is messier.
 - 16 districts give a wide interval. One run shows one draw, not the bias of the method.
 - The KoboToolbox part runs on API answers recorded from a local KoboToolbox. No live account was used.
-- The DAX tests have not run in Power BI yet. Their expected answers were checked against the exported files.
+- The region roles have not been tested in Power BI. The new layout of four report pages has been checked in the
+  script's preview, not in Power BI.
 - There are no screenshots of the ODK Central or Enketo pages yet. [docs/video](docs/video/README.md) lists them.
 - Facilities always confirm the kit deliveries, because the generator does not plant false ones.
 - `make demo` ran in a cloud container, not on a laptop. Some download hosts were blocked there, so the ODK Central
@@ -191,7 +200,7 @@ been published yet.*
 ## What I would do next
 
 - Run the evaluation over a few hundred seeds and report bias and coverage.
-- Publish the Power BI report, run the DAX tests there and test each region role.
+- Test each region role in Power BI.
 - Add a third round to see whether kits still work after a year.
 - Compare the readiness index with routine health data.
 

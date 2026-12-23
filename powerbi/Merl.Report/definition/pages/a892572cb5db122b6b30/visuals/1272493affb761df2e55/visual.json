@@ -3,11 +3,11 @@
   "name": "1272493affb761df2e55",
   "position": {
     "x": 34,
-    "y": 454,
-    "z": 1500,
-    "height": 240,
-    "width": 380,
-    "tabOrder": 1500
+    "y": 498,
+    "z": 1600,
+    "height": 196,
+    "width": 360,
+    "tabOrder": 1600
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -196,6 +196,17 @@
       "dataPoint": [
         {
           "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E0A458'"
+                    }
+                  }
+                }
+              }
+            },
             "fill": {
               "solid": {
                 "color": {
@@ -207,9 +218,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "_Measures.Pre-programme Difference"
           }
         }
       ],

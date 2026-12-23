@@ -41,14 +41,14 @@
             "imageHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "500D"
+                  "Value": "480D"
                 }
               }
             },
             "imageWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "500D"
+                  "Value": "480D"
                 }
               }
             },

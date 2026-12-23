@@ -3,9 +3,9 @@
   "name": "8a570e83502cafa592a8",
   "position": {
     "x": 816,
-    "y": 294,
+    "y": 274,
     "z": 2800,
-    "height": 398,
+    "height": 418,
     "width": 430,
     "tabOrder": 2800
   },
@@ -23,11 +23,11 @@
                       "Entity": "Indicators"
                     }
                   },
-                  "Property": "Indicator"
+                  "Property": "Short Name"
                 }
               },
-              "queryRef": "Indicators.Indicator",
-              "nativeQueryRef": "Indicator",
+              "queryRef": "Indicators.Short Name",
+              "nativeQueryRef": "Short Name",
               "active": true
             }
           ]
@@ -123,6 +123,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "42L"
                 }
               }
             }

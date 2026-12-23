@@ -10,26 +10,30 @@ from functools import cache
 from pathlib import Path
 
 import pandas as pd
+import yaml
 
 EXPORTS = Path(__file__).resolve().parents[2] / "exports"
+INDICATORS = Path(__file__).resolve().parents[2] / "config" / "indicators.yaml"
 ROUND_ORDER = {"Baseline": 0, "Endline": 1}
 # model column -> filter key
 KEYS = {
     ("Rounds", "Round"): "round", ("Rounds", "Survey Round"): "round", ("Regions", "Region"): "region", ("Study Groups", "Study Group"): "group",
     ("Districts", "District"): "district", ("Districts", "District Code"): "district_code", ("Facility Types", "Facility Type"): "type",
-    ("Facility Types", "Facility Type Code"): "type_code", ("Indicators", "Indicator"): "indicator", ("Indicators", "Unit"): "unit", ("Indicators", "Level"): "level",
+    ("Facility Types", "Facility Type Code"): "type_code", ("Indicators", "Indicator"): "indicator", ("Indicators", "Short Name"): "short", ("Indicators", "Unit"): "unit", ("Indicators", "Level"): "level",
     ("Domain Results", "Domain"): "domain", ("Enumerators", "Enumerator"): "enumerator", ("Checks", "Check"): "check", ("Checks", "Check Code"): "check_code",
     ("Date", "Date"): "date", ("DQA Results", "Standard"): "standard", ("DQA Results", "Metric"): "metric", ("DQA Results", "Direction"): "direction",
     ("DQA Results", "Unit"): "dqa_unit", ("Evaluation Effects", "Analysis"): "analysis", ("Evaluation Effects", "Outcome"): "outcome",
     ("Pre-programme Trend", "Assessment Year"): "year", ("Research Shares", "Domain"): "research_domain",
-    ("Action Tracker", "Action"): "action", ("Action Tracker", "Decision"): "decision", ("Action Tracker", "Status"): "action_status",
+    ("Action Tracker", "Action"): "action", ("Action Tracker", "Decision"): "decision", ("Action Tracker", "Owner"): "owner",
+    ("Action Tracker", "Due"): "due", ("Action Tracker", "Status"): "action_status",
 }  # fmt: skip
 
 
 @cache
 def data() -> dict[str, pd.DataFrame]:
     raw = {p.stem: pd.read_csv(p) for p in EXPORTS.glob("*.csv")}
-    ind = raw["indicators"].rename(columns={"indicator_name": "indicator"})
+    short = {i["code"]: i["short"] for i in yaml.safe_load(INDICATORS.read_text())["indicators"]}
+    ind = raw["indicators"].rename(columns={"indicator_name": "indicator"}).assign(short=lambda d: d["indicator_code"].map(short))
     dist = raw["districts"].rename(columns={"study_group": "group"})[["district_code", "district", "region", "group"]]
     types = raw["facility_types"].rename(columns={"facility_type": "type_code", "facility_type_label": "type"})
     checks = raw["checks"].rename(columns={"check_name": "check_code", "check_label": "check"})
@@ -46,7 +50,7 @@ def data() -> dict[str, pd.DataFrame]:
         "effects": raw["evaluation_effects"].rename(columns={"outcome": "outcome_code", "label": "outcome"}).assign(analysis=lambda d: d["analysis"].str.capitalize()),
         "trend": raw["evaluation_event_study"].rename(columns={"assessment_year": "year"}),
         "research": raw["evaluation_research"].rename(columns={"domain": "research_domain"}).assign(research_domain=lambda d: d["research_domain"].str.capitalize()),
-        "actions": raw["action_tracker"].rename(columns={"action_id": "action", "status": "action_status"}),
+        "actions": raw["action_tracker"].rename(columns={"action_id": "action", "status": "action_status"}).assign(due=lambda d: pd.to_datetime(d["due_on"]).dt.strftime("%d %b %Y").str.lstrip("0")),
         "indicators": ind, "run": raw["run_info"], "enumerators": raw["enumerators"],
     }  # fmt: skip
     region_of = raw["enumerators"].set_index("enumerator_id")["region"]
@@ -106,7 +110,7 @@ def tracking(column: str):
         ind = the_indicator(ctx)
         if ind is None or (column == "target" and ind["kind"] == "count" and "region" in ctx):
             return None
-        rows = pick("itt", {k: v for k, v in ctx.items() if k in ("indicator", "indicator_code", "round")}, latest=True)[column].dropna()
+        rows = pick("itt", {k: v for k, v in ctx.items() if k in ("indicator", "short", "indicator_code", "round")}, latest=True)[column].dropna()
         return float(rows.sum()) if len(rows) else None
 
     return value
@@ -161,7 +165,7 @@ def dqa_result(ctx: dict):
 
 
 def group_value(ctx: dict):
-    return indicator_value({**{k: v for k, v in ctx.items() if k not in ("indicator", "level")}, "indicator_code": "OC1"})
+    return indicator_value({**{k: v for k, v in ctx.items() if k not in ("indicator", "short", "level")}, "indicator_code": "OC1"})
 
 
 def simple_did(ctx: dict):
@@ -195,7 +199,7 @@ def evaluate(name: str, ctx: dict):
     """Value of a measure under a filter context. The generated indicator measures start with the code."""
     code, _, rest = name.partition(" ")
     if code in set(data()["indicators"]["indicator_code"]) and name not in MEASURES:
-        ctx = {**{k: v for k, v in ctx.items() if k not in ("indicator", "level")}, "indicator_code": code}
+        ctx = {**{k: v for k, v in ctx.items() if k not in ("indicator", "short", "level")}, "indicator_code": code}
         if rest == "Card Note":
             t = tracking("target")(ctx)
             digits = ",.0f" if the_indicator(ctx)["kind"] == "count" else ".0f"

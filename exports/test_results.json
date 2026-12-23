@@ -14,5 +14,10 @@
   "passed": 1,
   "failed": 0,
   "date": "2026-12-23"
+ },
+ "dax_power_bi": {
+  "passed": 43,
+  "failed": 0,
+  "date": "2026-12-23"
  }
 }

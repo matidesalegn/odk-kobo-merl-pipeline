@@ -3,14 +3,14 @@
   "name": "c97cb6420921d3e0097d",
   "position": {
     "x": 34,
-    "y": 566,
+    "y": 546,
     "z": 2700,
-    "height": 130,
+    "height": 150,
     "width": 750,
     "tabOrder": 2700
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -169,6 +169,13 @@
                   "Value": "'dotted'"
                 }
               }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -186,7 +193,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'TopRight'"
+                  "Value": "'Right'"
                 }
               }
             },

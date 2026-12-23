@@ -103,19 +103,20 @@ def build_pages(indicators: list[dict]) -> list[Page]:
     p.add("region", 206, 66, 190, 56, slicer(REGION, "Dropdown", "Region"))
     for k, i in enumerate(outcomes + outputs[1:]):
         x = 24 + k * 206
-        p.panel(x, 130, 196, 112, "", "")
-        p.add(f"card-{i['code']}", x + 6, 134, 184, 74, value_card(f"{i['code']} Actual", i["short"], TEAL if i["level"] == "Outcome" else BLUE, 22))
-        p.add(f"note-{i['code']}", x + 6, 206, 184, 30, text_card(f"{i['code']} Card Note", 8, MUTED))
-    p.panel(24, 254, 770, 262, "Indicator tracking table", "Outcomes cover supported facilities. A round with no target shows no status.")
-    p.add("itt", 34, 292, 750, 220, table([
+        p.panel(x, 130, 196, 94, "", "")
+        p.add(f"card-{i['code']}", x + 6, 131, 184, 70, value_card(f"{i['code']} Actual", i["short"], TEAL if i["level"] == "Outcome" else BLUE, 22))
+        p.add(f"note-{i['code']}", x + 6, 197, 184, 26, text_card(f"{i['code']} Card Note", 8, MUTED))
+    p.panel(24, 234, 770, 264, "Indicator tracking table", "Outcomes cover supported facilities. Margin: 95% margin of error. Change: share of the planned change reached.")
+    p.add("itt", 34, 272, 750, 222, table([
         (col("Indicators", "Indicator"), "Indicator"), (col("Indicators", "Unit"), "Unit"), (meas("Baseline Value"), "Baseline"), (meas("Target"), "Target"),
-        (meas("Actual"), "Actual"), (meas("Margin of Error"), "Margin (95%)"), (meas("Achievement %"), "Achieved"), (meas("Planned Change Reached %"), "Planned change"),
+        (meas("Actual"), "Actual"), (meas("Margin of Error"), "Margin"), (meas("Achievement %"), "Achieved"), (meas("Planned Change Reached %"), "Change"),
         (meas("Target Status"), "Status")]))  # fmt: skip
-    p.panel(24, 528, 770, 172, "Mean readiness index by region and study group", "Selected round")
-    p.add("by-region", 34, 566, 750, 130, named_colors(column_chart(REGION, [(meas("OC1 Group Value"), "Mean index")], series=GROUP, labels=True), GROUP, GROUP_COLORS))
-    p.panel(806, 254, 450, 446, "Outcomes: baseline, target and actual", "Supported facilities. Index in points, the others in % of facilities.")
-    p.add("outcomes", 816, 294, 430, 398, column_chart(col("Indicators", "Indicator"), [(meas("Baseline Value"), "Baseline"), (meas("Target"), "Target"), (meas("Actual"), "Actual")],
-          kind="clusteredBarChart", colors=[SAND, "#A9B8BD", TEAL], labels=True), filters=only_outcomes("f-outcomes-1"))
+    p.panel(24, 508, 770, 192, "Mean readiness index by region and study group", "Selected round")
+    by_region = column_chart(REGION, [(meas("OC1 Group Value"), "Mean index")], series=GROUP, kind="clusteredBarChart", labels=True, value_axis=False, legend="Right")
+    p.add("by-region", 34, 546, 750, 150, named_colors(by_region, GROUP, GROUP_COLORS))
+    p.panel(806, 234, 450, 466, "Outcomes: baseline, target and actual", "Supported facilities. Index in points, the others in % of facilities.")
+    p.add("outcomes", 816, 274, 430, 418, column_chart(col("Indicators", "Short Name"), [(meas("Baseline Value"), "Baseline"), (meas("Target"), "Target"), (meas("Actual"), "Actual")],
+          kind="clusteredBarChart", colors=[SAND, "#A9B8BD", TEAL], labels=True, label_room=42), filters=only_outcomes("f-outcomes-1"))
     pages.append(p)
 
     # 2 -------------------------------------------------------------------------------------------
@@ -145,7 +146,7 @@ def build_pages(indicators: list[dict]) -> list[Page]:
     p.add("round", 24, 66, 170, 56, round_slicer())
     p.add("region", 206, 66, 190, 56, slicer(REGION, "Dropdown", "Region"))
     p.panel(24, 130, 560, 570, "Mean readiness index by district", "Real district boundaries, synthetic scores. Darker is higher. Grey districts are not in the sample.")
-    p.add("map", 44, 168, 520, 526, image_table("Readiness Map", 500))
+    p.add("map", 44, 168, 520, 526, image_table("Readiness Map", 480))
     p.panel(596, 130, 660, 270, "Five readiness domains", "Weighted mean score, 0 to 100")
     p.add("domains", 606, 168, 640, 226, named_colors(column_chart(col("Domain Results", "Domain"), [(meas("Domain Score"), "Score")], series=GROUP, labels=True), GROUP, GROUP_COLORS))
     p.panel(596, 412, 660, 288, "Districts", "Facilities assessed and mean readiness index in the selected round")
@@ -167,7 +168,7 @@ def build_pages(indicators: list[dict]) -> list[Page]:
     enumerator = named_colors(column_chart(col("Enumerators", "Enumerator"), [(meas("Flag Rate %"), "Flagged")], series=ROUND), ROUND, ROUND_COLORS)
     p.add("enumerators", 34, 188, 590, 226, enumerator)
     p.panel(646, 150, 610, 270, "Flags by check", "One record can fail several checks")
-    p.add("checks", 656, 188, 590, 226, column_chart(col("Checks", "Check"), [(meas("Flag Count"), "Flags")], kind="clusteredBarChart", colors=[CORAL], sort_by=meas("Flag Count"), labels=True))
+    p.add("checks", 656, 188, 590, 226, column_chart(col("Checks", "Check"), [(meas("Flag Count"), "Flags")], kind="clusteredBarChart", colors=[CORAL], sort_by=meas("Flag Count"), labels=True, label_room=42))
     p.panel(24, 432, 770, 268, "Data quality assessment", "Five standards: validity, integrity, precision, reliability, timeliness")
     p.add("dqa", 34, 470, 750, 224, table([(col("DQA Results", "Standard"), "Standard"), (col("DQA Results", "Metric"), "Metric"), (meas("DQA Value"), "Result"),
           (meas("DQA Limit"), "Limit"), (col("DQA Results", "Direction"), "Rule"), (col("DQA Results", "Unit"), "Unit"), (meas("DQA Result"), "Status")]))
@@ -180,20 +181,21 @@ def build_pages(indicators: list[dict]) -> list[Page]:
     header(p)
     p.panel(24, 72, 1232, 58)
     p.add("headline", 34, 80, 1212, 42, text_card("Evaluation Headline", 13, INK, bold=True))
-    p.panel(24, 142, 400, 262, "Baseline and endline, by study group", "Mean readiness index, all sampled facilities")
-    p.add("did", 34, 180, 380, 218, named_colors(column_chart(ROUND, [(meas("OC1 Group Value"), "Mean index")], series=GROUP, labels=True), GROUP, GROUP_COLORS))
-    p.panel(436, 142, 820, 262, "Registered analyses", "Planned before the endline. The injected effect is known only because the data is synthetic.")
+    p.panel(24, 142, 380, 306, "Baseline and endline, by study group", "Mean readiness index, all sampled facilities")
+    p.add("did", 34, 180, 360, 262, named_colors(column_chart(ROUND, [(meas("OC1 Group Value"), "Mean index")], series=GROUP, labels=True), GROUP, GROUP_COLORS))
+    p.panel(416, 142, 470, 306, "Registered analyses", "Planned before the endline. The injected effect is known only because the data is synthetic.")
     ev = "Evaluation Effects"
-    p.add("effects", 446, 180, 800, 218, table([(col(ev, "Analysis"), "Analysis"), (col(ev, "Outcome"), "Outcome"), (meas("Outcome Effect"), "Estimate"),
+    p.add("effects", 426, 180, 454, 262, table([(col(ev, "Analysis"), "Analysis"), (col(ev, "Outcome"), "Outcome"), (meas("Outcome Effect"), "Estimate"),
           (meas("Outcome Low"), "Low"), (meas("Outcome High"), "High"), (meas("Outcome Injected"), "Injected")]))
-    p.panel(24, 416, 400, 284, "Before the programme", "Gap between the groups in routine assessments, against 2025")
-    p.add("trend", 34, 454, 380, 240, column_chart(col("Pre-programme Trend", "Assessment Year"), [(meas("Pre-programme Difference"), "Difference")], colors=[SAND], labels=True))
-    p.panel(436, 416, 330, 284, "What explains the variation?", "Share of the variation in the index, by domain")
-    p.add("research", 446, 454, 310, 240, column_chart(col("Research Shares", "Domain"), [(meas("Variation Share %"), "Share")], kind="clusteredBarChart", colors=[PLUM],
+    p.panel(898, 142, 358, 306, "What explains the variation?", "Share of the variation in the index, by domain")
+    p.add("research", 908, 180, 338, 262, column_chart(col("Research Shares", "Domain"), [(meas("Variation Share %"), "Share")], kind="clusteredBarChart", colors=[PLUM],
           sort_by=meas("Variation Share %"), labels=True))
-    p.panel(778, 416, 478, 284, "Action tracker", "What the programme decided to change")
+    p.panel(24, 460, 380, 240, "Before the programme", "Gap between the groups in routine assessments, against 2025")
+    p.add("trend", 34, 498, 360, 196, column_chart(col("Pre-programme Trend", "Assessment Year"), [(meas("Pre-programme Difference"), "Difference")], colors=[SAND], labels=True))
+    p.panel(416, 460, 840, 240, "Action tracker", "What the programme decided to change, who does it and by when")
     act = "Action Tracker"
-    p.add("actions", 788, 454, 458, 240, table([(col(act, "Action"), "No."), (col(act, "Decision"), "Decision"), (col(act, "Status"), "Status")]))
+    p.add("actions", 426, 498, 820, 196, table([(col(act, "Action"), "No."), (col(act, "Decision"), "Decision"), (col(act, "Owner"), "Owner"),
+          (col(act, "Due"), "Due"), (col(act, "Status"), "Status")], widths=[40, 474, 124, 86, 80]))
     pages.append(p)
 
     # 6 -------------------------------------------------------------------------------------------

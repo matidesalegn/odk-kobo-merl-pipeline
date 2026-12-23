@@ -2,7 +2,7 @@
 
     uv run python powerbi/tools/build_model.py
 
-The model reads the small CSV files in exports/ through the DataBaseUrl parameter. Every measure that
+The model reads the small CSV files in exports/ through the DataBaseUrl and DataFolder parameters. Every measure that
 belongs to an indicator is written from the indicator list, so a new indicator needs no new DAX.
 """
 
@@ -21,7 +21,9 @@ from merl.config import programme
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = ROOT / "powerbi" / "Merl.SemanticModel"
 NAME = "MERL Facility Readiness (synthetic)"
-DATA_URL = "https://raw.githubusercontent.com/matidesalegn/odk-kobo-merl-pipeline/main/exports/"
+# Power BI tests the site address on its own when it saves the credentials, and a GitHub folder answers 404
+DATA_URL = "https://raw.githubusercontent.com"
+DATA_FOLDER = "matidesalegn/odk-kobo-merl-pipeline/main/exports/"
 SPACE = uuid.UUID("6f1f6f0e-3f0b-4b57-9a57-3a5b8f7f3f10")
 
 # table: (description, file, group, [(column, source column, type, options)])
@@ -150,8 +152,8 @@ def table_tmdl(name: str) -> str:
             out.append("\t\tformatString: 0")
         elif kind == "double":
             out.append("\t\tformatString: 0.0")
-        elif kind == "dateTime":
-            out.append("\t\tformatString: Short Date")
+        elif kind == "dateTime":  # a visible date is written so that nobody mixes up day and month
+            out.append("\t\tformatString: " + ("Short Date" if options == "h" else "d mmm yyyy"))
         out += ["\t\tsummarizeBy: none", f"\t\tsourceColumn: {column}"]
         if options.startswith("s:"):
             out.append(f"\t\tsortByColumn: {q(options[2:])}")
@@ -164,6 +166,8 @@ def table_tmdl(name: str) -> str:
         query = m_query(file, columns)
     if name == "Districts":
         out += map_column()
+    if name == "Indicators":
+        out += short_name_column()
     out += [f"\tpartition {q(name)} = m", "\t\tmode: import", f"\t\tqueryGroup: {group}", "\t\tsource =", block(query, 4), ""]
     return "\n".join(out)
 
@@ -197,14 +201,31 @@ def country_path() -> str:
     return "".join(svg_path(p, 0.04) for p in parts)
 
 
+def short_name_column() -> list[str]:
+    """The short label from config/indicators.yaml, for charts where the full name does not fit."""
+    indicators = yaml.safe_load((ROOT / "config" / "indicators.yaml").read_text())["indicators"]
+    rows = ",\n".join(f'\t"{i["code"]}", "{i["short"]}"' for i in indicators)
+    return ["\t/// Short label of the indicator, for charts.", "\tcolumn 'Short Name' =", block(f"SWITCH (\n\tIndicators[Indicator Code],\n{rows}\n)", 4),
+            "\t\tdataType: string", "\t\tsummarizeBy: none", "\t\tsortByColumn: 'Sort Order'", ""]
+
+
+def label_point(geom, to) -> tuple[int, int]:
+    """Baseline of a label at the widest place of a district. The widest place, because a shape can have a narrow neck."""
+    from shapely import maximum_inscribed_circle
+
+    parts = getattr(geom, "geoms", [geom])
+    circle = max((maximum_inscribed_circle(p, tolerance=0.002) for p in parts), key=lambda line: line.length)
+    x, y = to(*circle.coords[0])
+    return x, y + 4
+
+
 def map_column() -> list[str]:
     """Outline and label position of each district, as a calculated column so no extra file is needed."""
     to = _project()
     rows = []
     for d in programme()["districts"]:
         g = district_shapes()[d["code"]]
-        c = g.representative_point()
-        x, y = to(c.x, c.y)
+        x, y = label_point(g, to)
         rows.append(f'"{d["code"]}", "{svg_path(g, 0.02)}"')
         rows[-1] += f" & \"|{x}|{y}\""
     switch = "SWITCH (\n\tDistricts[District Code],\n" + ",\n".join("\t" + r for r in rows) + "\n)"
@@ -413,7 +434,7 @@ VAR Shapes =
 		""
 	)
 RETURN
-	"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'>"
+	"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='480' height='480'>"
 		& "<path d='{country_path()}' fill='rgb(240,243,245)' stroke='rgb(190,200,206)' stroke-width='1'/>"
 		& Shapes & "</svg>\"""".replace('</svg>\\"', '</svg>"')
 
@@ -459,12 +480,14 @@ def main() -> None:
         "annotation __PBI_TimeIntelligenceEnabled = 0", "", 'annotation PBI_ProTooling = ["DevMode","TMDL-Extension"]', "",
         *[f"ref table {q(n)}" for n in names], "", *[f"ref role {q(r + ' region')}" for r in regions]]))
     write(d / "expressions.tmdl", "\n".join([
-        "/// Folder that holds the exported CSV files. Point it at a fork or a private copy to use other data.",
+        "/// Site that holds the exported CSV files. It must answer without a sign-in.",
         f'expression DataBaseUrl = "{DATA_URL}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]', "\tqueryGroup: Parameters", "",
+        "/// Folder of the exported CSV files on that site, ending in a slash. Point both at a fork to use other data.",
+        f'expression DataFolder = "{DATA_FOLDER}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]', "\tqueryGroup: Parameters", "",
         "/// Reads one exported CSV file. Empty cells become null.", "expression fnReadExport =", block("""(FileName as text) as table =>
 	let
 		Source = Csv.Document(
-			Web.Contents(DataBaseUrl, [RelativePath = FileName & ".csv"]),
+			Web.Contents(DataBaseUrl, [RelativePath = DataFolder & FileName & ".csv"]),
 			[Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
 		),
 		Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),

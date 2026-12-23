@@ -214,6 +214,17 @@
       "dataPoint": [
         {
           "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#14708A'"
+                    }
+                  }
+                }
+              }
+            },
             "fill": {
               "solid": {
                 "color": {
@@ -225,9 +236,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "_Measures.Indicator Value"
           }
         }
       ],

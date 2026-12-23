@@ -47,8 +47,8 @@ def values_of(key: str, ctx: dict) -> list:
     """Members of a column, in the order the report shows them."""
     if key in ORDER:
         return ORDER[key]
-    if key in ("indicator",):
-        return list(pick("indicators", ctx)["indicator"])
+    if key in ("indicator", "short"):
+        return list(pick("indicators", ctx)[key])
     table = {"district": "district", "region": "district", "domain": "domain", "check": "flags", "enumerator": "days", "date": "days", "year": "trend",
              "research_domain": "research"}[key]  # fmt: skip
     return sorted(pick(table, ctx)[key].unique())
@@ -126,7 +126,10 @@ def draw_chart(ax, visual: dict, ctx: dict) -> None:
     if percent and kind != "clusteredBarChart":
         ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
     if n > 1:
-        ax.legend(loc="lower right", ncols=n, frameon=False, fontsize=8, bbox_to_anchor=(1, 1.0), borderaxespad=0.1)
+        if "'Right'" in str(visual["objects"]["legend"]):
+            ax.legend(loc="upper left", frameon=False, fontsize=8, bbox_to_anchor=(1.0, 1.0), borderaxespad=0.1)
+        else:
+            ax.legend(loc="lower right", ncols=n, frameon=False, fontsize=8, bbox_to_anchor=(1, 1.0), borderaxespad=0.1)
 
 
 def table_rows(columns: list, ctx: dict) -> list[list[str]]:
@@ -148,7 +151,8 @@ def draw_table(fig, box, visual: dict, ctx: dict) -> None:
     rows = table_rows(columns, ctx)
     if "sortDefinition" in visual["query"]:
         rows.sort(key=lambda r: -float(r[-1]))
-    longest = [max([len(c[1])] + [min(len(r[k]), 52) for r in rows]) + 3 for k, c in enumerate(columns)]
+    fixed = [float(w["properties"]["value"]["expr"]["Literal"]["Value"][:-1]) for w in visual["objects"].get("columnWidth", [])]
+    longest = fixed or [max([len(c[1])] + [min(len(r[k]), 52) for r in rows]) + 3 for k, c in enumerate(columns)]
     starts = [x + 6 + (w - 12) * sum(longest[:k]) / sum(longest) for k in range(len(columns))]
     wide = [max(8, round(n * (w / sum(longest)) / 5.6)) for n in longest]
     text = lambda tx, ty, t, **k: fig.text(tx / 1280, 1 - ty / 720, t, va="top", **k)  # noqa: E731
@@ -243,6 +247,7 @@ def draw_page(page: Page):
                     ty += 20
         else:
             left = 118 if kind == "clusteredBarChart" else 34
+            w -= 90 if "'Right'" in str(visual["objects"]["legend"]) else 0  # room for a legend beside the chart
             draw_chart(fig.add_axes([(x + left) / 1280, 1 - (y + h - 26) / 720, (w - left - 12) / 1280, (h - 48) / 720]), visual, inner)
     text(1262, 714, NOTE, fontsize=7.5, color="#9A5B14", ha="right")
     return fig

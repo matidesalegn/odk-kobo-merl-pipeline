@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "fe0e5824be5961383ac4",
   "position": {
-    "x": 788,
-    "y": 454,
+    "x": 426,
+    "y": 498,
     "z": 1700,
-    "height": 240,
-    "width": 458,
+    "height": 196,
+    "width": 820,
     "tabOrder": 1700
   },
   "visual": {
@@ -44,6 +44,36 @@
               "queryRef": "Action Tracker.Decision",
               "nativeQueryRef": "Decision",
               "displayName": "Decision"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Action Tracker"
+                    }
+                  },
+                  "Property": "Owner"
+                }
+              },
+              "queryRef": "Action Tracker.Owner",
+              "nativeQueryRef": "Owner",
+              "displayName": "Owner"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Action Tracker"
+                    }
+                  },
+                  "Property": "Due"
+                }
+              },
+              "queryRef": "Action Tracker.Due",
+              "nativeQueryRef": "Due",
+              "displayName": "Due"
             },
             {
               "field": {
@@ -159,6 +189,13 @@
                   "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -219,6 +256,78 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Action Tracker.Action"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "474D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Action Tracker.Decision"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "124D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Action Tracker.Owner"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Action Tracker.Due"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Action Tracker.Status"
           }
         }
       ]

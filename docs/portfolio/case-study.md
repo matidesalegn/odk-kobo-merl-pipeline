@@ -29,10 +29,11 @@ All from one run on synthetic data.
 - Wrote 134 flagged records back to a local ODK Central as comments and review states.
 - Extracted 644 synthetic submissions across two form versions. A second run writes 0 rows.
 - Built 7 indicators in dbt with 60 models and tests passing, and 165 Python tests.
+- Published the Power BI model and report from text files. 43 DAX tests passed there.
 <!-- end:case_results -->
 
 ## Limits
 
 Synthetic data and a fictional programme. The evaluation recovers an effect that the generator put in. The
-KoboToolbox part uses recorded API answers. The Power BI report has not been published, and its DAX tests have not run
-in Power BI yet.
+KoboToolbox part uses recorded API answers. The region roles in the Power BI model have not been tested in Power BI
+yet.

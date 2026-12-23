@@ -113,6 +113,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "42L"
+                }
+              }
             }
           }
         }
@@ -214,6 +221,17 @@
       "dataPoint": [
         {
           "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C8553D'"
+                    }
+                  }
+                }
+              }
+            },
             "fill": {
               "solid": {
                 "color": {
@@ -225,9 +243,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "_Measures.Flag Count"
           }
         }
       ],

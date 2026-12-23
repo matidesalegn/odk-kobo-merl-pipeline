@@ -2,12 +2,12 @@
 
 It creates or updates the semantic model and the report through the Fabric REST API, sets anonymous
 credentials on the public data source, starts a refresh and sets a daily schedule. The refresh works only
-when the address in DataBaseUrl can be read without a sign-in, so the repository must be public first,
+when the files under DataBaseUrl and DataFolder can be read without a sign-in, so the repository must be public first,
 or --data-url must point to a public copy of the exports folder.
 
-Sign in with the Azure CLI (the device code works on a machine with no browser):
+Sign in with the Azure CLI. It opens a browser; new Microsoft tenants block the device code:
 
-    az login --use-device-code --allow-no-subscriptions
+    az login --allow-no-subscriptions
     uv run python powerbi/tools/publish.py --workspace "MERL Portfolio"
 
 Options: --dry-run lists the parts and stops. --no-refresh skips the refresh.
@@ -22,6 +22,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -119,7 +120,10 @@ def main() -> int:
     rewrite = {}
     if args.data_url:
         source = (MODEL_DIR / "definition" / "expressions.tmdl").read_text()
-        rewrite["definition/expressions.tmdl"] = re.sub(r'(expression DataBaseUrl = )"[^"]*"', lambda m: f'{m[1]}"{args.data_url}"', source).encode()
+        url = urllib.parse.urlsplit(args.data_url)
+        for name, value in (("DataBaseUrl", f"{url.scheme}://{url.netloc}"), ("DataFolder", url.path.strip("/") + "/")):
+            source = re.sub(rf'(expression {name} = )"[^"]*"', lambda m, v=value: f'{m[1]}"{v}"', source)
+        rewrite["definition/expressions.tmdl"] = source.encode()
     model_parts = parts_of(MODEL_DIR, rewrite=rewrite)
     if args.dry_run:
         print(f"semantic model: {len(model_parts)} parts")
