@@ -1,0 +1,40 @@
+# One normalised schema for every source and form version.
+# Each canonical field lists the paths it can come from, newest name last. The first path with a value wins.
+submission:
+  started_at:            {type: timestamp, paths: [start]}
+  ended_at:              {type: timestamp, paths: [end]}
+  device_id:             {type: text, paths: [deviceid]}
+  survey_round:          {type: text, paths: [visit/survey_round]}
+  enumerator_id:         {type: text, paths: [visit/enumerator_id]}
+  region:                {type: text, paths: [visit/region]}
+  district_code:         {type: text, paths: [visit/district]}
+  facility_id:           {type: text, paths: [visit/facility]}
+  facility_type:         {type: text, paths: [visit/facility_type]}
+  gps:                   {type: geopoint, paths: [visit/gps]}
+  consent:               {type: text, paths: [consent_group/consent]}
+  respondent_name_token: {type: text, paths: [consent_group/respondent_name]}
+  respondent_phone_token: {type: text, paths: [consent_group/respondent_phone]}
+  catchment_population:  {type: integer, paths: [profile/catchment_population]}
+  outpatient_visits_last_month:
+    type: integer
+    paths: [profile/outpatient_visits_last_month, profile/opd_visits_last_month]
+  staff_total:           {type: integer, paths: [profile/staff_total]}
+  staff_present:         {type: integer, paths: [profile/staff_present]}
+  amenities:             {type: multiple, paths: [amenities_group/amenities]}
+  equipment_available:   {type: multiple, paths: [equipment_group/equipment_available]}
+  equipment_functional:  {type: multiple, paths: [equipment_group/equipment_functional]}
+  precautions:           {type: multiple, paths: [precautions_group/precautions]}
+  diagnostics:           {type: multiple, paths: [diagnostics_group/diagnostics]}
+  medicines:             {type: multiple, paths: [medicines_group/medicines]}
+  supervision_visits_last_quarter: {type: integer, paths: [support/supervision_visits_last_quarter]}
+  kit_received:          {type: text, paths: [support/kit_received]}
+  kit_condition:         {type: text, paths: [support/kit_condition]}
+  readiness_index_device: {type: decimal, paths: [readiness_index_device]}
+staff:
+  cadre:                 {type: text, paths: [cadre, staff/cadre]}
+  years_of_service:      {type: integer, paths: [years_of_service, staff/years_of_service]}
+  trained_last_2_years:  {type: text, paths: [trained_last_2_years, staff/trained_last_2_years]}
+# Replaced with a keyed hash before anything is written to disk.
+pseudonymise: [consent_group/respondent_name, consent_group/respondent_phone]
+# Answers that feed an indicator. An edit to one of these after submission is a late edit.
+scored: [amenities, equipment_functional, precautions, diagnostics, medicines]

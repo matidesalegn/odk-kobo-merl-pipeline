@@ -11,10 +11,10 @@ from pyodk._utils.config import CentralConfig, Config
 from pyodk._utils.session import Adapter
 from pyodk.client import Client
 
-from merl.config import ROOT
+from merl.config import ROOT, RUN
 
 STATE = ROOT / "central" / ".state"
-PROJECT_FILE = STATE / "project.json"
+PROJECT_FILE = RUN / "central_project.json"
 
 
 class PinnedAdapter(Adapter):
@@ -55,5 +55,5 @@ def connect(project_id: int | None = None) -> Client:
 
 def project() -> dict:
     if not PROJECT_FILE.exists():
-        raise SystemExit("The Central project is not set up. Run: make central-up")
+        raise SystemExit("The Central project is not set up. Run: uv run merl central-setup")
     return json.loads(PROJECT_FILE.read_text())

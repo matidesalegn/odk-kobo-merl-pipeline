@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import json
 
-from merl.config import FORM_ID, ROOT
+from merl.config import FORM_ID, ROOT, RUN
 from merl.form.build import versions
 from merl.odk.client import PROJECT_FILE, connect
 
-PROJECT_NAME = "MERL demo (synthetic data)"
+PROJECT_NAME = f"MERL {RUN.name} (synthetic data)"
 APP_USER = "field-tablets"
 
 
@@ -27,6 +27,7 @@ def main() -> dict:
         client.projects.create_app_users(display_names=[APP_USER], forms=[FORM_ID], project_id=project_id)
         users = {u["displayName"]: u for u in client.get(f"/projects/{project_id}/app-users").json()}
     state = {"project_id": project_id, "app_user_token": users[APP_USER]["token"]}
+    PROJECT_FILE.parent.mkdir(parents=True, exist_ok=True)
     PROJECT_FILE.write_text(json.dumps(state))
     PROJECT_FILE.chmod(0o600)
     return state | {"form_version": client.forms.get(FORM_ID).version}
