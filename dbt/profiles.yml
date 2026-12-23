@@ -1,0 +1,9 @@
+merl:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('MERL_DB') }}"
+      schema: main
+      threads: 4
+      settings: {TimeZone: Africa/Kampala}

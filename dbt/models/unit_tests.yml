@@ -1,0 +1,46 @@
+unit_tests:
+  - name: domain_score_counts_known_items_only
+    description: Two of three items give 66.7. "none" and unknown codes count as nothing.
+    model: int_domain_scores
+    given:
+      - input: ref('stg_submissions')
+        rows:
+          - {instance_id: a, amenities: "power water bogus", equipment_functional: none, precautions: null, diagnostics: null, medicines: "ors zinc"}
+      - input: source('reference', 'readiness_items')
+        rows:
+          - {domain: amenities, item: power, is_tracer: false}
+          - {domain: amenities, item: water, is_tracer: false}
+          - {domain: amenities, item: comms, is_tracer: false}
+          - {domain: equipment, item: light, is_tracer: false}
+          - {domain: medicines, item: ors, is_tracer: true}
+          - {domain: medicines, item: zinc, is_tracer: true}
+          - {domain: medicines, item: metformin, is_tracer: false}
+    expect:
+      format: sql
+      rows: |
+        select 'a' as instance_id, 'amenities' as domain, 200.0 / 3 as domain_score, false as has_all_items, false as has_all_tracers
+        union all select 'a', 'equipment', 0.0, false, false
+        union all select 'a', 'medicines', 200.0 / 3, false, true
+  - name: small_cells_are_suppressed
+    model: mart_indicator_estimates
+    given:
+      - input: ref('int_indicator_values')
+        format: sql
+        rows: |
+          select 'OC1' as indicator_code, 'baseline' as survey_round, 'f' || i as facility_id, 'intervention' as arm, 'Central' as region,
+                 case when i <= 4 then 'C1' else 'C2' end as district_code, 'hc2' as facility_type,
+                 case when i <= 4 then 'C1_hc2' else 'C2_hc2' end as stratum, 40 as stratum_frame_n, 2.0 as analysis_weight, 10.0 * i as value
+          from range(1, 10) t(i)
+      - input: source('reference', 't_critical')
+        rows: [{degrees_of_freedom: 4, t_975: 2.776}, {degrees_of_freedom: 7, t_975: 2.365}]
+    expect:
+      rows:
+        - {disaggregation: district, group_value: "C1", n: 4, is_suppressed: true, estimate: null}
+        - {disaggregation: district, group_value: "C2", n: 5, is_suppressed: false, estimate: 70.0}
+        - {disaggregation: district_facility_type, group_value: "C1:hc2", n: 4, is_suppressed: true, estimate: null}
+        - {disaggregation: district_facility_type, group_value: "C2:hc2", n: 5, is_suppressed: false, estimate: 70.0}
+        - {disaggregation: all, group_value: "all", n: 9, is_suppressed: false, estimate: 50.0}
+        - {disaggregation: arm, group_value: "intervention", n: 9, is_suppressed: false, estimate: 50.0}
+        - {disaggregation: region, group_value: "Central", n: 9, is_suppressed: false, estimate: 50.0}
+        - {disaggregation: facility_type, group_value: "hc2", n: 9, is_suppressed: false, estimate: 50.0}
+        - {disaggregation: arm_facility_type, group_value: "intervention:hc2", n: 9, is_suppressed: false, estimate: 50.0}

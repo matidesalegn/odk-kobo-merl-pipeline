@@ -1,0 +1,61 @@
+models:
+  - name: fct_facility_round
+    description: One row per facility and round, with readiness scores, indicator flags and the analysis weight.
+    data_tests:
+      - unique_together: {arguments: {columns: [facility_id, survey_round]}}
+    columns:
+      - {name: instance_id, data_tests: [not_null, unique]}
+      - name: facility_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('stg_facility_sample')", field: facility_id}}
+      - {name: arm, data_tests: [{accepted_values: {arguments: {values: [intervention, comparison]}}}]}
+      - {name: facility_type, data_tests: [{accepted_values: {arguments: {values: [hc2, hc3, hc4]}}}]}
+      - {name: readiness_index, data_tests: [not_null, {between: {arguments: {low: 0, high: 100}}}]}
+      - {name: score_amenities, data_tests: [not_null, {between: {arguments: {low: 0, high: 100}}}]}
+      - {name: score_equipment, data_tests: [not_null, {between: {arguments: {low: 0, high: 100}}}]}
+      - {name: score_precautions, data_tests: [not_null, {between: {arguments: {low: 0, high: 100}}}]}
+      - {name: score_diagnostics, data_tests: [not_null, {between: {arguments: {low: 0, high: 100}}}]}
+      - {name: score_medicines, data_tests: [not_null, {between: {arguments: {low: 0, high: 100}}}]}
+      - {name: analysis_weight, data_tests: [not_null, {between: {arguments: {low: 1, high: 50}}}]}
+      - {name: is_ready, data_tests: [not_null]}
+      - {name: has_all_tracers, data_tests: [not_null]}
+      - {name: has_all_equipment, data_tests: [not_null]}
+  - name: mart_indicator_estimates
+    description: Weighted estimates with 95% intervals by round and disaggregation. Cells under 5 facilities are suppressed.
+    data_tests:
+      - unique_together: {arguments: {columns: [indicator_code, survey_round, disaggregation, group_value]}}
+    columns:
+      - name: indicator_code
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "source('reference', 'indicators')", field: indicator_code}}
+      - {name: estimate, data_tests: [{between: {arguments: {low: 0, high: 100}}}]}
+      - {name: margin_of_error, data_tests: [{between: {arguments: {low: 0, high: 100}}}]}
+  - name: mart_output_counts
+    data_tests:
+      - unique_together: {arguments: {columns: [indicator_code, survey_round, district_code]}}
+    columns:
+      - {name: value, data_tests: [not_null, {between: {arguments: {low: 0, high: 100000}}}]}
+  - name: mart_itt
+    description: Indicator tracking table with baseline, target, actual and achievement.
+    data_tests:
+      - unique_together: {arguments: {columns: [indicator_code, survey_round]}}
+    columns:
+      - {name: actual, data_tests: [not_null]}
+      - {name: status, data_tests: [{accepted_values: {arguments: {values: [Met, Close, Not met, No target]}}}]}
+  - name: mart_domain_scores
+    columns:
+      - {name: mean_score, data_tests: [{between: {arguments: {low: 0, high: 100}}}]}
+      - {name: domain, data_tests: [{accepted_values: {arguments: {values: [amenities, equipment, precautions, diagnostics, medicines]}}}]}
+  - name: mart_hfc_daily
+    data_tests:
+      - unique_together: {arguments: {columns: [survey_round, field_day, enumerator_id]}}
+  - name: mart_enumerator_round
+    data_tests:
+      - unique_together: {arguments: {columns: [survey_round, enumerator_id]}}
+    columns:
+      - {name: flag_rate, data_tests: [{between: {arguments: {low: 0, high: 100}}}]}
+  - name: mart_dqa
+    columns:
+      - {name: standard, data_tests: [{accepted_values: {arguments: {values: [validity, integrity, precision, reliability, timeliness]}}}]}

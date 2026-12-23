@@ -7,6 +7,8 @@ import json
 
 import numpy as np
 import pandas as pd
+import yaml
+from scipy import stats
 
 from merl import store
 from merl.config import ROOT, items, programme
@@ -57,6 +59,19 @@ def item_rows() -> pd.DataFrame:
     )
 
 
+def indicators() -> list[dict]:
+    return yaml.safe_load((ROOT / "config" / "indicators.yaml").read_text())["indicators"]
+
+
+def indicator_rows() -> pd.DataFrame:
+    return pd.DataFrame(
+        [{"indicator_code": i["code"], "indicator_name": i["name"], "level": i["level"], "unit": i["unit"], "kind": i["kind"],
+          "scope": i["scope"], "baseline_round": i["baseline_round"], "definition": i["definition"], "sort_order": n,
+          "target_baseline": i["targets"].get("baseline"), "target_endline": i["targets"].get("endline")}
+         for n, i in enumerate(indicators(), 1)]
+    )
+
+
 def load() -> dict[str, int]:
     p = programme()
     rounds = pd.DataFrame(
@@ -70,6 +85,8 @@ def load() -> dict[str, int]:
                                         for n, (k, v) in enumerate(p["facility_types"].items(), 1)]),
         "rounds": rounds, "readiness_items": item_rows(),
         "programme_log": pd.read_csv(LOG, parse_dates=["activity_date"]), "routine_assessments": pd.read_csv(HISTORY),
+        "indicators": indicator_rows(),
+        "t_critical": pd.DataFrame({"degrees_of_freedom": range(1, 1001), "t_975": stats.t.ppf(0.975, np.arange(1, 1001))}),
     }
     logs = [json.loads(f.read_text()) for f in sorted(SYNTHETIC.glob("*/field_log.json"))]
     sync = pd.DataFrame([r for log in logs for r in log], columns=["instance_id", "synced_at"])

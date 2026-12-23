@@ -1,0 +1,28 @@
+sources:
+  - name: silver
+    schema: silver
+    tables:
+      - name: submissions
+        columns:
+          - {name: instance_id, data_tests: [not_null]}
+          - {name: survey_round, data_tests: [{accepted_values: {arguments: {values: [baseline, endline]}, config: {where: "deleted_at is null"}}}]}
+      - name: staff
+  - name: quality
+    schema: quality
+    tables: [{name: hfc_flags}, {name: enumerator_flags}, {name: hfc_scores}, {name: dqa}]
+  - name: reference
+    schema: reference
+    tables:
+      - {name: facility_sample}
+      - {name: sampling_frame}
+      - {name: districts}
+      - {name: facility_types}
+      - {name: rounds}
+      - {name: readiness_items}
+      - {name: programme_log}
+      - {name: indicators}
+      - {name: t_critical}
+      - {name: action_tracker}
+  - name: evaluation
+    schema: evaluation
+    tables: [{name: effects}, {name: event_study}, {name: balance}, {name: research}]

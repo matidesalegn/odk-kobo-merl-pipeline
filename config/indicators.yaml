@@ -1,0 +1,133 @@
+# The single source of truth for indicators. The dbt marts, the tracking table, the reference sheets
+# (docs/merl/pirs), the DAX measures and the report are all generated from this file.
+# Targets were set before the endline data existed.
+#   kind mean:  weighted mean of `column` over facilities
+#   kind share: weighted % of facilities where `column` is true
+#   kind count: a plain count from the source named in `measure`
+indicators:
+  - code: OP1
+    name: Facilities assessed
+    level: Output
+    unit: facilities
+    kind: count
+    measure: facilities_assessed
+    definition: Sampled facilities with a completed, consented interview in the round.
+    numerator: Facilities with at least one live submission with consent
+    denominator: Not applicable
+    method: Count of distinct facilities. Duplicate visits count once.
+    source: Facility readiness survey (ODK Central or KoboToolbox)
+    frequency: Each survey round
+    scope: all sampled facilities
+    baseline_round: baseline
+    targets: {baseline: 304, endline: 304}
+    disaggregation: [region, district, facility type]
+    dqa_notes: Checked by the duplicate check and the response rate in the DQA.
+    limitations: A count says nothing about the quality of the visit.
+  - code: OP2
+    name: Supportive supervision visits held
+    level: Output
+    unit: visits
+    kind: count
+    measure: supervision_visits
+    definition: Supportive supervision visits recorded by the programme, April to September 2026.
+    numerator: Visits in the programme activity log
+    denominator: Not applicable
+    method: Count of log rows with activity supervision_visit.
+    source: Programme activity log
+    frequency: Quarterly
+    scope: supported facilities
+    baseline_round: null
+    targets: {endline: 1650}
+    disaggregation: [region, district]
+    dqa_notes: Compare with the visits that facilities report in the survey.
+    limitations: Counts visits, not what happened during them.
+  - code: OP3
+    name: Equipment kits delivered
+    level: Output
+    unit: kits
+    kind: count
+    measure: kits_delivered
+    definition: Equipment kits recorded as delivered to supported facilities, April to September 2026.
+    numerator: Deliveries in the programme activity log
+    denominator: Not applicable
+    method: Count of log rows with activity kit_delivered.
+    source: Programme activity log
+    frequency: Quarterly
+    scope: supported facilities
+    baseline_round: null
+    targets: {endline: 420}
+    disaggregation: [region, district]
+    dqa_notes: Verified in the DQA by the share of deliveries that sampled facilities confirm.
+    limitations: A delivered kit may be incomplete or unused. The survey asks about its condition.
+  - code: OC1
+    name: Mean readiness index
+    level: Outcome
+    unit: points
+    kind: mean
+    column: readiness_index
+    definition: Mean of the five domain scores, each the share of its items present and working today (0 to 100).
+    numerator: Sum over facilities of weight times readiness index
+    denominator: Sum of weights
+    method: Design-weighted mean with non-response adjustment. 95% interval from linearised standard errors.
+    source: Facility readiness survey (ODK Central or KoboToolbox)
+    frequency: Each survey round
+    scope: supported facilities
+    baseline_round: baseline
+    targets: {endline: 66}
+    disaggregation: [group, region, district, facility type]
+    dqa_notes: The index on the tablet is compared with the index the pipeline computes.
+    limitations: In the style of the WHO SARA index, with a shorter item list, so not comparable with SARA results.
+  - code: OC2
+    name: Facilities with a readiness index of 70 or more
+    level: Outcome
+    unit: "%"
+    kind: share
+    column: is_ready
+    definition: Share of facilities whose readiness index is 70 or more.
+    numerator: Weighted facilities with an index of 70 or more
+    denominator: Weighted facilities assessed
+    method: Design-weighted share with non-response adjustment.
+    source: Facility readiness survey (ODK Central or KoboToolbox)
+    frequency: Each survey round
+    scope: supported facilities
+    baseline_round: baseline
+    targets: {endline: 45}
+    disaggregation: [group, region, district, facility type]
+    dqa_notes: Sensitive to small changes near 70. Read it next to the mean index.
+    limitations: The cut-off of 70 is a programme choice, not a WHO standard.
+  - code: OC3
+    name: Facilities with all tracer medicines in stock
+    level: Outcome
+    unit: "%"
+    kind: share
+    column: has_all_tracers
+    definition: Share of facilities with all five tracer medicines in stock and in date on the day of the visit.
+    numerator: Weighted facilities with amoxicillin, oral rehydration salts, zinc, artemisinin combination therapy and oxytocin
+    denominator: Weighted facilities assessed
+    method: Design-weighted share with non-response adjustment.
+    source: Facility readiness survey (ODK Central or KoboToolbox)
+    frequency: Each survey round
+    scope: supported facilities
+    baseline_round: baseline
+    targets: {endline: 30}
+    disaggregation: [group, region, district, facility type]
+    dqa_notes: Medicines are the answers most often changed in late edits, so check the late edit flag first.
+    limitations: Stock on one day. It does not show how long a medicine was out of stock.
+  - code: OC4
+    name: Facilities with all basic equipment working
+    level: Outcome
+    unit: "%"
+    kind: share
+    column: has_all_equipment
+    definition: Share of facilities where all six basic equipment items were seen and work.
+    numerator: Weighted facilities with six working items
+    denominator: Weighted facilities assessed
+    method: Design-weighted share with non-response adjustment.
+    source: Facility readiness survey (ODK Central or KoboToolbox)
+    frequency: Each survey round
+    scope: supported facilities
+    baseline_round: baseline
+    targets: {endline: 35}
+    disaggregation: [group, region, district, facility type]
+    dqa_notes: The logic check finds items marked as working but not as available.
+    limitations: Working on the day of the visit. No calibration test.
