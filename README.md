@@ -18,7 +18,7 @@ mistakes in it. So the project can check its own answers against the truth.
 
 ![Captioned slideshow made from saved output, not a screen recording](docs/images/walkthrough.gif)
 
-*A [41-second captioned slideshow](docs/video/walkthrough.mp4) made from saved output and charts, not a screen
+*A [41-second captioned slideshow](docs/video/walkthrough.mp4) (also [on YouTube](https://youtu.be/OQVkllmInTU)) made from saved output and charts, not a screen
 recording.*
 
 ## How it fits together
