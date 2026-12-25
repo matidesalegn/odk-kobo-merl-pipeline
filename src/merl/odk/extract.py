@@ -137,8 +137,9 @@ def run(full_refresh: bool = False, client: Client | None = None) -> dict:
         store.upsert(con, "bronze.submission_history", [*key, "payload_hash"], history, ignore=("seen_at", "payload"))
         for p in parents:
             if p["deleted_at"]:
-                con.execute("delete from bronze.submission_history where source = ? and instance_id = ?",
-                            [SOURCE, p["instance_id"]])
+                # The edit history holds old and new answers too, so it goes with the record.
+                for table in ("bronze.submission_history", "bronze.submission_diffs"):
+                    con.execute(f"delete from {table} where source = ? and instance_id = ?", [SOURCE, p["instance_id"]])
         store.upsert(con, "bronze.submission_diffs", [*key, "version_id", "path"], diffs)
         silver = normalise.refresh(con, touched)
 

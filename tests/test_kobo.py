@@ -95,6 +95,24 @@ def test_full_refresh_marks_records_that_are_gone(warehouse, client, kobo_json):
     result = adapter.run(client, full_refresh=True)
     assert result["deleted"] == 14 - len(last["results"])
     assert store.query("select count(*) n from silver.submissions where deleted_at is not null")["n"][0] == result["deleted"]
+    left = store.query("select count(*) n from bronze.staff join bronze.submissions using (source, instance_id) where deleted_at is not null")
+    assert left["n"][0] == 0, "staff answers of a deleted record are still stored"
+
+
+@responses.activate
+def test_full_refresh_also_clears_records_deleted_by_an_earlier_version(warehouse, client, kobo_json):
+    _serve_pages(responses, client, kobo_json)
+    adapter.run(client)
+    last = kobo_json("data_page_1.json") | {"next": None}
+    responses.replace(responses.GET, f"{client.base}/data/", json=last)
+    adapter.run(client, full_refresh=True)
+    gone = store.query("select instance_id from bronze.submissions where deleted_at is not null")["instance_id"][0]
+    with store.connect() as con:  # the version before this one kept these rows
+        con.execute("insert into bronze.staff values ('kobotoolbox', ?, 1, '{}', 'x')", [gone])
+        con.execute("insert into silver.staff (source, instance_id, position) values ('kobotoolbox', ?, 1)", [gone])
+    assert adapter.run(client, full_refresh=True)["deleted"] == 0
+    for table in ("bronze.staff", "silver.staff"):
+        assert store.query(f"select count(*) n from {table} where instance_id = ?", [gone])["n"][0] == 0, table
 
 
 @responses.activate

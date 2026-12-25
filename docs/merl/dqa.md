@@ -53,7 +53,7 @@ checks never read that list. Only the scoring step does, afterwards.
 | GPS outside the district | 23 | 20 | 95% | 83% | 8 | 7 | 100% | 88% |
 | Answers contradict each other | 12 | 12 | 100% | 100% | 7 | 7 | 100% | 100% |
 | Scored answer edited after submission | 11 | 14 | 79% | 100% | 6 | 10 | 60% | 100% |
-| **All checks, by record** | 88 | 91 | 89% | 92% | 52 | 58 | 79% | 88% |
+| **All checks, added up** | 88 | 91 | 89% | 92% | 52 | 58 | 79% | 88% |
 <!-- end:hfc -->
 
 Why some flags are wrong or missing: the generator also plants honest records that look odd, such as a quick

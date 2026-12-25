@@ -84,7 +84,7 @@ def blocks() -> dict[str, str]:
             cells.append("" if missing else f"{row['value'][k]:.1f}{'%' if unit == '%' else ''} {'met' if row['met'][k] else '**not met**'}")
         dqa_rows.append([standard, label, f"{direction} {target:.0f}{'%' if unit == '%' else ' ' + unit}", *cells])
     hfc_rows = []
-    for name, label in [*labels.items(), ("all_checks", "**All checks, by record**")]:
+    for name, label in [*labels.items(), ("all_checks", "**All checks, added up**")]:
         row = [label]
         for k in ("baseline", "endline"):
             x = scores[(scores["check_name"] == name) & (scores["survey_round"] == k)].iloc[0]

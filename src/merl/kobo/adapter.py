@@ -116,7 +116,14 @@ def run(client: KoboClient, full_refresh: bool = False) -> dict:
             for instance_id in gone:
                 con.execute("update bronze.submissions set deleted_at = now(), payload = '{}', payload_hash = 'deleted' "
                             "where source = ? and instance_id = ?", [SOURCE, instance_id])
-            deleted, touched = len(gone), touched + [(SOURCE, i) for i in gone]
+            # Every deleted record, not only today's: an earlier version of this step left the staff rows.
+            left = con.execute(
+                "select distinct instance_id from bronze.staff join bronze.submissions using (source, instance_id) "
+                "where source = ? and deleted_at is not null", [SOURCE]
+            ).fetchall()
+            for (instance_id,) in left:
+                con.execute("delete from bronze.staff where source = ? and instance_id = ?", [SOURCE, instance_id])
+            deleted, touched = len(gone), touched + [(SOURCE, i) for i in sorted({*gone, *(i for (i,) in left)})]
         silver = normalise.refresh(con, touched)
         if parents:
             newest = max(p["submitted_at"] for p in parents)

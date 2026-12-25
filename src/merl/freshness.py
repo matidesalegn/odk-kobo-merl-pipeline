@@ -28,13 +28,15 @@ def settings() -> dict:
 def central_arrivals(client, project_id: int) -> Callable[[datetime | None], list[datetime]]:
     """Arrival times on the server after a moment."""
 
+    from merl.odk.extract import _pages
+
     def arrivals(after: datetime | None) -> list[datetime]:
         params = {"$top": 250, "$select": "__system"}
         if after:
             params["$filter"] = f"__system/submissionDate gt {after.astimezone(UTC).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3]}Z"
-        response = client.get(f"/projects/{project_id}/forms/{FORM_ID}.svc/Submissions", params=params)
-        response.raise_for_status()
-        return [datetime.fromisoformat(r["__system"]["submissionDate"]) for r in response.json()["value"]]
+        # Every page: Central sends the newest first, and the oldest one waiting is what counts.
+        rows = _pages(client, f"/projects/{project_id}/forms/{FORM_ID}.svc/Submissions", params)
+        return [datetime.fromisoformat(r["__system"]["submissionDate"]) for r in rows]
 
     return arrivals
 
