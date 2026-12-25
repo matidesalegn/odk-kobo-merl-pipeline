@@ -95,7 +95,7 @@ fails when they disagree.
 | Indicators that met their target | 4 of 7, the others within 10% |
 | Estimated effect, and injected effect | 8.4 points (95% interval 4.3 to 12.6), 8.0 points |
 | dbt models and tests | 60 passed, 0 failed |
-| Python tests, offline | 165 passed, 0 failed |
+| Python tests, offline | 166 passed, 0 failed, 1 skipped without a pipeline run |
 | Python test against the local ODK Central | 1 passed, 0 failed |
 | DAX tests in the published Power BI model | 43 passed, 0 failed |
 <!-- end:results -->

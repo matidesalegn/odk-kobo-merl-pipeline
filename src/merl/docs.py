@@ -31,8 +31,8 @@ def record_tests() -> None:
         file = RUN / f"pytest-{name}.xml"
         if file.exists():
             suite = ElementTree.parse(file).getroot().find("testsuite")  # noqa: S314  our own file
-            bad = int(suite.get("failures")) + int(suite.get("errors"))
-            kept[f"pytest_{name}"] = {"passed": int(suite.get("tests")) - bad - int(suite.get("skipped")), "failed": bad, "date": suite.get("timestamp")[:10]}
+            bad, skipped = int(suite.get("failures")) + int(suite.get("errors")), int(suite.get("skipped"))
+            kept[f"pytest_{name}"] = {"passed": int(suite.get("tests")) - bad - skipped, "failed": bad, "skipped": skipped, "date": suite.get("timestamp")[:10]}
     built = ROOT / "dbt" / "target" / "run_results.json"
     if built.exists():
         run = json.loads(built.read_text())
@@ -60,6 +60,9 @@ def blocks() -> dict[str, str]:
     met = sum(v["status"] == "Met" for v in r["itt"].values())
     count = lambda key: f"{tests[key]['passed']} passed, {tests[key]['failed']} failed" if key in tests else "not run yet"  # noqa: E731
 
+    # The only offline test that can be skipped compares the dbt tables with Python, so it needs the database.
+    skipped = tests.get("pytest_offline", {}).get("skipped", 0)
+
     results = [
         ["Facilities in the sampling frame, and sampled", f"{r['frame_facilities']}, {r['sample_facilities']}"],
         ["Submissions sent to the local ODK Central and kept", f"{r['live_submissions']} in two rounds and two form versions"],
@@ -71,7 +74,7 @@ def blocks() -> dict[str, str]:
         ["Indicators that met their target", f"{met} of {len(r['itt'])}, the others within 10%"],
         ["Estimated effect, and injected effect", f"{e['estimate']:.1f} points (95% interval {e['ci_low']:.1f} to {e['ci_high']:.1f}), {e['injected']:.1f} points"],
         ["dbt models and tests", count("dbt")],
-        ["Python tests, offline", count("pytest_offline")],
+        ["Python tests, offline", count("pytest_offline") + (f", {skipped} skipped without a pipeline run" if skipped else "")],
         ["Python test against the local ODK Central", count("pytest_live")],
         ["DAX tests in the published Power BI model", count("dax_power_bi")],
     ]  # fmt: skip

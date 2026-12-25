@@ -6,9 +6,10 @@
   "date": "2026-12-23"
  },
  "pytest_offline": {
-  "passed": 165,
+  "passed": 166,
   "failed": 0,
-  "date": "2026-12-23"
+  "skipped": 1,
+  "date": "2026-12-25"
  },
  "pytest_live": {
   "passed": 1,
