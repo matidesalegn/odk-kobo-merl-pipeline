@@ -1,8 +1,9 @@
 """Small aggregated files for Power BI, the report and the tracking table.
 
 Nothing here is about a single facility. Results are sums over districts (about 20 facilities each) or over
-facility types within a region and group (8 or more), so every cell holds at least 5 facilities. Keeping the
-numerator and the denominator lets a tool roll the numbers up correctly.
+facility types within a region and group (8 or more), so every result holds at least 5 facilities. The files by
+enumerator and day count single visits, without answers or facilities. Keeping the numerator and the
+denominator lets a tool roll the numbers up correctly.
 """
 
 from __future__ import annotations

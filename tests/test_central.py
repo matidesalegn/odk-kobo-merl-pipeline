@@ -51,12 +51,17 @@ def test_first_run_lands_records_and_their_staff(warehouse, runs):
 
 def test_an_edit_and_a_deletion_arrive_in_the_next_run(warehouse, runs, recording):
     extract.run(client=runs["first"])
+    with store.connect() as con:  # the record was edited once before somebody deleted it
+        con.execute("insert into bronze.submission_diffs values ('odk_central', ?, 'v1', 'services/staff_total', '4', '6')", [recording["deleted"]])
     result = extract.run(client=runs["changed"])
     assert (result["submissions_written"], result["deleted"]) == (2, 1)
     rows = store.query("select instance_id, edits, deleted_at from silver.submissions").set_index("instance_id")
     assert rows.loc[recording["edited"], "edits"] == 1
     assert rows["deleted_at"].notna().to_dict()[recording["deleted"]]
     assert store.query("select payload::varchar p from bronze.submissions where instance_id = ?", [recording["deleted"]])["p"][0] == "{}"
+    for table in ("bronze.submission_history", "bronze.submission_diffs", "bronze.staff"):
+        kept = store.query(f"select count(*) n from {table} where instance_id = ?", [recording["deleted"]])["n"][0]
+        assert kept == 0, f"{table} still holds answers of a deleted record"
 
 
 def test_a_rerun_with_no_new_data_writes_0_rows(warehouse, runs):

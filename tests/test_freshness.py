@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
 
 import pytest
 
@@ -53,3 +54,21 @@ def test_alert_goes_to_the_webhook(ops, monkeypatch):
     monkeypatch.setattr(freshness.requests, "post", lambda url, json, timeout: posted.append((url, json["met"])))
     freshness.check(lambda after: [NOW - timedelta(minutes=45)], now=NOW, target=30)
     assert posted == [("http://localhost:9/alert", False)]
+
+
+class TwoPages:
+    """A server with more waiting submissions than fit on one page. The newest come first."""
+
+    def get(self, path, params=None):
+        def row(minutes):
+            return {"__system": {"submissionDate": (NOW - timedelta(minutes=minutes)).isoformat()}}
+
+        first = "skiptoken" not in path
+        body = {"value": [row(1), row(2)] if first else [row(300)]}
+        if first:
+            body["@odata.nextLink"] = "https://server/Submissions?%24skiptoken=2"
+        return SimpleNamespace(json=lambda: body, raise_for_status=lambda: None)
+
+
+def test_the_oldest_waiting_submission_is_found_on_the_last_page():
+    assert min(freshness.central_arrivals(TwoPages(), 1)(None)) == NOW - timedelta(minutes=300)

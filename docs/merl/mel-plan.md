@@ -62,5 +62,5 @@ actions, with an owner and a due date, in the [action tracker](action-tracker.md
 ## Data responsibility
 
 Consent is asked first and recorded. Names and phone numbers are pseudonymised before storage. Public files
-hold no exact locations and no cell with fewer than 5 facilities. See
+hold no exact locations, and no result for fewer than 5 facilities. See
 [DATA-RESPONSIBILITY.md](../../DATA-RESPONSIBILITY.md).
